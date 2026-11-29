@@ -1,16 +1,19 @@
 """ListenBrainz API client. All methods return typed models from `stylus.lb.models`.
 
+Token-gated endpoints (metadata lookup, popularity) take `token=`: the invoking user's own stored token.
+Without one, LB's 401 is raised as `stylus.errors.TokenRequired` (a UserError asking them to /login).
+
 Errors come from `stylus.http`: `NotFound` (unknown user / entity), `Unauthorized` (bad token),
 `RateLimited`, `ServiceUnavailable`, or plain `HttpError`.
 """
 
 from __future__ import annotations
 
-import logging
 from collections.abc import Iterable
 from typing import Any
 from urllib.parse import quote
 
+from stylus.errors import TokenRequired
 from stylus.http import HttpClient, HttpError, Unauthorized
 from stylus.lb.models import (
     ArtistMetadata,
@@ -29,8 +32,6 @@ from stylus.lb.models import (
     StatsPage,
     StatsRange,
 )
-
-log = logging.getLogger(__name__)
 
 API_ROOT = "https://api.listenbrainz.org/1"
 LABS_ROOT = "https://labs.api.listenbrainz.org"
@@ -53,20 +54,26 @@ def _u(user: str) -> str:
 
 
 class ListenBrainzClient:
-    """`token` is an optional bot-level LB token, used for endpoints LB only serves with auth
-    (metadata lookup, top recordings of an artist) when the caller passes no user token."""
-
-    def __init__(self, http: HttpClient, *, token: str | None = None, root: str = API_ROOT) -> None:
+    def __init__(self, http: HttpClient, *, root: str = API_ROOT) -> None:
         self.http = http
-        self.token = token
         self.root = root.rstrip("/")
 
     async def _get(self, path: str, *, params: dict[str, Any] | None = None, token: str | None = None,
                    ttl: float = 0) -> Any:
-        return await self.http.get_json(self.root + path, params=params, token=token, cache_ttl=ttl)
+        try:
+            return await self.http.get_json(self.root + path, params=params, token=token, cache_ttl=ttl)
+        except Unauthorized:
+            if not token:
+                raise TokenRequired() from None
+            raise
 
     async def _post(self, path: str, body: Any, *, token: str | None = None, ttl: float = 0) -> Any:
-        return await self.http.post_json(self.root + path, json_body=body, token=token, cache_ttl=ttl)
+        try:
+            return await self.http.post_json(self.root + path, json_body=body, token=token, cache_ttl=ttl)
+        except Unauthorized:
+            if not token:
+                raise TokenRequired() from None
+            raise
 
     # --- listens -------------------------------------------------------------------------------
 
@@ -147,27 +154,21 @@ class ListenBrainzClient:
     # --- metadata ------------------------------------------------------------------------------
 
     async def lookup_metadata(self, artist_name: str, recording_name: str, release_name: str | None = None, *,
-                              token: str | None = None) -> MetadataLookup | None:
-        """Map free text to MBIDs (for unmapped / playing-now listens).
-
-        Uses LB's /metadata/lookup when a token is available (it requires auth), else the public
-        labs mapper. Returns None when nothing matches.
-        """
+                              token: str | None) -> MetadataLookup | None:
+        """Map free text to MBIDs with LB's own mapper (for playing-now / unmapped listens).
+        LB requires a token: raises TokenRequired without one. None when nothing matches."""
+        if not token:
+            raise TokenRequired()
         if not artist_name or not recording_name:
             return None
-        token = token or self.token
-        if token:
-            params = {"artist_name": artist_name, "recording_name": recording_name, "release_name": release_name,
-                      "metadata": "true", "inc": "release"}
-            try:
-                data = await self._get("/metadata/lookup/", params=params, token=token, ttl=TTL_LOOKUP)
-                return MetadataLookup.parse(data or {})
-            except Unauthorized:
-                log.info("metadata lookup refused the token; using the labs mapper")
-        return await self._labs_lookup(artist_name, recording_name, release_name)
+        params = {"artist_name": artist_name, "recording_name": recording_name, "release_name": release_name,
+                  "metadata": "true", "inc": "release"}
+        data = await self._get("/metadata/lookup/", params=params, token=token, ttl=TTL_LOOKUP)
+        return MetadataLookup.parse(data or {})
 
-    async def _labs_lookup(self, artist_name: str, recording_name: str,
-                           release_name: str | None) -> MetadataLookup | None:
+    async def labs_lookup(self, artist_name: str, recording_name: str,
+                          release_name: str | None = None) -> MetadataLookup | None:
+        """Public labs mapper (no token; exact-ish matching). Not used by commands at the moment."""
         attempts: list[tuple[str, dict[str, str]]] = []
         if release_name:
             attempts.append(("acrr-lookup", {"artist_credit_name": artist_name, "recording_name": recording_name,
@@ -222,11 +223,12 @@ class ListenBrainzClient:
                                params={"range": str(StatsRange(range_))}, ttl=TTL_LISTENERS)
         return EntityListeners.parse(data["payload"]) if data and data.get("payload") else None
 
-    async def _popularity(self, entity: str, key: str, mbids: Iterable[str]) -> dict[str, Popularity]:
+    async def _popularity(self, entity: str, key: str, mbids: Iterable[str], token: str | None) -> dict[str, Popularity]:
         ids = sorted({m for m in mbids if m})
         if not ids:
             return {}
-        data = await self._post(f"/popularity/{entity}", {f"{key}s": ids}, ttl=TTL_POPULARITY)
+        data = await self._post(f"/popularity/{entity}", {f"{key}s": ids}, token=token,
+                                ttl=TTL_POPULARITY)
         out = {}
         for item in data or []:
             if isinstance(item, dict) and item.get(key):
@@ -234,26 +236,28 @@ class ListenBrainzClient:
                 out[pop.mbid] = pop
         return out
 
-    async def recording_popularity(self, mbids: Iterable[str]) -> dict[str, Popularity]:
-        return await self._popularity("recording", "recording_mbid", mbids)
+    async def recording_popularity(self, mbids: Iterable[str], *, token: str | None = None) -> dict[str, Popularity]:
+        return await self._popularity("recording", "recording_mbid", mbids, token)
 
-    async def artist_popularity(self, mbids: Iterable[str]) -> dict[str, Popularity]:
-        return await self._popularity("artist", "artist_mbid", mbids)
+    async def artist_popularity(self, mbids: Iterable[str], *, token: str | None = None) -> dict[str, Popularity]:
+        return await self._popularity("artist", "artist_mbid", mbids, token)
 
-    async def release_popularity(self, mbids: Iterable[str]) -> dict[str, Popularity]:
-        return await self._popularity("release", "release_mbid", mbids)
+    async def release_popularity(self, mbids: Iterable[str], *, token: str | None = None) -> dict[str, Popularity]:
+        return await self._popularity("release", "release_mbid", mbids, token)
 
-    async def release_group_popularity(self, mbids: Iterable[str]) -> dict[str, Popularity]:
-        return await self._popularity("release-group", "release_group_mbid", mbids)
+    async def release_group_popularity(self, mbids: Iterable[str], *, token: str | None = None) -> dict[str, Popularity]:
+        return await self._popularity("release-group", "release_group_mbid", mbids, token)
 
     async def top_recordings_for_artist(self, artist_mbid: str, *, token: str | None = None) -> list[PopularRecording]:
-        """Most listened recordings of an artist (all users). LB requires a token for this endpoint."""
-        data = await self._get(f"/popularity/top-recordings-for-artist/{artist_mbid}", token=token or self.token,
+        """Most listened recordings of an artist (all users)."""
+        data = await self._get(f"/popularity/top-recordings-for-artist/{artist_mbid}", token=token,
                                ttl=TTL_POPULARITY)
         return [PopularRecording.parse(x) for x in data or [] if isinstance(x, dict)]
 
-    async def top_release_groups_for_artist(self, artist_mbid: str) -> list[PopularReleaseGroup]:
-        data = await self._get(f"/popularity/top-release-groups-for-artist/{artist_mbid}", ttl=TTL_POPULARITY)
+    async def top_release_groups_for_artist(self, artist_mbid: str, *,
+                                            token: str | None = None) -> list[PopularReleaseGroup]:
+        data = await self._get(f"/popularity/top-release-groups-for-artist/{artist_mbid}", token=token,
+                               ttl=TTL_POPULARITY)
         return [PopularReleaseGroup.parse(x) for x in data or [] if isinstance(x, dict)]
 
     # --- feedback (love / hate) ----------------------------------------------------------------

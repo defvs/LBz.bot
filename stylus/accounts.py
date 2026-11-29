@@ -29,9 +29,9 @@ class Target:
         return self.link.token if self.link else None
 
     @property
-    def any_token(self) -> str | None:
-        """Any token usable for read endpoints that require auth (target's, else the invoker's)."""
-        return self.token or (self.invoker_link.token if self.invoker_link else None)
+    def invoker_token(self) -> str | None:
+        """The invoking user's own token: the only one used for token-gated reads (lookup, popularity)."""
+        return self.invoker_link.token if self.invoker_link else None
 
     @property
     def avatar_url(self) -> str | None:

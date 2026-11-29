@@ -12,7 +12,7 @@ from discord import app_commands
 from discord.ext import commands
 
 import stylus.cogs
-from stylus import embeds
+from stylus import embeds, replies
 from stylus.config import Config
 from stylus.db import Database
 from stylus.errors import UserError
@@ -41,10 +41,7 @@ class StylusTree(app_commands.CommandTree):
             log.exception("command %s failed", _command_name(interaction), exc_info=err)
             embed = embeds.error_for(err)
         try:
-            if interaction.response.is_done():
-                await interaction.followup.send(embed=embed, ephemeral=True)
-            else:
-                await interaction.response.send_message(embed=embed, ephemeral=True)
+            await replies.send_error(interaction, embed)
         except discord.HTTPException:
             log.debug("could not send the error embed", exc_info=True)
 
@@ -69,8 +66,7 @@ class StylusBot(commands.Bot):
             allowed_contexts=app_commands.AppCommandContext(guild=True, dm_channel=True, private_channel=True),
         )
         self.config = config
-        self.services = Services.create(contact=config.contact, lb_token=config.lb_token,
-                                        force_ipv4=config.force_ipv4)
+        self.services = Services.create(contact=config.contact, force_ipv4=config.force_ipv4)
         self.db = Database(config.db_path, config.secret_key)
 
     @property

@@ -16,10 +16,9 @@ class Services:
     mb: MusicBrainzClient
 
     @classmethod
-    def create(cls, *, contact: str | None = None, lb_token: str | None = None,
-               force_ipv4: bool = False) -> Services:
+    def create(cls, *, contact: str | None = None, force_ipv4: bool = False) -> Services:
         http = HttpClient(contact=contact, force_ipv4=force_ipv4)
-        return cls(http=http, lb=ListenBrainzClient(http, token=lb_token), mb=MusicBrainzClient(http))
+        return cls(http=http, lb=ListenBrainzClient(http), mb=MusicBrainzClient(http))
 
     async def close(self) -> None:
         await self.http.close()

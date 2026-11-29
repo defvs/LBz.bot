@@ -27,9 +27,15 @@ def lb_user(name: str) -> str:
     return f"{LB}/user/{_q(name)}/"
 
 
-def lb_user_stats(name: str, range_: str | None = None) -> str:
-    url = f"{LB}/user/{_q(name)}/stats/"
-    return f"{url}?{urlencode({'range': range_})}" if range_ else url
+# ranges the LB stats pages accept in ?range= (quarter / half_yearly are rewritten to week by the site)
+LB_PAGE_RANGES = frozenset({"this_week", "this_month", "this_year", "week", "month", "year", "all_time"})
+
+
+def lb_user_stats(name: str, range_: str | None = None,
+                  chart: Literal["top-artists", "top-albums", "top-tracks"] | None = None) -> str:
+    """User stats page, optionally a top chart; the range is dropped where the site does not support it."""
+    url = f"{LB}/user/{_q(name)}/stats/" + (f"{chart}/" if chart else "")
+    return f"{url}?{urlencode({'range': str(range_)})}" if range_ and str(range_) in LB_PAGE_RANGES else url
 
 
 def lb_artist(mbid: str) -> str:

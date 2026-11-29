@@ -8,7 +8,7 @@ from typing import Any
 
 import discord
 
-from stylus import embeds
+from stylus import embeds, replies
 
 log = logging.getLogger(__name__)
 
@@ -43,12 +43,8 @@ class OwnerView(discord.ui.View):
 
     async def on_error(self, interaction: discord.Interaction, error: Exception, item: discord.ui.Item[Any]) -> None:
         log.exception("view callback failed", exc_info=error)
-        embed = embeds.error_for(error)
         try:
-            if interaction.response.is_done():
-                await interaction.followup.send(embed=embed, ephemeral=True)
-            else:
-                await interaction.response.send_message(embed=embed, ephemeral=True)
+            await replies.send_error(interaction, embeds.error_for(error))
         except discord.HTTPException:
             pass
 

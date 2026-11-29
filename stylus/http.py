@@ -8,7 +8,7 @@ import json
 import logging
 import socket
 import time
-from collections import OrderedDict
+from collections import OrderedDict, deque
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urlencode, urlsplit
@@ -55,20 +55,47 @@ def user_agent(contact: str | None = None) -> str:
 
 
 @dataclass(slots=True)
-class _HostLimiter:
+class HostPolicy:
+    """Client-side limits for one host: minimum spacing, a sliding window, and max parallel requests."""
+
     min_interval: float = 0.0
+    window_max: int = 0  # 0 = no window limit
+    window_secs: float = 10.0
+    concurrency: int = 8
+
+
+@dataclass(slots=True)
+class _HostLimiter:
+    policy: HostPolicy = field(default_factory=HostPolicy)
     next_at: float = 0.0
     blocked_until: float = 0.0
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+    _sent: deque[float] = field(default_factory=deque)
+    _sem: asyncio.Semaphore | None = None
+
+    @property
+    def semaphore(self) -> asyncio.Semaphore:
+        if self._sem is None:
+            self._sem = asyncio.Semaphore(self.policy.concurrency)
+        return self._sem
 
     async def acquire(self) -> None:
         async with self._lock:
-            now = time.monotonic()
-            wait = max(self.next_at, self.blocked_until) - now
-            if wait > 0:
-                await asyncio.sleep(wait)
+            while True:
                 now = time.monotonic()
-            self.next_at = now + self.min_interval
+                wait = max(self.next_at, self.blocked_until) - now
+                p = self.policy
+                if p.window_max:
+                    while self._sent and self._sent[0] <= now - p.window_secs:
+                        self._sent.popleft()
+                    if len(self._sent) >= p.window_max:
+                        wait = max(wait, self._sent[0] + p.window_secs - now)
+                if wait <= 0:
+                    break
+                await asyncio.sleep(wait)
+            self.next_at = now + self.policy.min_interval
+            if self.policy.window_max:
+                self._sent.append(now)
 
     def block_for(self, seconds: float) -> None:
         self.blocked_until = max(self.blocked_until, time.monotonic() + seconds)
@@ -121,10 +148,15 @@ class TTLCache:
 
 _MISS = object()
 
-# Per-host minimum spacing between requests. MusicBrainz asks for 1 req/s.
-DEFAULT_HOST_INTERVALS: dict[str, float] = {
-    "musicbrainz.org": 1.0,
+# Per-host limits (matched on the host or any subdomain). MusicBrainz asks for 1 req/s. ListenBrainz allows
+# 30 req/10 s per IP and the MetaBrainz edge drops IPs that burst, so stay well under with few in flight.
+DEFAULT_HOST_POLICIES: dict[str, HostPolicy] = {
+    "musicbrainz.org": HostPolicy(min_interval=1.0, concurrency=2),
+    "listenbrainz.org": HostPolicy(window_max=24, window_secs=10.0, concurrency=4),
+    "coverartarchive.org": HostPolicy(window_max=20, window_secs=10.0, concurrency=4),
 }
+CONNECTION_BACKOFF = (2.0, 5.0)  # seconds to pause a host after a connection error / reset
+CONNECTION_COOLDOWN = 15.0  # pause after the last retry failed
 
 
 class HttpClient:
@@ -138,7 +170,7 @@ class HttpClient:
         force_ipv4: bool = False,
         max_retries: int = 2,
         timeout: float = 15.0,
-        host_intervals: dict[str, float] | None = None,
+        host_policies: dict[str, HostPolicy] | None = None,
     ) -> None:
         self.user_agent = user_agent(contact)
         self._session = session
@@ -148,7 +180,7 @@ class HttpClient:
         self.max_retries = max_retries
         self.cache = TTLCache()
         self._limiters: dict[str, _HostLimiter] = {}
-        self._intervals = dict(DEFAULT_HOST_INTERVALS if host_intervals is None else host_intervals)
+        self._policies = dict(DEFAULT_HOST_POLICIES if host_policies is None else host_policies)
         self._inflight: dict[str, asyncio.Future[Any]] = {}
 
     @property
@@ -178,11 +210,11 @@ class HttpClient:
     def limiter(self, host: str) -> _HostLimiter:
         lim = self._limiters.get(host)
         if lim is None:
-            interval = 0.0
-            for suffix, value in self._intervals.items():
+            policy = HostPolicy()
+            for suffix, value in self._policies.items():
                 if host == suffix or host.endswith("." + suffix):
-                    interval = value
-            lim = self._limiters[host] = _HostLimiter(min_interval=interval)
+                    policy = value
+            lim = self._limiters[host] = _HostLimiter(policy=policy)
         return lim
 
     async def head_status(self, url: str, *, cache_ttl: float = 0.0) -> int:
@@ -192,10 +224,12 @@ class HttpClient:
             hit = self.cache.get(key)
             if hit is not _MISS:
                 return hit
-        await self.limiter(urlsplit(url).hostname or "").acquire()
+        limiter = self.limiter(urlsplit(url).hostname or "")
         try:
-            async with self.session.head(url, allow_redirects=False) as resp:
-                status = resp.status
+            async with limiter.semaphore:
+                await limiter.acquire()
+                async with self.session.head(url, allow_redirects=False) as resp:
+                    status = resp.status
         except (aiohttp.ClientError, asyncio.TimeoutError):
             return 0
         if cache_ttl > 0 and status in (200, 301, 302, 303, 307, 308, 404):
@@ -268,24 +302,28 @@ class HttpClient:
             headers["Authorization"] = f"Token {token}"
         attempt = 0
         while True:
-            await limiter.acquire()
             try:
-                async with self.session.request(
-                    method, url, params=params or None, json=json_body, headers=headers
-                ) as resp:
-                    limiter.update(resp.headers)
-                    status = resp.status
-                    if status == 204:
-                        return None
-                    if 200 <= status < 300:
-                        return await resp.json(content_type=None)
-                    body = await resp.text()
-                    retry_after = _retry_after(resp.headers)
+                async with limiter.semaphore:
+                    await limiter.acquire()
+                    async with self.session.request(
+                        method, url, params=params or None, json=json_body, headers=headers
+                    ) as resp:
+                        limiter.update(resp.headers)
+                        status = resp.status
+                        if status == 204:
+                            return None
+                        if 200 <= status < 300:
+                            return await resp.json(content_type=None)
+                        body = await resp.text()
+                        retry_after = _retry_after(resp.headers)
             except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as exc:
+                # a reset or TLS failure can mean the edge is dropping us: pause the host, don't storm it
                 if attempt < self.max_retries:
+                    limiter.block_for(CONNECTION_BACKOFF[min(attempt, len(CONNECTION_BACKOFF) - 1)])
                     attempt += 1
-                    await asyncio.sleep(0.5 * attempt)
                     continue
+                limiter.block_for(CONNECTION_COOLDOWN)
+                log.warning("%s unreachable: %s", host, type(exc).__name__)
                 raise ServiceUnavailable(0, f"{type(exc).__name__}: {exc}".strip(), _safe_url(url)) from exc
 
             message = _error_message(body) or f"HTTP {status}"

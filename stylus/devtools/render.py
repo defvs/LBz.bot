@@ -7,7 +7,9 @@
 Cogs add commands by defining `register_renders(register)` and calling
 `register(name, help, add_arguments(parser), async run(services, args) -> (embed, view | None))`.
 
-Env: STYLUS_LB_TOKEN (optional bot-level LB token), STYLUS_FORCE_IPV4=1, STYLUS_CONTACT,
+Renderers get `args.invoker_token` (the simulated invoker's LB token, set with --as-logged-in, else None).
+
+Env: STYLUS_FORCE_IPV4=1, STYLUS_CONTACT, STYLUS_RENDER_LB_TOKEN_FILE (default ~/.config/stylus/lb_token),
 STYLUS_TOKEN_FILE (Discord bot token file for --post, default ~/.config/stylus/discord_token).
 """
 
@@ -98,6 +100,11 @@ async def check_urls(pages: set[str], images: set[str], *, force_ipv4: bool) -> 
     return results
 
 
+def _invoker_token() -> str:
+    path = Path(os.environ.get("STYLUS_RENDER_LB_TOKEN_FILE", "~/.config/stylus/lb_token")).expanduser()
+    return path.read_text().strip()
+
+
 def _discord_token() -> str:
     path = Path(os.environ.get("STYLUS_TOKEN_FILE", "~/.config/stylus/discord_token")).expanduser()
     return path.read_text().strip()
@@ -128,6 +135,9 @@ async def main_async(argv: list[str] | None = None) -> int:
     renderers = discover()
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--check", action="store_true", help="GET every link and image in the embed")
+    common.add_argument("--as-logged-in", action="store_true",
+                        help="act as an invoker who ran /login (token from STYLUS_RENDER_LB_TOKEN_FILE, "
+                             "default ~/.config/stylus/lb_token)")
     common.add_argument("--post", metavar="CHANNEL_ID", help="post the embed to this Discord channel and read it back")
     parser = argparse.ArgumentParser(prog="python -m stylus.devtools.render", description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -137,8 +147,8 @@ async def main_async(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     force_ipv4 = os.environ.get("STYLUS_FORCE_IPV4", "").lower() in ("1", "true", "yes")
-    services = Services.create(contact=os.environ.get("STYLUS_CONTACT") or None,
-                               lb_token=os.environ.get("STYLUS_LB_TOKEN") or None, force_ipv4=force_ipv4)
+    args.invoker_token = _invoker_token() if args.as_logged_in else None
+    services = Services.create(contact=os.environ.get("STYLUS_CONTACT") or None, force_ipv4=force_ipv4)
     try:
         try:
             embed, view = await renderers[args.command].run(services, args)
