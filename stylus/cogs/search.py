@@ -101,14 +101,49 @@ def split_query(query: str) -> tuple[str | None, str]:
     return None, query
 
 
-def parse_ref(query: str) -> str | None:
-    """MBID of an autocomplete pick (`mbid:<uuid>`), or a pasted bare MBID / MB or LB URL."""
+# entity of a pasted MB / LB URL path -> what it is ("release" is an album edition; anything else is unsupported)
+_URL_ENTITIES: dict[str, str] = {
+    "artist": "artist", "release-group": "album", "album": "album", "release": "release",
+    "recording": "track", "track": "track",
+}
+
+
+@dataclass(frozen=True, slots=True)
+class Ref:
+    """An exact item: an autocomplete pick or pasted MBID (`entity` None: the command's kind), or a URL."""
+
+    mbid: str
+    entity: str | None = None  # "artist" | "album" | "release" | "track", or the URL's own word if unsupported
+
+
+def parse_ref(query: str) -> Ref | None:
+    """An autocomplete pick (`mbid:<uuid>`), a pasted bare MBID, or an MB / LB URL with its entity type."""
     q = clean_query(query).lower()
     q = q.removeprefix(REF_PREFIX)
-    m = re.search(r"(?:musicbrainz\.org|listenbrainz\.org)/[a-z-]+/([0-9a-f-]{36})", q)
+    m = re.search(r"(?:musicbrainz\.org|listenbrainz\.org)/([a-z-]+)/([0-9a-f-]{36})", q)
     if m:
-        q = m.group(1)
-    return q if _UUID.match(q) else None
+        return Ref(m.group(2), _URL_ENTITIES.get(m.group(1), m.group(1))) if _UUID.match(m.group(2)) else None
+    return Ref(q) if _UUID.match(q) else None
+
+
+_COMMAND_FOR = {"artist": "artist", "album": "album", "release": "album", "track": "track"}
+
+
+async def resolve_ref(services: Services, kind: CardKind, ref: Ref) -> str:
+    """The MBID to show for `kind`: a release link opens its album; a link to another type is refused."""
+    if ref.entity is None or ref.entity == kind:
+        return ref.mbid
+    if kind == "album" and ref.entity == "release":
+        data = await services.mb.release(ref.mbid, inc="release-groups")
+        rg = ((data or {}).get("release-group") or {}).get("id")
+        if not rg:
+            raise UserError("No album found for that release.")
+        return rg
+    command = _COMMAND_FOR.get(ref.entity)
+    if command is None:
+        raise UserError("That link is not to an artist, album or track.")
+    what = "an album" if ref.entity in ("album", "release") else f"a {ref.entity}"
+    raise UserError(f"That link is to {what}. Use /{command} for it.")
 
 
 def cross_field_query(fields: Sequence[str], text: str, max_words: int = 12) -> str | None:
@@ -1278,7 +1313,7 @@ async def render(cards: Cards, kind: CardKind, query: str | None, *, username: s
         track = await current_track(services, username, token=invoker_token)
         candidates = [await candidate_for_listen(services, kind, track)]
     elif ref := parse_ref(query):
-        candidates = [Candidate(kind, ref, "", "", resolved=True)]
+        candidates = [Candidate(kind, await resolve_ref(services, kind, ref), "", "", resolved=True)]
     else:
         lib, found = await asyncio.gather(cards.library(username, LIBRARY_KIND[kind]),
                                           search(cards, kind, query))

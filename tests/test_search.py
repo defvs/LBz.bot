@@ -27,10 +27,12 @@ from stylus.cogs.search import (
     group_recordings,
     lb_tracklist,
     match_rank,
+    Ref,
     parse_ref,
     rank_artists,
     rank_release_groups,
     render,
+    resolve_ref,
     sitewide_matches,
     sitewide_recording,
     split_query,
@@ -107,15 +109,33 @@ def test_split_query(query, expected):
 
 
 @pytest.mark.parametrize(("query", "expected"), [
-    (f"mbid:{LET_DOWN}", LET_DOWN),
-    (LET_DOWN.upper(), LET_DOWN),
-    (f"https://musicbrainz.org/recording/{LET_DOWN}", LET_DOWN),
-    (f"https://listenbrainz.org/album/{OK_COMPUTER}/", OK_COMPUTER),
+    (f"mbid:{LET_DOWN}", Ref(LET_DOWN)),
+    (LET_DOWN.upper(), Ref(LET_DOWN)),
+    (f"https://musicbrainz.org/recording/{LET_DOWN}", Ref(LET_DOWN, "track")),
+    (f"https://listenbrainz.org/album/{OK_COMPUTER}/", Ref(OK_COMPUTER, "album")),
+    (f"https://musicbrainz.org/release-group/{OK_COMPUTER}", Ref(OK_COMPUTER, "album")),
+    (f"https://musicbrainz.org/release/{OK_COMPUTER_RELEASE}", Ref(OK_COMPUTER_RELEASE, "release")),
+    (f"https://musicbrainz.org/work/{LET_DOWN}", Ref(LET_DOWN, "work")),
     ("let down", None),
     ("mbid:not-a-uuid", None),
 ])
 def test_parse_ref(query, expected):
     assert parse_ref(query) == expected
+
+
+async def test_pasted_url_entity_is_respected(cards, mocked):
+    assert await resolve_ref(cards.services, "album", Ref(OK_COMPUTER, "album")) == OK_COMPUTER
+    assert await resolve_ref(cards.services, "track", Ref(LET_DOWN)) == LET_DOWN  # autocomplete pick
+    # a release opens its album
+    mocked.get(f"{MB}/release/{OK_COMPUTER_RELEASE}", payload={  # shape of /release/{id}?inc=release-groups
+        "id": OK_COMPUTER_RELEASE, "title": "OK Computer", "release-group": {"id": OK_COMPUTER, "title": "OK Computer"}})
+    assert await resolve_ref(cards.services, "album", Ref(OK_COMPUTER_RELEASE, "release")) == OK_COMPUTER
+    with pytest.raises(UserError, match="That link is to a track. Use /track for it."):
+        await resolve_ref(cards.services, "album", Ref(LET_DOWN, "track"))
+    with pytest.raises(UserError, match="That link is to an album. Use /album for it."):
+        await resolve_ref(cards.services, "track", Ref(OK_COMPUTER_RELEASE, "release"))
+    with pytest.raises(UserError, match="not to an artist, album or track"):
+        await resolve_ref(cards.services, "artist", Ref(LET_DOWN, "work"))
 
 
 def test_cross_field_query():
