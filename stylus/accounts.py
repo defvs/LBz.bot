@@ -5,6 +5,7 @@ Order: `username` option > `user` option's linked account > the invoker's linked
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
 import discord
@@ -14,6 +15,26 @@ from stylus.db import Database, LinkedUser
 from stylus.errors import UserError
 
 NOT_LINKED = "No ListenBrainz account is linked. Use /login, or pass the username option."
+
+# Reads the token a view may use *now* (None: logged out or re-linked to another account since it was sent)
+TokenSource = Callable[[], Awaitable[str | None]]
+
+
+async def current_token(db: Database, discord_id: int, lb_username: str) -> str | None:
+    """The token stored now for this Discord user, if they are still linked to `lb_username`. Views read it
+    at click time, so a message sent before /logout or a re-link never acts with the old token."""
+    link = await db.get_user(discord_id)
+    if link is None or not link.token or link.lb_username.casefold() != lb_username.casefold():
+        return None
+    return link.token
+
+
+def token_source(db: Database, link: LinkedUser | None) -> TokenSource | None:
+    """A TokenSource for this link's account (None when it has no token)."""
+    if link is None or not link.token:
+        return None
+    discord_id, name = link.discord_id, link.lb_username
+    return lambda: current_token(db, discord_id, name)
 
 
 @dataclass(frozen=True, slots=True)

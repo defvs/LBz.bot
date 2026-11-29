@@ -642,3 +642,28 @@ def test_top_tracks_field_never_empty_for_long_linked_lines():
     embed = discord.Embed()
     top_tracks_field(embed, [], True, None)
     assert not embed.fields  # no empty field
+
+
+async def test_card_menu_reads_the_invoker_token_at_pick_time(cards, mocked):
+    mocked.get(f"{MB}/artist", payload=fx("mb_search_artist"))
+    mocked.post(f"{LB}/popularity/artist", payload=fx("lb_popularity_artist_radiohead"))
+    _artist_routes(mocked, user=False)
+    mocked.get(f"{LB}/popularity/top-recordings-for-artist/{RADIOHEAD}", payload=TOP_FOR_ARTIST)
+    current: list[str | None] = ["token-at-send"]
+
+    async def source() -> str | None:
+        return current[0]
+
+    reply = await render(cards, "artist", "radiohead", username=None, invoker_token="token-at-send", owner_id=1,
+                         token_source=source)
+    seen: list[str | None] = []
+
+    async def card(cand, *, username, token):
+        seen.append(token)
+        return reply.card
+
+    cards.card = card  # type: ignore[method-assign]
+    current[0] = None  # the invoker ran /logout
+    await reply.view.select(1)
+    assert seen == [None]
+    reply.view.stop()

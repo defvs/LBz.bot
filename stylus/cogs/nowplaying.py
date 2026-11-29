@@ -14,6 +14,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from stylus import accounts, art, embeds, links, replies
+from stylus.accounts import TokenSource
 from stylus.art import CoverArt
 from stylus.errors import UserError
 from stylus.http import HttpError, NotFound
@@ -205,15 +206,18 @@ def build_now_playing_embed(data: NowPlaying, *, avatar_url: str | None = None) 
     return embeds.fit(embed)
 
 
+RELINK = "Your ListenBrainz account was disconnected or changed since this message. Run /lb again."
+
+
 class FeedbackView(OwnerView):
     """Love / Hate buttons for the account owner. Clicking the active one clears it."""
 
-    def __init__(self, services: Services, data: NowPlaying, owner_id: int, token: str, *,
+    def __init__(self, services: Services, data: NowPlaying, owner_id: int, token: TokenSource, *,
                  avatar_url: str | None = None, timeout: float = 600.0) -> None:
         super().__init__(owner_id, timeout=timeout)
         self.services = services
         self.data = data
-        self._token = token
+        self._token = token  # read at each click: the owner may have logged out or re-linked since
         self.avatar_url = avatar_url
         self._sync()
 
@@ -225,7 +229,16 @@ class FeedbackView(OwnerView):
         new = Feedback.NEUTRAL if self.data.feedback == score else score
         track = self.data.current.track
         await interaction.response.defer()
-        await self.services.lb.submit_feedback(self._token, new, recording_mbid=track.recording_mbid,
+        token = await self._token()
+        if token is None:
+            for item in self.children:
+                if isinstance(item, discord.ui.Button):
+                    item.disabled = True
+            self.stop()
+            await interaction.edit_original_response(view=self)
+            await interaction.followup.send(embed=embeds.error(RELINK), ephemeral=True)
+            return
+        await self.services.lb.submit_feedback(token, new, recording_mbid=track.recording_mbid,
                                                recording_msid=None if track.recording_mbid else track.recording_msid)
         self.data = replace(self.data, feedback=new)
         self._sync()
@@ -243,8 +256,10 @@ class FeedbackView(OwnerView):
 
 async def render_lb(services: Services, username: str, *, avatar_url: str | None = None,
                     invoker_token: str | None = None, owner_id: int | None = None,
-                    owner_token: str | None = None) -> tuple[discord.Embed, discord.ui.View | None, NowPlaying]:
-    """Build the /lb reply. Love/Hate buttons are added when the account owner's Discord id and token are given."""
+                    owner_token: TokenSource | None = None
+                    ) -> tuple[discord.Embed, discord.ui.View | None, NowPlaying]:
+    """Build the /lb reply. Love/Hate buttons are added when the account owner's Discord id and a source of
+    their token are given."""
     data = await fetch_now_playing(services, username, token=invoker_token)
     embed = build_now_playing_embed(data, avatar_url=avatar_url)
     track = data.current.track
@@ -273,7 +288,7 @@ class NowPlayingCog(commands.Cog):
         owner_id = target.link.discord_id if target.link and target.link.has_token else None
         embed, view, data = await render_lb(
             self.bot.services, target.username, avatar_url=target.avatar_url, invoker_token=target.invoker_token,
-            owner_id=owner_id, owner_token=target.token,
+            owner_id=owner_id, owner_token=accounts.token_source(self.bot.db, target.link),
         )
         await replies.send(interaction, embed=embed, view=view)
         if isinstance(view, OwnerView):
@@ -289,6 +304,10 @@ async def setup(bot: StylusBot) -> None:
 # --- dev render tool hook ------------------------------------------------------------------------
 
 
+async def _dummy_token() -> str:
+    return "dummy"
+
+
 def register_renders(register: Any) -> None:
     def add_args(parser: ArgumentParser) -> None:
         parser.add_argument("--username", required=True, help="ListenBrainz username")
@@ -297,7 +316,7 @@ def register_renders(register: Any) -> None:
     async def run(services: Services, args: Namespace) -> tuple[discord.Embed, discord.ui.View | None]:
         embed, view, data = await render_lb(services, args.username, invoker_token=args.invoker_token,
                                             owner_id=0 if args.buttons else None,
-                                            owner_token="dummy" if args.buttons else None)
+                                            owner_token=_dummy_token if args.buttons else None)
         if data.needs_token:
             print(f"# ephemeral followup: {MAPPING_NEEDS_LOGIN}", file=sys.stderr)
         return embed, view

@@ -125,7 +125,50 @@ async def test_buttons_only_with_owner_token(services, mocked):
     assert view is None
     mock_user(mocked, score=1)
     services.http.cache.clear()
-    embed, view, _ = await render_lb(services, "rob", owner_id=42, owner_token="tok")
+    embed, view, _ = await render_lb(services, "rob", owner_id=42, owner_token=_token("tok"))
     assert isinstance(view, FeedbackView) and view.owner_id == 42
     assert [b.label for b in view.children] == ["Love", "Hate"]
     assert view.love.style.name == "success" and view.hate.style.name == "secondary"
+
+
+def _token(value: str | None):
+    async def source() -> str | None:
+        return value
+    return source
+
+
+async def test_feedback_reads_the_token_at_click_time(db):
+    """A /lb message sent before /logout or a re-link must not keep using the old token."""
+    from stylus import accounts
+
+    await db.set_user(42, "rob", "old-token")
+    source = accounts.token_source(db, await db.get_user(42))
+    assert await source() == "old-token"
+    await db.set_user(42, "rob", "new-token")  # /login again: the new token
+    assert await source() == "new-token"
+    await db.set_user(42, "someone_else", "other-token")  # re-linked to another account
+    assert await source() is None
+    await db.delete_user(42)  # /logout
+    assert await source() is None
+
+
+async def test_feedback_after_logout_disables_the_buttons(services, mocked):
+    from types import SimpleNamespace
+
+    from stylus.cogs.nowplaying import RELINK
+
+    mock_user(mocked, score=1)
+    _, view, _ = await render_lb(services, "rob", owner_id=42, owner_token=_token(None))
+    sent: list[dict] = []
+
+    async def record(**kw):
+        sent.append(kw)
+
+    async def defer(**kw):
+        return None
+
+    interaction = SimpleNamespace(response=SimpleNamespace(defer=defer), edit_original_response=record,
+                                  followup=SimpleNamespace(send=record))
+    await view._set(interaction, 1)  # no feedback request: none is mocked
+    assert all(b.disabled for b in view.children) and view.is_finished()
+    assert sent[-1]["ephemeral"] and sent[-1]["embed"].description == RELINK

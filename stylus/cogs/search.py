@@ -17,6 +17,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from stylus import accounts, art, embeds, links, replies
+from stylus.accounts import TokenSource
 from stylus.art import CoverArt
 from stylus.cogs.nowplaying import map_track
 from stylus.errors import TokenRequired, UserError
@@ -1207,13 +1208,13 @@ class CardView(OwnerView):
     card in place. Only the invoker can use the menu."""
 
     def __init__(self, cards: Cards, card: Card, owner_id: int, *, candidates: Sequence[Candidate] = (),
-                 username: str | None = None, token: str | None = None, avatar_url: str | None = None,
+                 username: str | None = None, token: TokenSource | None = None, avatar_url: str | None = None,
                  timeout: float = 300.0) -> None:
         super().__init__(owner_id, timeout=timeout)
         self.cards = cards
         self.candidates = list(candidates[:MENU_SIZE])
         self.username = username
-        self._token = token
+        self._token = token  # the invoker's token, read at each pick (they may have logged out since)
         self.avatar_url = avatar_url
         self.menu: discord.ui.Select[CardView] | None = None
         if len(self.candidates) > 1:
@@ -1237,7 +1238,8 @@ class CardView(OwnerView):
 
     async def select(self, index: int) -> discord.Embed:
         cand = self.candidates[index]
-        card = await self.cards.card(cand, username=self.username, token=self._token)
+        token = await self._token() if self._token else None
+        card = await self.cards.card(cand, username=self.username, token=token)
         if self.menu is not None:
             self.menu.options = menu_options(self.candidates, index)
         self.show(card)
@@ -1263,8 +1265,10 @@ class Reply:
 
 
 async def render(cards: Cards, kind: CardKind, query: str | None, *, username: str | None,
-                 invoker_token: str | None, owner_id: int = 0, avatar_url: str | None = None) -> Reply:
-    """Build a /track, /album or /artist reply. `username` is the target (None: no user rows)."""
+                 invoker_token: str | None, owner_id: int = 0, avatar_url: str | None = None,
+                 token_source: TokenSource | None = None) -> Reply:
+    """Build a /track, /album or /artist reply. `username` is the target (None: no user rows).
+    `token_source` gives the menu the invoker's token at pick time."""
     services = cards.services
     query = clean_query(query)
     candidates: list[Candidate]
@@ -1284,7 +1288,7 @@ async def render(cards: Cards, kind: CardKind, query: str | None, *, username: s
             raise UserError(f'No {kind} found for "{embeds.sanitize(embeds.truncate(query, 200))}".')
         candidates = found
     card = await cards.card(candidates[0], username=username, token=invoker_token)
-    view = CardView(cards, card, owner_id, candidates=candidates, username=username, token=invoker_token,
+    view = CardView(cards, card, owner_id, candidates=candidates, username=username, token=token_source,
                     avatar_url=avatar_url)
     return Reply(build_embed(card, avatar_url=avatar_url), view, card)
 
@@ -1337,13 +1341,14 @@ class SearchCog(commands.Cog):
         try:
             target = await accounts.resolve_target(self.bot.db, interaction.user, user, username)
             target_name, token, avatar = target.username, target.invoker_token, target.avatar_url
+            source = accounts.token_source(self.bot.db, target.invoker_link)
         except UserError:
             if clean_query(query) and user is None and not username:
-                target_name, token, avatar = None, None, None  # unlinked invoker searching: no user rows
+                target_name, token, avatar, source = None, None, None, None  # unlinked invoker: no user rows
             else:
                 raise
         reply = await render(self.cards, kind, query, username=target_name, invoker_token=token,
-                             owner_id=interaction.user.id, avatar_url=avatar)
+                             owner_id=interaction.user.id, avatar_url=avatar, token_source=source)
         await replies.send(interaction, embed=reply.embed, view=reply.view)
         reply.view.interaction = interaction
         if not reply.view.interactive:
