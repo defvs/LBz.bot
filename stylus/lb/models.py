@@ -550,6 +550,7 @@ class PopularRecording:
     length_ms: int | None = None
     caa_id: int | None = None
     caa_release_mbid: str | None = None
+    artists: tuple[ArtistCredit, ...] = ()
 
     @classmethod
     def parse(cls, d: dict[str, Any]) -> PopularRecording:
@@ -565,4 +566,5 @@ class PopularRecording:
             length_ms=_int(d.get("length")),
             caa_id=_int(d.get("caa_id")),
             caa_release_mbid=_str(d.get("caa_release_mbid")),
+            artists=ArtistCredit.parse_list(d.get("artists")),
         )

@@ -19,7 +19,7 @@ from discord.ext import commands
 from stylus import accounts, art, embeds, links, replies
 from stylus.art import CoverArt
 from stylus.cogs.nowplaying import map_track
-from stylus.errors import UserError
+from stylus.errors import TokenRequired, UserError
 from stylus.http import _MISS, HttpError, NotFound, TTLCache
 from stylus.lb.models import ArtistCredit, EntityListeners, Feedback, Popularity, Track
 from stylus.library import Kind, Library, LibraryCache, norm, words
@@ -54,6 +54,15 @@ async def _quiet[T](coro: Awaitable[T], default: T) -> T:
     except (HttpError, asyncio.TimeoutError) as exc:
         log.debug("optional request failed: %s", exc)
         return default
+
+
+async def _gated[T](coro: Awaitable[T], default: T) -> tuple[T, bool]:
+    """Await a request LB may refuse without a token: (result, refused for want of a token).
+    Popularity is served without a token today; the invoker's own token is sent when they have one."""
+    try:
+        return await _quiet(coro, default), False
+    except TokenRequired:
+        return default, True
 
 
 async def _none() -> None:
@@ -425,11 +434,11 @@ class Cards:
     async def track(self, mbid: str, *, username: str | None, token: str | None,
                     cand: Candidate | None = None) -> TrackCard:
         lb = self.services.lb
-        metas, lib, scores, pops = await asyncio.gather(
+        metas, lib, scores, (pops, needs_token) = await asyncio.gather(
             _quiet(lb.recording_metadata([mbid]), {}),
             self.library(username, "recordings"),
             _quiet(lb.feedback_for_recordings(username, mbids=[mbid]), {}) if username else _none(),
-            _quiet(lb.recording_popularity([mbid], token=token), {}) if token else _none(),
+            _gated(lb.recording_popularity([mbid], token=token), {}),
         )
         meta = metas.get(mbid)
         rec: MBRecording | None = cand.mb if cand and isinstance(cand.mb, MBRecording) and cand.mb.mbid == mbid \
@@ -461,7 +470,7 @@ class Cards:
             album_artist=album_artist or artist, release_group_mbid=rg, release_mbid=release, length_ms=length,
             released=released, tags=tags, cover=cover, popularity=(pops or {}).get(mbid),
             user=UserCount.of(lib, mbid, artist, title) if lib else None,
-            feedback=(scores or {}).get(mbid, Feedback.NEUTRAL), needs_token=not token,
+            feedback=(scores or {}).get(mbid, Feedback.NEUTRAL), needs_token=needs_token,
         )
 
     # --- album ---
@@ -534,18 +543,15 @@ class Cards:
             top = tuple(TopTrack(r.artists, r.artist_name, r.title, r.recording_mbid, r.listen_count,
                                  r.artist_mbids) for r in mine[:TOP_N])
         if not top and tracklist:
-            if token:
-                ids_ = [t.recording_mbid for t in tracklist if t.recording_mbid]
-                pops = await _quiet(lb.recording_popularity(ids_, token=token), {})
+            ids_ = [t.recording_mbid for t in tracklist if t.recording_mbid]
+            pops, needs_token = await _gated(lb.recording_popularity(ids_, token=token), {})
 
-                def listens(t: TopTrack) -> int:
-                    return (pops.get(t.recording_mbid or "") or _NOPOP).total_listen_count or 0
+            def listens(t: TopTrack) -> int:
+                return (pops.get(t.recording_mbid or "") or _NOPOP).total_listen_count or 0
 
-                ranked = sorted((t for t in tracklist if listens(t)), key=lambda t: -listens(t))
-                top = tuple(replace(t, listens=listens(t)) for t in ranked[:TOP_N])
-                top_global = True
-            else:
-                needs_token = True
+            ranked = sorted((t for t in tracklist if listens(t)), key=lambda t: -listens(t))
+            top = tuple(replace(t, listens=listens(t)) for t in ranked[:TOP_N])
+            top_global = bool(top)
         lengths = [t.listens for t in tracklist]  # TopTrack.listens holds the length in a tracklist
         return AlbumCard(
             mbid=mbid, title=title, artist=artist, credits=credits, types=types, released=released,
@@ -589,13 +595,10 @@ class Cards:
             top = tuple(TopTrack(r.artists, r.artist_name, r.title, r.recording_mbid, r.listen_count,
                                  r.artist_mbids) for r in mine[:TOP_N])
         if not top:
-            if token:
-                popular = await _quiet(lb.top_recordings_for_artist(mbid, token=token), [])
-                top = tuple(TopTrack((), p.artist_name, p.title, p.recording_mbid, p.total_listen_count,
-                                     p.artist_mbids) for p in popular[:TOP_N])
-                top_global = bool(top)
-            else:
-                needs_token = True
+            popular, needs_token = await _gated(lb.top_recordings_for_artist(mbid, token=token), [])
+            top = tuple(TopTrack(p.artists, p.artist_name, p.title, p.recording_mbid, p.total_listen_count,
+                                 p.artist_mbids) for p in popular[:TOP_N])
+            top_global = bool(top)
         return ArtistCard(
             mbid=mbid, name=name, type=type_, area=area, begin_year=begin, end_year=end,
             disambiguation=mba.disambiguation if mba else None, tags=tags, image=image, listeners=listeners,
