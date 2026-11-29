@@ -21,7 +21,6 @@ from stylus.cogs.stats import (
     KINDS,
     MAX_ITEMS,
     RANGE_CHOICES,
-    RecentList,
     TopList,
     build_top_embed,
     format_span,
@@ -171,16 +170,8 @@ async def test_top_list_fetches_lazily_and_caches() -> None:
     assert MAX_ITEMS == 1000
 
 
-async def test_top_list_cover_of_first_album() -> None:
-    svc, _ = services({"/stats/user/maladju/release-groups": "maladju_release_groups_month"})
-    top = TopList(svc, KINDS["albums"], "maladju", StatsRange.MONTH)
-    await top.load()
-    first = top.first.items[0]
-    assert top.cover is not None and first.caa_release_mbid in top.cover.thumb_url
-
-
-async def test_top_artists_thumbnail_is_the_first_artists_photo(monkeypatch) -> None:
-    svc, _ = services({"/stats/user/maladju/artists": "maladju_artists_week"})
+async def test_top_lists_have_no_thumbnail(monkeypatch) -> None:
+    """Owner: no cover art on embeds that list several results."""
     asked: list[str] = []
 
     async def artist_image(http: Any, mbid: str) -> CoverArt:
@@ -188,23 +179,16 @@ async def test_top_artists_thumbnail_is_the_first_artists_photo(monkeypatch) -> 
         return CoverArt(thumb_url="https://x/250.jpg", large_url="https://x/1280.jpg", full_url="https://x/full.jpg")
 
     monkeypatch.setattr(art, "artist_image", artist_image)
-    top = TopList(svc, KINDS["artists"], "maladju", StatsRange.WEEK)
-    await top.load()
-    assert asked == [top.first.items[0].mbid]
-    embed = await top.render(0)
-    assert embed.thumbnail.url == "https://x/full.jpg"  # full size, through embeds.apply_cover
-
-
-async def test_top_artists_without_photo_have_no_thumbnail(monkeypatch) -> None:
-    svc, _ = services({"/stats/user/maladju/artists": "maladju_artists_week"})
-
-    async def artist_image(http: Any, mbid: str) -> None:
-        raise NotFound(404, "no", "https://www.wikidata.org/w/api.php")
-
-    monkeypatch.setattr(art, "artist_image", artist_image)
-    top = TopList(svc, KINDS["artists"], "maladju", StatsRange.WEEK)
-    await top.load()
-    assert (await top.render(0)).thumbnail.url is None
+    for kind, path, name, range_ in (
+        ("albums", "/stats/user/maladju/release-groups", "maladju_release_groups_month", StatsRange.MONTH),
+        ("artists", "/stats/user/maladju/artists", "maladju_artists_week", StatsRange.WEEK),
+    ):
+        svc, http = services({path: name})
+        top = TopList(svc, KINDS[kind], "maladju", range_)
+        await top.load()
+        assert (await top.render(0)).thumbnail.url is None
+        assert not [c for c in http.calls if "coverartarchive" in str(c[0])]
+    assert asked == []
 
 
 # --- empty states ------------------------------------------------------------------------------
@@ -392,25 +376,23 @@ async def test_recent_with_playing_now_from_fixtures() -> None:
     recent = await stats.render_recent(svc, "maladju")
     # 14 recorded listens (trimmed fixture, so the history ends there) + the playing-now track
     assert recent.exhausted and recent.available == 15 and recent.page_count == 3
-    # the playing-now track has no MBIDs: the thumbnail is the newest submitted listen's cover
-    vla = fixture("maladju_listens")["body"]["payload"]["listens"][0]["track_metadata"]["mbid_mapping"]
-    assert recent.cover is not None and vla["caa_release_mbid"] in recent.cover.thumb_url
     embed = await recent.render(0)
+    assert embed.thumbnail.url is None  # owner: no cover art on multi-result embeds
     blocks = embed.description.split("\n")
     # playing-now track has no MBIDs: every part links to an LB search
     assert re.fullmatch(r"\*\*\[Trifonic\]\(\S+search_type=artist\) - \[Parks On Fire\]\(\S+search_type=track\)\*\*",
                         blocks[0])
-    assert re.fullmatch(r"-# Now playing · \[Trifonic\]\(\S+\) - \[Emergence\]\(\S+search_type=album\)", blocks[1])
+    assert re.fullmatch(r"-# Now playing · \[Emergence\]\(\S+search_type=album\)", blocks[1])
+    assert blocks[2] == ""  # a blank line between listens
     assert re.fullmatch(r"\*\*\[Carbon Based Lifeforms\]\(https://listenbrainz.org/artist/\S+/\) - "
-                        r"\[Vla\]\(https://listenbrainz.org/track/\S+/\)\*\*", blocks[2])
-    assert re.fullmatch(r"-# <t:1795947856:R> · \[Carbon Based Lifeforms\]\(\S+\) - "
-                        r"\[Vla\]\(https://listenbrainz.org/album/\S+/\)", blocks[3])
-    assert len(blocks) == 12  # 6 entries, two lines each
+                        r"\[Vla\]\(https://listenbrainz.org/track/\S+/\)\*\*", blocks[3])
+    assert re.fullmatch(r"-# <t:1795947856:R> · \[Vla\]\(https://listenbrainz.org/album/\S+/\)", blocks[4])
+    assert len(blocks) == 17  # 6 entries of two lines, blank lines between them
     assert embed.title == "Recent listens" and embed.url == "https://listenbrainz.org/user/maladju/"
     total = fixture("maladju_listen_count")["body"]["payload"]["count"]
     assert embed.footer.text == f"Page 1/3 · {total:,} listens"
     last = await recent.render(2)
-    assert len(last.description.split("\n")) == 6  # entries 13-15
+    assert len(last.description.split("\n")) == 8  # entries 13-15
     assert count_calls(http, "/user/maladju/listens") == 1
 
 

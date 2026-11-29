@@ -317,7 +317,7 @@ async def test_track_card(cards, mocked):
     lines = description_lines(embed)
     artist_link = f"[Radiohead]({links.lb_artist(RADIOHEAD)})"
     assert lines[0] == f"**{artist_link} - [Let Down]({links.lb_track(LET_DOWN)})**"
-    assert lines[1] == f"{artist_link} - [OK Computer]({links.lb_album(OK_COMPUTER)})"
+    assert lines[1] == f"[OK Computer]({links.lb_album(OK_COMPUTER)})"
     assert lines[2].startswith("4:59 · Released 1997-05-21")
     pop = fx("lb_popularity_let_down")[0]
     assert f"**{pop['total_listen_count']:,}** listens · **{pop['total_user_count']:,}** listeners" in embed.description

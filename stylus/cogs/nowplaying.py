@@ -13,7 +13,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from stylus import accounts, art, embeds, links, replies
+from stylus import accounts, art, embeds, replies
 from stylus.accounts import TokenSource
 from stylus.art import CoverArt
 from stylus.errors import UserError

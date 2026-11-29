@@ -14,8 +14,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from stylus import accounts, art, embeds, links, views
-from stylus.art import CoverArt
+from stylus import accounts, embeds, links, views
 from stylus.cogs.nowplaying import _is_current_play, map_track
 from stylus.errors import UserError
 from stylus.http import HttpError, NotFound
@@ -208,15 +207,6 @@ class TopKind:
     chart: Literal["top-artists", "top-albums", "top-tracks"]
     line: Callable[[Any], Line]
     fetch: Callable[[Services, str, StatsRange, int, int], Awaitable[StatsPage[Any] | None]]
-    cover: Callable[[Services, Any], Awaitable[CoverArt | None]]  # thumbnail for the #1 entry
-
-
-def _release_cover(s: Services, item: Any) -> Awaitable[CoverArt | None]:
-    return art.resolve_cover_of(s.http, item)
-
-
-async def _artist_photo(s: Services, item: StatArtist) -> CoverArt | None:
-    return await art.artist_image(s.http, item.mbid) if item.mbid else None
 
 
 def _fetch_artists(s: Services, user: str, r: StatsRange, count: int, offset: int) -> Awaitable[Any]:
@@ -232,9 +222,9 @@ def _fetch_tracks(s: Services, user: str, r: StatsRange, count: int, offset: int
 
 
 KINDS: dict[Kind, TopKind] = {
-    "artists": TopKind("artists", "Top artists", "artist", "top-artists", artist_line, _fetch_artists, _artist_photo),
-    "albums": TopKind("albums", "Top albums", "album", "top-albums", album_line, _fetch_albums, _release_cover),
-    "tracks": TopKind("tracks", "Top tracks", "track", "top-tracks", track_line, _fetch_tracks, _release_cover),
+    "artists": TopKind("artists", "Top artists", "artist", "top-artists", artist_line, _fetch_artists),
+    "albums": TopKind("albums", "Top albums", "album", "top-albums", album_line, _fetch_albums),
+    "tracks": TopKind("tracks", "Top tracks", "track", "top-tracks", track_line, _fetch_tracks),
 }
 
 
@@ -279,7 +269,6 @@ class TopList:
     range: StatsRange
     avatar_url: str | None = None
     first: StatsPage[Any] | None = None
-    cover: CoverArt | None = None
     chunks: dict[int, tuple[Any, ...]] = field(default_factory=dict)
     fetches: int = 0
 
@@ -302,10 +291,6 @@ class TopList:
         self.chunks[0] = page.items
         if page.user_name:
             self.username = page.user_name
-        try:
-            self.cover = await self.kind.cover(self.services, page.items[0])
-        except (HttpError, asyncio.TimeoutError):
-            self.cover = None
 
     @property
     def total(self) -> int:
@@ -330,20 +315,17 @@ class TopList:
     async def render(self, index: int) -> discord.Embed:
         assert self.first is not None, "load() first"
         return build_top_embed(self.kind, self.first, await self.items(index), index=index,
-                               page_count=self.page_count, username=self.username, avatar_url=self.avatar_url,
-                               cover=self.cover)
+                               page_count=self.page_count, username=self.username, avatar_url=self.avatar_url)
 
 
 def build_top_embed(kind: TopKind, meta: StatsPage[Any], items: Sequence[Any], *, index: int, page_count: int,
-                    username: str, avatar_url: str | None = None, cover: CoverArt | None = None,
-                    now: datetime | None = None) -> discord.Embed:
+                    username: str, avatar_url: str | None = None, now: datetime | None = None) -> discord.Embed:
     now = now or datetime.now(UTC)
     range_ = meta.range
     embed = embeds.base(f"{kind.title} {range_phrase(range_)}",
                         url=links.lb_user_stats(username, range_, chart=kind.chart))
     embed.description = fit_lines([kind.line(x) for x in items], start=index * PAGE_SIZE + 1) or None
     embeds.set_lb_author(embed, username, icon_url=avatar_url)
-    embeds.apply_cover(embed, cover)
     span = (format_span(meta.from_ts, meta.to_ts)
             if range_ is not StatsRange.ALL_TIME and meta.from_ts and meta.to_ts else None)
     embeds.set_footer(
@@ -371,23 +353,21 @@ RECENT_MAX = 500  # listens reachable by paging back (5 requests at most)
 
 
 def recent_line(listen: Listen) -> Line:
-    """`**[Artist](..) - [Title](..)**` then a subtext line `-# <time> · [Artist](..) - [Album](..)`."""
+    """`**[Artist](..) - [Title](..)**` then a subtext line `-# <time> · [Album](..)`."""
     track = short(listen.track)
     when = "Now playing" if listen.playing_now or listen.listened_at is None else embeds.timestamp(listen.listened_at)
-    album = embeds.linked_album(track)
+    album = embeds.linked_album_title(track)
     linked = f"{embeds.linked_track(track, bold=True)}\n-# {when}" + (embeds.SEP + album if album else "")
     plain = (f"{_bold(_plain(track.artist_name, track.title))}\n-# {when}"
-             + (embeds.SEP + _plain(track.artist_name, track.release_name) if track.release_name else ""))
+             + (embeds.SEP + embeds.sanitize(track.release_name) if track.release_name else ""))
     return Line(linked, plain)
 
 
 def build_recent_embed(entries: Sequence[Listen], *, index: int, page_count: int, username: str,
-                       total_listens: int | None, avatar_url: str | None = None,
-                       cover: CoverArt | None = None) -> discord.Embed:
+                       total_listens: int | None, avatar_url: str | None = None) -> discord.Embed:
     embed = embeds.base("Recent listens", url=links.lb_user(username))
-    embed.description = fit_lines([recent_line(x) for x in entries]) or None
+    embed.description = fit_lines([recent_line(x) for x in entries], sep="\n\n") or None
     embeds.set_lb_author(embed, username, icon_url=avatar_url)
-    embeds.apply_cover(embed, cover)
     embeds.set_footer(embed, f"Page {index + 1}/{page_count}",
                       embeds.plural(total_listens, "listen") if total_listens is not None else None)
     return embeds.fit(embed)
@@ -404,7 +384,6 @@ class RecentList:
     total_listens: int | None = None
     exhausted: bool = False
     avatar_url: str | None = None
-    cover: CoverArt | None = None
     fetches: int = 0
 
     @property
@@ -452,10 +431,6 @@ class RecentList:
         if playing is not None:
             mapped = await _quiet(map_track(self.services, playing.track, token=invoker_token, hint=hint), None)
             self.playing = replace(playing, track=mapped.track) if mapped else playing
-        # cover of the top entry; an unmapped playing-now track falls back to the newest submitted listen
-        for listen in (self.playing, newest):
-            if listen is not None and self.cover is None:
-                self.cover = await _quiet(art.resolve_cover_of(self.services.http, listen.track), None)
 
     async def entries(self, index: int) -> list[Listen]:
         lo, hi = index * RECENT_PAGE_SIZE, (index + 1) * RECENT_PAGE_SIZE
@@ -468,7 +443,7 @@ class RecentList:
     async def render(self, index: int) -> discord.Embed:
         entries = await self.entries(index)
         return build_recent_embed(entries, index=index, page_count=self.page_count, username=self.username,
-                                  total_listens=self.total_listens, avatar_url=self.avatar_url, cover=self.cover)
+                                  total_listens=self.total_listens, avatar_url=self.avatar_url)
 
 
 async def _quiet[T](coro: Any, default: T) -> T:

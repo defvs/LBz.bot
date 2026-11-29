@@ -40,7 +40,7 @@ async def test_last_listen_mapped(services, mocked):
     assert "title" not in e and "url" not in e
     lines = e["description"].split("\n")
     assert lines[0] == f"**{ROY} - [Some Resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)**"
-    assert lines[1] == f"[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc-5832-49d2-a93e-463032631a2f/)"
+    assert lines[1] == "[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc-5832-49d2-a93e-463032631a2f/)"
     assert lines[2] == ""
     assert lines[3].startswith(f"Previous: {ROY} feat. [Susanne Sundfør](https://listenbrainz.org/artist/")
     assert lines[3].endswith(" - [Tell Him](https://listenbrainz.org/track/46f0b53f-6731-457c-93e7-57cff0e5b0c2/)")

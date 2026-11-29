@@ -1038,11 +1038,11 @@ def track_heading(card: TrackCard) -> str:
 
 
 def track_album_line(card: TrackCard) -> str:
-    """`[Album artist](artist) - [Album](album)`, linking the track's credited artists named in the album artist."""
+    """`[Album](album)`: the album name only (owner: no album artist under a track)."""
     album_artist = card.album_artist or card.artist
     within = f" {norm(album_artist)} "
     credits = tuple(c for c in card.credits if norm(c.name) and f" {norm(c.name)} " in within)
-    return embeds.linked_album(_ref(album_artist, credits,
+    return embeds.linked_album_title(_ref(album_artist, credits,
                                     release_name=card.album, release_group_mbid=card.release_group_mbid,
                                     release_mbid=card.release_mbid))
 
