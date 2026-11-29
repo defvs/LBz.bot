@@ -1,0 +1,2025 @@
+{
+ "created": "2026-11-29T12:04:58.227Z",
+ "count": 72,
+ "offset": 0,
+ "release-groups": [
+  {
+   "id": "1c82e9ee-02ac-47d9-8a67-9ab03abef57b",
+   "title": "BlackStar Republic",
+   "artist-credit": [
+    {
+     "name": "BlackStar Republic",
+     "artist": {
+      "id": "b52d71fd-cdf4-4f46-b78c-6deab6a0a93f",
+      "name": "BlackStar Republic"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2015-03-28",
+   "score": 100,
+   "releases": [
+    {
+     "id": "44a24690-8383-4cd0-9c17-57b47459640a",
+     "title": "BlackStar Republic",
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "8f39d501-59b4-3cc1-b184-7150a0d63547",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "YahZarah",
+     "artist": {
+      "id": "91452dff-3579-4e6a-8849-81068cd73831",
+      "name": "YahZarah"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2003-09-23",
+   "score": 79,
+   "releases": [
+    {
+     "id": "9e9d99b6-5433-4645-a7fd-efc361bde51f",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "767c6f39-c11f-4d26-9446-f4c84fbc3315",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Parasol Caravan",
+     "artist": {
+      "id": "4d37ede9-31ac-456e-b4d8-ab343fe8e188",
+      "name": "Parasol Caravan"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2018-05-14",
+   "score": 79,
+   "releases": [
+    {
+     "id": "52b7de2b-304f-4708-a72a-6800ddf3ef5a",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "51521654-eb07-4dff-ab2b-08f06ed0fa74",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Kursa",
+     "artist": {
+      "id": "81c1d20c-e9d4-422b-8b98-f3c913b94286",
+      "name": "Kursa"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2020-09-18",
+   "score": 79,
+   "releases": [
+    {
+     "id": "ea702736-304c-443d-9218-e8643fb08ede",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "8008240a-5942-4c94-9be9-df5d4fcc9039",
+   "title": "BlackStar",
+   "artist-credit": [
+    {
+     "name": "Xtortion Audio",
+     "artist": {
+      "id": "a1022102-2155-40ba-a918-2267097450c9",
+      "name": "Xtortion Audio"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2019-10-31",
+   "score": 79,
+   "releases": [
+    {
+     "id": "4636f2bc-1133-4113-89b1-68c7d9db9ae0",
+     "title": "BlackStar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "26cbdd8f-1e72-4f32-b0b1-d438a45cba95",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Todd Dammit Kerns",
+     "artist": {
+      "id": "ceacd321-4234-406f-8420-1fee0926ab0a",
+      "name": "Todd Kerns"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2022-05-05",
+   "score": 79,
+   "releases": [
+    {
+     "id": "de877495-46a7-4ab5-8c09-57e545bc051c",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "abf88289-9e63-4753-9b90-12e3808a6bc0",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Kwoon",
+     "artist": {
+      "id": "da2c5d58-5e5b-41d8-9c14-2bee47394644",
+      "name": "Kwoon"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2023-02-01",
+   "score": 79,
+   "releases": [
+    {
+     "id": "55618481-e81a-4628-abd4-c39840790cb4",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "0befc270-0612-4c37-bff8-e836b9a4a720",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "joinphrase": " feat. ",
+     "name": "Carlos Jean",
+     "artist": {
+      "id": "7f9247c8-4733-46a0-86f6-49f692e8d521",
+      "name": "Carlos Jean"
+     }
+    },
+    {
+     "joinphrase": ", ",
+     "name": "Ferrara",
+     "artist": {
+      "id": "5cb7b362-b263-43cd-9203-8c9296169d79",
+      "name": "Ferrara"
+     }
+    },
+    {
+     "joinphrase": ", ",
+     "name": "Electric Nana",
+     "artist": {
+      "id": "f7d22066-e468-4516-9830-ab9c2cddd253",
+      "name": "Electric Nana"
+     }
+    },
+    {
+     "joinphrase": ", ",
+     "name": "Macadamia",
+     "artist": {
+      "id": "782e7abe-94f7-4eaa-b602-ea57b5b0d9c1",
+      "name": "Macadamia"
+     }
+    },
+    {
+     "joinphrase": " & ",
+     "name": "Stelion",
+     "artist": {
+      "id": "ac23c631-d8bd-446a-ab6d-14b560784b75",
+      "name": "Stelion"
+     }
+    },
+    {
+     "name": "Tolo Servera",
+     "artist": {
+      "id": "64e7906f-9a35-417b-abf1-d7ebc74367cd",
+      "name": "Tolo Servera"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2012-02-07",
+   "score": 79,
+   "releases": [
+    {
+     "id": "53402606-340f-49f0-a5aa-4efdaafd5290",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "ccbfbcb7-a35f-41bb-a05e-d0cab4f238dd",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Dead Body Collection",
+     "artist": {
+      "id": "d86d8546-589e-4e69-bd89-0bd609835f53",
+      "name": "Dead Body Collection"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "secondary-types": [
+    "Demo"
+   ],
+   "first-release-date": "2012-04-10",
+   "score": 79,
+   "releases": [
+    {
+     "id": "42411a16-d35c-4d9c-ac5e-4bff069868dc",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "30c58e2f-7ee5-4a13-b83f-baf0a77660aa",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Between Planets",
+     "artist": {
+      "id": "e81bfb3c-fd45-40d8-8388-4857126d1a60",
+      "name": "Between Planets"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2024-08-16",
+   "score": 79,
+   "releases": [
+    {
+     "id": "a74d3c86-a8f5-4d58-9bee-20071cd86d55",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "6dac20f3-f17c-4a44-8583-bbc83d11ba07",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Vampire Beach Babes",
+     "artist": {
+      "id": "5457d441-1d51-4421-b35a-5020581f9cfd",
+      "name": "Vampire Beach Babes"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2025-07-23",
+   "score": 79,
+   "releases": [
+    {
+     "id": "e23d3d1f-b1f5-4955-812d-6371d0c7e97c",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "a120c7e5-caed-4f27-97a3-a2722e3ab8e7",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "MoodFreak",
+     "artist": {
+      "id": "b84676b3-45d0-4191-b1b7-70befd843493",
+      "name": "MoodFreak"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2018-04-05",
+   "score": 79,
+   "releases": [
+    {
+     "id": "8e9af718-077e-4ca8-8a35-e9859b3b1e51",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "8d3058ae-3d2d-41c0-b2f2-98b56290dfc6",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "nosfe",
+     "artist": {
+      "id": "ea5a5281-685a-41d5-84d4-1c23d3e998ae",
+      "name": "nosfe"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2004",
+   "score": 79,
+   "releases": [
+    {
+     "id": "97215905-3890-4a89-aa0e-0c94cb388031",
+     "title": "Blackstar",
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "422ada2d-2d95-480c-841f-027801a50580",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Kelvyn Boy",
+     "artist": {
+      "id": "d21ac393-27df-4c83-b911-5640cb7d6036",
+      "name": "Kelvyn Boy"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2020-11-06",
+   "score": 79,
+   "releases": [
+    {
+     "id": "4a27f9a6-9e93-4a1f-8ecd-8b8089e28370",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "11bce3b2-a90a-4f19-9637-2ad7fd035fc5",
+   "title": "blackStär☆",
+   "artist-credit": [
+    {
+     "name": "Trey Skies",
+     "artist": {
+      "id": "416fbc4a-c0e6-4220-afb8-25d50c6dd51b",
+      "name": "Trey Skies"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2023-04-14",
+   "score": 79,
+   "releases": [
+    {
+     "id": "ec0a75b1-01c3-4291-856e-529a15caa954",
+     "title": "blackStär☆",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "35e44acf-a61f-47ca-9111-5a3e64b267a9",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "name": "Georgie Davis",
+     "artist": {
+      "id": "b32f680d-57d6-4e36-adee-ada7a7cc39d7",
+      "name": "Georgie Davis"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "1985",
+   "score": 79,
+   "releases": [
+    {
+     "id": "cc5794c5-1650-477c-83c3-46eebbaecda3",
+     "title": "Blackstar",
+     "status": "Official"
+    },
+    {
+     "id": "d4aae2a4-dd2d-4dcb-aaae-fdc96a693822",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "f01e8527-d236-4a7d-8d15-d054fc9f3db7",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Talib Kweli",
+     "artist": {
+      "id": "bb3cbea2-5ad4-4917-bc84-8a1975d40315",
+      "name": "Talib Kweli"
+     }
+    },
+    {
+     "name": "Lupe Fiasco",
+     "artist": {
+      "id": "cf15719f-51f9-4db8-a15d-5eed9664ce69",
+      "name": "Lupe Fiasco"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2020-01-17",
+   "score": 79,
+   "releases": [
+    {
+     "id": "6f8b829b-e1fa-483f-9475-be1deaad22cc",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "fa57550c-9d02-4636-aad9-5b025b478c69",
+   "title": "Blackstar",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "The Drums",
+     "artist": {
+      "id": "c3ecef5d-84f3-4942-8c24-0a626343c3f4",
+      "name": "The Drums"
+     }
+    },
+    {
+     "name": "Genesis Owusu",
+     "artist": {
+      "id": "632258cb-4ab5-4f2d-be29-bcc641a275eb",
+      "name": "Genesis Owusu"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2026-10-16",
+   "score": 79,
+   "releases": [
+    {
+     "id": "97d1a3a1-1006-4d37-9bb7-815d7d8de94b",
+     "title": "Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "b75d8f42-f734-4e9f-83ab-9a0c1323d255",
+   "title": "Wish Upon a Blackstar",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2012-06-12",
+   "score": 78,
+   "releases": [
+    {
+     "id": "ba38e98c-813d-40d9-be0e-b0616cb72de7",
+     "title": "Wish Upon a Blackstar",
+     "status": "Official"
+    },
+    {
+     "id": "51eaffde-b536-45f5-ac24-88984be7fad1",
+     "title": "Wish Upon a Blackstar (Deluxe Edition)",
+     "status": "Official"
+    },
+    {
+     "id": "997dc866-e27e-4d66-a52e-4c55257d59e3",
+     "title": "Wish Upon a Blackstar",
+     "status": "Official"
+    },
+    {
+     "id": "fb00c82e-b517-4297-9e07-a88fee792579",
+     "title": "Wish Upon a Blackstar",
+     "status": "Official"
+    },
+    {
+     "id": "27b110ec-be31-432c-9c90-5bf0e0ca4d2a",
+     "title": "Wish Upon a Blackstar",
+     "status": "Official"
+    },
+    {
+     "id": "d6bab60f-cbda-45f4-82eb-a183b0c66ff1",
+     "title": "Wish Upon a Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "804cd846-dc91-4d6d-959d-b1049163757c",
+   "title": "Remixed Upon a Blackstar",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "secondary-types": [
+    "Compilation",
+    "Remix"
+   ],
+   "first-release-date": "2018-11-23",
+   "score": 78,
+   "releases": [
+    {
+     "id": "9fdac812-46c6-4ca5-9ed3-24aa693362a0",
+     "title": "Remixed Upon a Blackstar",
+     "status": "Official"
+    },
+    {
+     "id": "39f6ed3b-ce8a-4f99-bce6-ecf41edf0878",
+     "title": "Remixed Upon a Blackstar (Instrumentals)",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "3737c49f-3a81-412b-9132-a2f97711fe5b",
+   "title": "Blackstar Rising",
+   "artist-credit": [
+    {
+     "name": "Abaddon",
+     "artist": {
+      "id": "916b6e70-4a6b-49b9-95e2-ce6cd6395830",
+      "name": "Abaddon"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2016-12-23",
+   "score": 68,
+   "releases": [
+    {
+     "id": "4ae8e4ce-f85b-48e8-98ad-3aab9367fb27",
+     "title": "Blackstar Rising",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "7299d669-f068-4986-9b7d-06bb4a315758",
+   "title": "blackstar rising",
+   "artist-credit": [
+    {
+     "name": "kwasi kao",
+     "artist": {
+      "id": "f6574265-ccf5-4c42-be4e-e82daf6d2955",
+      "name": "Kwasi Kao"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2025-01-17",
+   "score": 68,
+   "releases": [
+    {
+     "id": "2c23c126-5b1a-4e95-a703-be208c118609",
+     "title": "blackstar rising",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "4cb2fe17-8f8f-470d-9573-07e8cff45d21",
+   "title": "blackstar boulevard",
+   "artist-credit": [
+    {
+     "name": "kwasi kao",
+     "artist": {
+      "id": "f6574265-ccf5-4c42-be4e-e82daf6d2955",
+      "name": "Kwasi Kao"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2025-11-11",
+   "score": 68,
+   "releases": [
+    {
+     "id": "d3869192-b93f-4ce0-af97-9c323093db4d",
+     "title": "blackstar boulevard",
+     "status": "Official"
+    },
+    {
+     "id": "8863c022-87bb-4152-85e7-fa1568bf321a",
+     "title": "blackstar boulevard",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "f19a1117-14e3-4e83-a472-71802f4e8bd0",
+   "title": "Blackstar Diamond",
+   "artist-credit": [
+    {
+     "name": "Forty Shades",
+     "artist": {
+      "id": "fe8e2a74-f758-45f7-b86e-7980dda8d30b",
+      "name": "Forty Shades"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2018-04-27",
+   "score": 68,
+   "releases": [
+    {
+     "id": "98926388-f8c3-4c5e-99fd-083b95ba6abb",
+     "title": "Blackstar Diamond",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "402bdc68-782d-4689-b79a-7e525cc26b4a",
+   "title": "Blackstar Promo",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Carδamo",
+     "artist": {
+      "id": "d6b4158c-c8bd-4c41-913b-5088a06f4cc2",
+      "name": "Carδamo"
+     }
+    },
+    {
+     "name": "ExJayNine",
+     "artist": {
+      "id": "d9ecc5b5-2bc3-4847-b922-bcedde5d41a3",
+      "name": "exjaynine"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2026-10-16",
+   "score": 68,
+   "releases": [
+    {
+     "id": "c58c754a-63b6-4662-bc9d-cb609bc7398d",
+     "title": "Blackstar Promo",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "902e4653-a038-4666-b608-b31b2feeb15e",
+   "title": "★",
+   "artist-credit": [
+    {
+     "name": "David Bowie",
+     "artist": {
+      "id": "5441c29d-3602-4898-b1a1-b77fa23b8e50",
+      "name": "David Bowie"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2015-11-20",
+   "score": 62,
+   "releases": [
+    {
+     "id": "56c67a5e-2f62-4d39-86f3-3bce7678278d",
+     "title": "Blackstar",
+     "status": "Promotion"
+    },
+    {
+     "id": "3ca4a95c-781c-4194-abae-0f285887976a",
+     "title": "★",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "89a92ccf-6050-4c59-864b-750f55ff677e",
+   "title": "Blackstar: Original Score",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "secondary-types": [
+    "Soundtrack"
+   ],
+   "first-release-date": "2015-09-15",
+   "score": 62,
+   "releases": [
+    {
+     "id": "744d0893-4688-4dd4-bef6-8e348b7ddcf7",
+     "title": "Blackstar (Original Score)",
+     "status": "Official"
+    },
+    {
+     "id": "e0fc46c0-13ac-4fb5-ac56-72881884bbfb",
+     "title": "Blackstar: Original Score",
+     "status": "Official"
+    },
+    {
+     "id": "ddaaa74a-a977-409d-a668-6b04fe7fd402",
+     "title": "Blackstar: Original Score",
+     "status": "Official"
+    },
+    {
+     "id": "f98a0184-1920-4e0f-8b86-66f99991e854",
+     "title": "Blackstar: Original Score",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "fc19b235-f6d6-44fe-8c0b-4fe938866269",
+   "title": "mcmxviii. our blackstar",
+   "artist-credit": [
+    {
+     "name": "Brain Ape",
+     "artist": {
+      "id": "6f697e66-0f1f-4aa9-944f-5c34fe7a09f7",
+      "name": "Brain Ape"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2025-12-06",
+   "score": 60,
+   "releases": [
+    {
+     "id": "77949592-93e5-445b-8cef-c003bef67320",
+     "title": "mcmxviii. our blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "57647168-3d07-4130-8080-9cb7b9d2e117",
+   "title": "Blackstar Oppression Regime",
+   "artist-credit": [
+    {
+     "name": "Rapid",
+     "artist": {
+      "id": "ed3f6d9e-d721-47d9-a642-d1804fe71243",
+      "name": "Rapid"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2023-05-26",
+   "score": 60,
+   "releases": [
+    {
+     "id": "8a589658-2504-4170-a2a6-bee236278178",
+     "title": "Blackstar Oppression Regime",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "a5f590fd-e3de-4d64-8be9-915257e21385",
+   "title": "Blackstar Oppression Regime",
+   "artist-credit": [
+    {
+     "name": "Rapid",
+     "artist": {
+      "id": "ed3f6d9e-d721-47d9-a642-d1804fe71243",
+      "name": "Rapid"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2022-04-01",
+   "score": 60,
+   "releases": [
+    {
+     "id": "760f2532-f8b8-4c72-8f0b-bce0b7da82c9",
+     "title": "Blackstar Oppression Regime",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "455672ff-670f-396e-8184-b75a03e54232",
+   "title": "Thee Blackstar?/Redstar! Arkestar",
+   "artist-credit": [
+    {
+     "name": "Thee Dust Rackets",
+     "artist": {
+      "id": "18944822-b1d9-45dd-a77b-c40f74e2a701",
+      "name": "Hope of the States"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "score": 53,
+   "releases": [
+    {
+     "id": "374ca4ce-b49c-45bb-b253-5875c8e50b82",
+     "title": "Thee Blackstar?/Redstar! Arkestar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "761b621e-b839-46c4-af8d-b1f4b929d263",
+   "title": "Live Upon a Blackstar",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "secondary-types": [
+    "Live"
+   ],
+   "first-release-date": "2012-03-26",
+   "score": 53,
+   "releases": [
+    {
+     "id": "a59cbc50-3805-4f4a-a541-f3072a10fbe3",
+     "title": "Live Upon a Blackstar",
+     "status": "Official"
+    },
+    {
+     "id": "fb8e86dd-7a4e-4251-b240-48a202616f3c",
+     "title": "Live Upon a Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "4d7ac94b-088e-40e7-a671-57c5a780154c",
+   "title": "Blackstar Act Two: Awakening",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "secondary-types": [
+    "Soundtrack"
+   ],
+   "first-release-date": "2014-06-03",
+   "score": 53,
+   "releases": [
+    {
+     "id": "045c0c73-f6f5-48a5-ab37-472a59198c80",
+     "title": "Blackstar Act Two: Awakening",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "1ea856f7-cc8b-496c-bde2-91845a720d0c",
+   "title": "Bowie Cello Symphonic: Blackstar",
+   "artist-credit": [
+    {
+     "joinphrase": " ★ ",
+     "name": "Maya Beiser",
+     "artist": {
+      "id": "838f60ad-bed1-467c-ac23-302d12440fa4",
+      "name": "Maya Beiser"
+     }
+    },
+    {
+     "name": "Evan Ziporyn",
+     "artist": {
+      "id": "50c0bbbc-231a-4baf-80d7-83adb00fd0f5",
+      "name": "Evan Ziporyn"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2020-01-10",
+   "score": 53,
+   "releases": [
+    {
+     "id": "15e30eff-4164-4130-b6e1-89103bd56804",
+     "title": "Bowie Cello Symphonic: Blackstar",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "1d1f02d4-0833-4b33-877d-7606d5f4d581",
+   "title": "Blackstar Act One: Purified",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "secondary-types": [
+    "Soundtrack"
+   ],
+   "first-release-date": "2013-12-03",
+   "score": 53,
+   "releases": [
+    {
+     "id": "5692f450-2727-4561-a9d4-1976522361fb",
+     "title": "Blackstar Act One: Purified",
+     "status": "Official"
+    },
+    {
+     "id": "2abe4146-f1c1-43af-892e-4e54c5a902bf",
+     "title": "Blackstar Act One: Purified",
+     "status": "Official"
+    },
+    {
+     "id": "50eb9856-127f-4a36-a3f3-9be737d895b1",
+     "title": "Blackstar Act One: Purified",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "5db10342-a736-4810-9b0a-ba8230899ca6",
+   "title": "The Blackstar: The Lost Filez",
+   "artist-credit": [
+    {
+     "name": "Joey Stylez",
+     "artist": {
+      "id": "ce678796-2040-4206-b1eb-7703fd0ce58c",
+      "name": "Joey Stylez"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2010-12-15",
+   "score": 48,
+   "releases": [
+    {
+     "id": "2b81826c-c95a-450d-8eaf-ad311d433590",
+     "title": "The Blackstar: The Lost Filez",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "55659aa5-c631-49f7-89ff-b71009790dcc",
+   "title": "Wish Upon a Blackstar, Chapter 04",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2011-06-28",
+   "score": 44,
+   "releases": [
+    {
+     "id": "bf7cbb1b-102c-4c48-b591-120a5e006bdc",
+     "title": "Wish Upon a Blackstar, Chapter 04",
+     "status": "Official"
+    },
+    {
+     "id": "7b47b2ac-ab7e-4164-8d86-482a241a9482",
+     "title": "Wish Upon a Blackstar, Chapter 04",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "ed51bf93-ed79-4e4a-a946-59b5c559a9c6",
+   "title": "Wish Upon a Blackstar, Chapter 01",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2009-08-25",
+   "score": 44,
+   "releases": [
+    {
+     "id": "c63b51ed-f595-427f-a6f2-c65603ca4090",
+     "title": "Wish Upon a Blackstar, Chapter 01",
+     "status": "Official"
+    },
+    {
+     "id": "5703765e-a775-4824-aa32-7edacf081eeb",
+     "title": "Wish Upon a Blackstar, Chapter 01",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "edb4ad8d-1827-49aa-9e8d-88f40a71bfc6",
+   "title": "Wish Upon a Blackstar, Chapter 03",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2010-07-26",
+   "score": 44,
+   "releases": [
+    {
+     "id": "6e542dd8-ba91-4e66-a6cc-88d2446446be",
+     "title": "Wish Upon a Blackstar, Chapter 03",
+     "status": "Official"
+    },
+    {
+     "id": "6634ad1d-881d-47b8-8575-a62603946ab7",
+     "title": "Wish Upon a Blackstar, Chapter 03",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "68e704d5-1906-482e-a953-de00461bdf41",
+   "title": "Wish Upon a Blackstar, Chapter 02",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2009-12-08",
+   "score": 44,
+   "releases": [
+    {
+     "id": "e4334da9-794a-4f85-a684-78ce952fb42d",
+     "title": "Wish Upon a Blackstar, Chapter 02",
+     "status": "Official"
+    },
+    {
+     "id": "5aa48a70-beea-4694-8906-53b5466080be",
+     "title": "Wish Upon a Blackstar, Chapter 02",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "51b41dc8-8829-47d5-8cf0-597cf83d028a",
+   "title": "Ziggy Blackstar (A Tribute To David Bowie)",
+   "artist-credit": [
+    {
+     "name": "Ten Jinn",
+     "artist": {
+      "id": "8b8d06df-497a-40bb-9277-49e199fed6a5",
+      "name": "Ten Jinn"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2018-10-05",
+   "score": 40,
+   "releases": [
+    {
+     "id": "5d13fdd8-97a7-4250-8505-e5601757f383",
+     "title": "Ziggy Blackstar (A Tribute To David Bowie)",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "2c70087e-3e06-416d-a597-3d2a5ef6629f",
+   "title": "Wish Upon a Blackstar (Remix Contest Compilation)",
+   "artist-credit": [
+    {
+     "name": "Celldweller",
+     "artist": {
+      "id": "fad8967c-a327-4af5-a64a-d4de66ece652",
+      "name": "Celldweller"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "secondary-types": [
+    "Compilation",
+    "Remix"
+   ],
+   "first-release-date": "2018-07-13",
+   "score": 40,
+   "releases": [
+    {
+     "id": "2e118f81-1ba6-4745-a48b-98b79b1d014b",
+     "title": "Wish Upon a Blackstar (Remix Contest Compilation)",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "ec21f0a3-0f41-3fb9-af8f-e475d1f07ae0",
+   "title": "Barbed Wire Soul",
+   "artist-credit": [
+    {
+     "name": "Blackstar",
+     "artist": {
+      "id": "cbc68146-de2b-40f5-9b4a-f09d7bc5f835",
+      "name": "Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "1997-09-29",
+   "score": 38,
+   "releases": [
+    {
+     "id": "849e79fc-7074-4d4f-8936-77cc18e9a3cd",
+     "title": "Barbed Wire Soul",
+     "status": "Official"
+    },
+    {
+     "id": "27410a97-3f6a-41c4-9ac0-cbf09b28a1d3",
+     "title": "Barbed Wire Soul",
+     "status": "Official"
+    },
+    {
+     "id": "d75a0840-2098-437c-adbd-55e8885c0be1",
+     "title": "Barbed Wire Soul",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "93180b0c-8f6a-46b0-80c8-e21514f17483",
+   "title": "From the Ashes",
+   "artist-credit": [
+    {
+     "name": "BlackStar",
+     "artist": {
+      "id": "10a38e28-3145-490e-baa4-ea56d775ef2e",
+      "name": "BlackStar"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2015-05-19",
+   "score": 38,
+   "releases": [
+    {
+     "id": "092337ed-273c-4729-bf58-261d4a9a2471",
+     "title": "From the Ashes",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "a4ccce06-5490-4c89-afa8-151b6eefbf4d",
+   "title": "Champion DJ (Remixes)",
+   "artist-credit": [
+    {
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "secondary-types": [
+    "Remix"
+   ],
+   "first-release-date": "2005-03-07",
+   "score": 38,
+   "releases": [
+    {
+     "id": "4f6caa95-01c6-449c-8aaa-a2c74ebdadc8",
+     "title": "Champion DJ (Remixes)",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "02e4a64d-8843-42e7-b800-9deda09f51d7",
+   "title": "Get Wild / Radical",
+   "artist-credit": [
+    {
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "score": 38,
+   "releases": [
+    {
+     "id": "813405ac-93d3-426b-bc6a-4abd15fe57e7",
+     "title": "Radical / Get Wild",
+     "status": null
+    },
+    {
+     "id": "6010e1d6-e1ef-4b9e-b946-475b2580cc58",
+     "title": "Get Wild / Radical",
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "f1010b1f-f922-42e3-ad9d-8179781478cf",
+   "title": "First Light",
+   "artist-credit": [
+    {
+     "name": "Blackstar",
+     "artist": {
+      "id": "33935798-18d0-4aeb-95dc-265e97d72b3f",
+      "name": "Blackstar"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2023-04-01",
+   "score": 38,
+   "releases": [
+    {
+     "id": "d94c63f0-95d9-4a28-8eac-6398bbe41b4f",
+     "title": "First Light",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "5dffef35-ed23-3a42-abb6-b8773f819f69",
+   "title": "Tribute to Haile Selassie I",
+   "artist-credit": [
+    {
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "1995-09-04",
+   "score": 38,
+   "releases": [
+    {
+     "id": "bb2c3f92-f72b-4bf4-9595-540eff3f8cea",
+     "title": "Tribute to Haile Selassie I",
+     "status": "Official"
+    },
+    {
+     "id": "a05f059a-8c73-4ecb-891d-5468158f98af",
+     "title": "Tribute to Haile Selassie I",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "8705a2c5-7758-3344-a85e-bb0ec5fbe3eb",
+   "title": "Funeral Voyeur",
+   "artist-credit": [
+    {
+     "name": "Lazarus Blackstar",
+     "artist": {
+      "id": "6d32856e-60ae-4525-a6fd-400491c3522c",
+      "name": "Lazarus Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2007",
+   "score": 31,
+   "releases": [
+    {
+     "id": "4f0f1346-ec1e-4f3e-9a5c-68e11632cc4a",
+     "title": "Funeral Voyeur",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "3fb3b51a-1612-3df5-9ab3-74b50f827598",
+   "title": "Demo",
+   "artist-credit": [
+    {
+     "name": "Lazarus Blackstar",
+     "artist": {
+      "id": "6d32856e-60ae-4525-a6fd-400491c3522c",
+      "name": "Lazarus Blackstar"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "secondary-types": [
+    "Demo"
+   ],
+   "score": 31,
+   "releases": [
+    {
+     "id": "fde84db6-96ab-48df-89c4-4c2e23924938",
+     "title": "Demo",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "4ed17781-791d-4c2c-8402-93c1cbe1130b",
+   "title": "Hymns for the Cursed",
+   "artist-credit": [
+    {
+     "name": "Lazarus Blackstar",
+     "artist": {
+      "id": "6d32856e-60ae-4525-a6fd-400491c3522c",
+      "name": "Lazarus Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2012",
+   "score": 31,
+   "releases": [
+    {
+     "id": "c88841d6-4800-41d2-808a-acd718db4677",
+     "title": "Hymns for the Cursed",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "a7d7071b-529b-32b3-8d06-0f4fcafb27e2",
+   "title": "The 7\"",
+   "artist-credit": [
+    {
+     "name": "Lazarus Blackstar",
+     "artist": {
+      "id": "6d32856e-60ae-4525-a6fd-400491c3522c",
+      "name": "Lazarus Blackstar"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2006",
+   "score": 31,
+   "releases": [
+    {
+     "id": "0233880c-7298-476c-a6f8-7e5fa8ee5e9c",
+     "title": "The 7\"",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "9ffc46c0-ba90-36d6-9a22-0cef06cdac98",
+   "title": "Tomb of Internal Winter",
+   "artist-credit": [
+    {
+     "name": "Lazarus Blackstar",
+     "artist": {
+      "id": "6d32856e-60ae-4525-a6fd-400491c3522c",
+      "name": "Lazarus Blackstar"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2008",
+   "score": 31,
+   "releases": [
+    {
+     "id": "b0744dd0-6a43-4853-9c4a-23168f54813a",
+     "title": "Tomb of Internal Winter",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "935dc6cb-6959-378c-89ae-244f8222cb94",
+   "title": "Revelations",
+   "artist-credit": [
+    {
+     "name": "Lazarus Blackstar",
+     "artist": {
+      "id": "6d32856e-60ae-4525-a6fd-400491c3522c",
+      "name": "Lazarus Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2005",
+   "score": 31,
+   "releases": [
+    {
+     "id": "c1004dc7-45af-4b8f-ad20-a2fb9f2d9bfa",
+     "title": "Revelations",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "c1e9bd58-fdfc-4f89-99d9-0eb4a1940812",
+   "title": "Illuminated",
+   "artist-credit": [
+    {
+     "name": "Blackstar Halo",
+     "artist": {
+      "id": "97292612-73d4-4b5f-856b-75a7d30adfad",
+      "name": "Blackstar Halo"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2010",
+   "score": 31,
+   "releases": [
+    {
+     "id": "049512fe-fb90-46c4-b7e0-90263a36fb14",
+     "title": "Illuminated",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "f8176127-4552-46fd-87b5-f5132e74a0ec",
+   "title": "Under a Concrete Sky",
+   "artist-credit": [
+    {
+     "name": "Below Blackstar",
+     "artist": {
+      "id": "47bd6633-bdc4-464f-81fd-9f30cc57f972",
+      "name": "Below Blackstar"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2014-05-14",
+   "score": 31,
+   "releases": [
+    {
+     "id": "44a1d5c6-c963-4d3f-a7b4-b84ade5344b9",
+     "title": "Under a Concrete Sky",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "ed0d37cd-a859-43d0-ad53-7821909f70ca",
+   "title": "Siren",
+   "artist-credit": [
+    {
+     "name": "Blackstar Halo",
+     "artist": {
+      "id": "97292612-73d4-4b5f-856b-75a7d30adfad",
+      "name": "Blackstar Halo"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2019-09-13",
+   "score": 31,
+   "releases": [
+    {
+     "id": "77b9bd15-a76f-4569-8453-a5e837cba04d",
+     "title": "Siren",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "f5291dfd-45b0-4e2a-8fe9-a36e291a1af6",
+   "title": "Beyond The Future EP",
+   "artist-credit": [
+    {
+     "name": "Tokyo Blackstar",
+     "artist": {
+      "id": "0a11a593-bbdb-4a88-9d11-ded315176d58",
+      "name": "Tokyo Black Star"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2005-12-12",
+   "score": 31,
+   "releases": [
+    {
+     "id": "bf8e16c6-caf5-4d34-bca1-75e2cbcf1503",
+     "title": "Beyond The Future EP",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "cac8a492-2d1c-4535-b2bd-9dd4c8367d9d",
+   "title": "Wolves of War",
+   "artist-credit": [
+    {
+     "name": "BlackStar Republic",
+     "artist": {
+      "id": "b52d71fd-cdf4-4f46-b78c-6deab6a0a93f",
+      "name": "BlackStar Republic"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2017-04-14",
+   "score": 31,
+   "releases": [
+    {
+     "id": "e3439496-aaa8-4dd3-a49e-6d3b9deff5d5",
+     "title": "Wolves of War",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "b4d70702-a87d-40b0-a506-e7e757f850b2",
+   "title": "Humanatti",
+   "artist-credit": [
+    {
+     "name": "BlackStar Republic",
+     "artist": {
+      "id": "b52d71fd-cdf4-4f46-b78c-6deab6a0a93f",
+      "name": "BlackStar Republic"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2019-06-01",
+   "score": 31,
+   "releases": [
+    {
+     "id": "c796d95b-16f7-4e27-92e9-494bd287b39d",
+     "title": "Humanatti",
+     "status": "Official"
+    },
+    {
+     "id": "db526df9-5b03-4152-a71c-205212ee8705",
+     "title": "Humanatti",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "662d0491-3ebd-488e-ac2c-36cf13db7d60",
+   "title": "Blackstar Radio Edits",
+   "artist-credit": [
+    {
+     "name": "David Bowie",
+     "artist": {
+      "id": "5441c29d-3602-4898-b1a1-b77fa23b8e50",
+      "name": "David Bowie"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "score": 29,
+   "releases": []
+  },
+  {
+   "id": "1fd18f5b-9a92-41fd-a590-da6b5cc60d85",
+   "title": "★",
+   "artist-credit": [
+    {
+     "name": "David Bowie",
+     "artist": {
+      "id": "5441c29d-3602-4898-b1a1-b77fa23b8e50",
+      "name": "David Bowie"
+     }
+    }
+   ],
+   "primary-type": "Album",
+   "first-release-date": "2016-01-08",
+   "score": 28,
+   "releases": [
+    {
+     "id": "aae6383c-975e-45e0-a4ac-fca7bd1a6d0a",
+     "title": "★ (special extended limited edition 2017)",
+     "status": "Bootleg"
+    },
+    {
+     "id": "ffd6de2a-40d2-45bb-9bf6-d3462249863c",
+     "title": "★",
+     "status": "Withdrawn"
+    },
+    {
+     "id": "8eb5ae9e-ba52-4a8f-8513-822a5ccde819",
+     "title": "★",
+     "status": "Official"
+    },
+    {
+     "id": "fb7c9761-a6d7-447a-956b-2062a88a62da",
+     "title": "★",
+     "status": "Official"
+    },
+    {
+     "id": "59caa441-ba78-48f0-9812-9129c461162d",
+     "title": "★",
+     "status": "Withdrawn"
+    },
+    {
+     "id": "86c0c010-e112-45f2-9b96-3711e0d3cfb7",
+     "title": "★",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "7bae1f7c-c47b-4f7c-a0bd-f41588074e80",
+   "title": "Without You",
+   "artist-credit": [
+    {
+     "joinphrase": " Featuring ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "2679620e-4674-416e-b1f5-adbb586d3cbf",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "name": "Karina",
+     "artist": {
+      "id": "f7db0792-e3b5-4ff0-8283-ee164ba89419",
+      "name": "Karina"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2003",
+   "score": 26,
+   "releases": [
+    {
+     "id": "d387e059-ecf5-4adb-833f-f6be51d5e90e",
+     "title": "Without You",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "a42287ba-ddeb-416d-9f2c-f50bef12cb52",
+   "title": "Alaska Ride",
+   "artist-credit": [
+    {
+     "joinphrase": " featuring ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "name": "Tenor Fly",
+     "artist": {
+      "id": "f2c38b4e-0de0-49bb-9327-2da38c87333f",
+      "name": "Tenor Fly"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "1995",
+   "score": 22,
+   "releases": [
+    {
+     "id": "4cd63d18-334b-457d-8144-d411c4faa324",
+     "title": "Alaska Ride",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "dc87c3af-ba1f-43de-8e5c-6b05c9d2aaea",
+   "title": "Get Wild",
+   "artist-credit": [
+    {
+     "joinphrase": " ft. ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "name": "Sweetie Irie",
+     "artist": {
+      "id": "afebcfe2-989d-49a1-9131-00ee84e88b6f",
+      "name": "Sweetie Irie"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "1995",
+   "score": 22,
+   "releases": [
+    {
+     "id": "85347073-67b8-494d-a73c-a62374101e54",
+     "title": "Get Wild",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "50dbfee6-55d6-4299-b52e-4cb01c4162b0",
+   "title": "Champion DJ (Remixes)",
+   "artist-credit": [
+    {
+     "joinphrase": " Featuring ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "name": "Top Cat",
+     "artist": {
+      "id": "de7a3306-5466-4223-affc-f23ac39d4710",
+      "name": "Top Cat"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "1995",
+   "score": 22,
+   "releases": [
+    {
+     "id": "6293941d-28aa-45fb-b8e9-9dc0c2426e43",
+     "title": "Champion DJ (Remixes)",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "05a120ae-f128-4d26-bfaa-e703435b2fee",
+   "title": "Champion DJ",
+   "artist-credit": [
+    {
+     "joinphrase": " Featuring ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "name": "Top Cat",
+     "artist": {
+      "id": "de7a3306-5466-4223-affc-f23ac39d4710",
+      "name": "Top Cat"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "1995",
+   "score": 22,
+   "releases": [
+    {
+     "id": "50225270-4cbf-4f11-8e57-14d3eb3636be",
+     "title": "Champion DJ",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "9aa3081e-7bf4-42af-94d1-9d09ead69827",
+   "title": "Champion DJ (DJ Ron Remixes)",
+   "artist-credit": [
+    {
+     "joinphrase": " Featuring ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "name": "Top Cat",
+     "artist": {
+      "id": "de7a3306-5466-4223-affc-f23ac39d4710",
+      "name": "Top Cat"
+     }
+    }
+   ],
+   "first-release-date": "2005-04",
+   "score": 22,
+   "releases": [
+    {
+     "id": "c6b41545-5162-44b1-b9c6-88d0d1a396ab",
+     "title": "Champion DJ (DJ Ron Remixes)",
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "4333d669-8b7f-4342-9d18-1aa61b76da53",
+   "title": "Split LP",
+   "artist-credit": [
+    {
+     "joinphrase": " / ",
+     "name": "Lazarus Blackstar",
+     "artist": {
+      "id": "6d32856e-60ae-4525-a6fd-400491c3522c",
+      "name": "Lazarus Blackstar"
+     }
+    },
+    {
+     "name": "Black Shape of Nexus",
+     "artist": {
+      "id": "79adc82c-3dda-4366-9fc1-d87243897263",
+      "name": "Black Shape of Nexus"
+     }
+    }
+   ],
+   "primary-type": "EP",
+   "first-release-date": "2013-12-18",
+   "score": 16,
+   "releases": [
+    {
+     "id": "d22f6352-3fa2-4d3d-bef2-1d61dd0488ce",
+     "title": "Split LP",
+     "status": "Official"
+    },
+    {
+     "id": "1240948a-071b-4654-9254-3b1413b12bbc",
+     "title": "Split LP",
+     "status": "Official"
+    },
+    {
+     "id": "0908175e-0394-4e4e-8a2e-6dd157895ad7",
+     "title": "Split LP",
+     "status": "Official"
+    },
+    {
+     "id": "c7f78661-c4ad-404e-a54e-8097210188b2",
+     "title": "Split LP",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "7bf9316e-7847-4aaa-84de-e153171541c2",
+   "title": "During the demise",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "BLACKSTAR -Theater Starless-",
+     "artist": {
+      "id": "b8bda4fa-4328-4eb9-bf85-903328b3afa4",
+      "name": "BLACKSTAR -Theater Starless-"
+     }
+    },
+    {
+     "name": "KEI (Singer:Ray Fujita)",
+     "artist": {
+      "id": "c552ba62-c053-4775-9188-5689c24a4234",
+      "name": "KEI (Singer:Ray Fujita)"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2020-09-08",
+   "score": 14,
+   "releases": [
+    {
+     "id": "75483fec-19bf-4f71-b0a4-a66264e740cc",
+     "title": "During the demise",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "a855dbc8-9ec3-4c7b-9427-d08eb9e78d12",
+   "title": "Jah Is My Guide",
+   "artist-credit": [
+    {
+     "joinphrase": " feat. ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "joinphrase": " / ",
+     "name": "Jah Cure",
+     "artist": {
+      "id": "07b5e94b-95ac-467d-80e0-a691c709dd11",
+      "name": "Jah Cure"
+     }
+    },
+    {
+     "joinphrase": " feat. ",
+     "name": "Congo Natty",
+     "artist": {
+      "id": "26ef2dac-1644-4757-91c6-ae04cb5faba3",
+      "name": "Congo Natty"
+     }
+    },
+    {
+     "name": "Tenor Fly",
+     "artist": {
+      "id": "f2c38b4e-0de0-49bb-9327-2da38c87333f",
+      "name": "Tenor Fly"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2006",
+   "score": 12,
+   "releases": [
+    {
+     "id": "f4f13216-f96c-42e3-8730-876fadfe33d5",
+     "title": "Jah Is My Guide",
+     "status": "Official"
+    }
+   ]
+  },
+  {
+   "id": "76d711f1-04be-4f9f-affc-10f03f00de08",
+   "title": "Conscious Congo",
+   "artist-credit": [
+    {
+     "joinphrase": " feat. ",
+     "name": "Blackstar",
+     "artist": {
+      "id": "8798a24f-e0f5-4ac4-99fb-7c99961bdf55",
+      "name": "Blackstar"
+     }
+    },
+    {
+     "joinphrase": " / ",
+     "name": "Jah Cure",
+     "artist": {
+      "id": "07b5e94b-95ac-467d-80e0-a691c709dd11",
+      "name": "Jah Cure"
+     }
+    },
+    {
+     "joinphrase": " feat. ",
+     "name": "Congo Natty",
+     "artist": {
+      "id": "26ef2dac-1644-4757-91c6-ae04cb5faba3",
+      "name": "Congo Natty"
+     }
+    },
+    {
+     "name": "Tenor Fly",
+     "artist": {
+      "id": "f2c38b4e-0de0-49bb-9327-2da38c87333f",
+      "name": "Tenor Fly"
+     }
+    }
+   ],
+   "primary-type": "Single",
+   "first-release-date": "2006-11-29",
+   "score": 12,
+   "releases": [
+    {
+     "id": "3a262a9e-ae84-4822-a35d-42205ff606a9",
+     "title": "Conscious Congo",
+     "status": "Official"
+    }
+   ]
+  }
+ ]
+}

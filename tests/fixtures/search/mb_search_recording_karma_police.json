@@ -1,0 +1,2993 @@
+{
+ "created": "2026-11-29T12:04:52.823Z",
+ "count": 462,
+ "offset": 0,
+ "recordings": [
+  {
+   "id": "738e7756-70d8-40fe-98cd-7ede2408c3af",
+   "title": "Karma",
+   "artist-credit": [
+    {
+     "name": "French Police",
+     "artist": {
+      "id": "90cf1e25-ffc0-4637-a0fe-205736f9ce10",
+      "name": "French Police"
+     }
+    }
+   ],
+   "first-release-date": "2019-01-19",
+   "video": null,
+   "length": 194000,
+   "score": 100,
+   "releases": [
+    {
+     "id": "afb1f495-1554-4094-85d1-9a67031ed6fe",
+     "title": "French Police",
+     "status": "Official",
+     "release-group": {
+      "id": "932498e5-c561-4ac1-b27e-23b40cf9f13e",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bc1fb887-cb50-4fad-b513-b3001e815f94",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Rivera",
+     "artist": {
+      "id": "d9fae43b-e247-4446-a495-2a7412b4288e",
+      "name": "Pete Rivera"
+     }
+    }
+   ],
+   "first-release-date": "2004-03",
+   "video": null,
+   "length": 226000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "8471377b-b2bb-4870-9883-555cbd65db2e",
+     "title": "Fond but Not in Love: The Atease Tribute to Radiohead, Volume 1",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "787b85e4-f956-3194-8f05-ace9d08c48b2",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "0186c03c-56de-4ced-9d7f-c646bc71d6e5",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Enrico Cacace",
+     "artist": {
+      "id": "eb99baef-327f-49d1-bc02-a30207fd87b8",
+      "name": "Enrico Cacace"
+     }
+    }
+   ],
+   "first-release-date": "2006-02-21",
+   "video": null,
+   "length": 245000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "40c71cf9-6e11-4b13-8d42-3ab32c047b2f",
+     "title": "Dub Tribute to Radiohead: I’m Not the Only Record for You",
+     "status": "Official",
+     "release-group": {
+      "id": "97c3e7b0-f417-37c8-88f7-75fd41601d13",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "99f709c2-97e7-4052-9c65-17967e53b096",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Dragon Style",
+     "artist": {
+      "id": "5905c432-20d7-4d3e-a3f5-07ca58f9133d",
+      "name": "Dragon Style"
+     }
+    }
+   ],
+   "first-release-date": "2005-04",
+   "video": null,
+   "length": 273000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "48596ede-7a4e-49b6-a8e6-ab4aa4c27b5b",
+     "title": "Making Tributes Is Easy: The Ultimate Tribute to Radiohead",
+     "status": "Official",
+     "release-group": {
+      "id": "214beaa1-4097-3162-a09f-d2234f2434c4",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "0428194c-a437-4160-9853-5abbda75c24f",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Tori Amos",
+     "artist": {
+      "id": "c0b2500e-0cef-4130-869d-732b23ed9df5",
+      "name": "Tori Amos"
+     }
+    }
+   ],
+   "disambiguation": "live, 2005‐08‐28: Meadow Brook Music Festival, Rochester Hills, MI, USA",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "1f759eae-0f7c-4243-84e3-db9e946a73df",
+     "title": "2005‐08‐28: Meadow Brook Music Festival, Rochester Hills, MI, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "3f1a1f68-8639-325d-bf5e-544acada8ded",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "becd36fe-4ef3-4c26-a94f-cbffe24506ef",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Tre Lux",
+     "artist": {
+      "id": "f1754425-f040-4baa-8ffc-b1b614ad22e5",
+      "name": "Tre Lux"
+     }
+    }
+   ],
+   "first-release-date": "2006-09-19",
+   "video": null,
+   "length": 235946,
+   "score": 94,
+   "releases": [
+    {
+     "id": "3d2a158b-8387-4e3f-95ee-b962391541ec",
+     "title": "A Strange Gathering",
+     "status": "Official",
+     "release-group": {
+      "id": "e2b8b5c0-e802-3ccc-a042-bee0750465bb",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e381816b-dab2-48c0-afdb-8a572c03a25a",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Quinton Sung",
+     "artist": {
+      "id": "318d1a3b-7323-4b59-8e7f-e16ddf8acacc",
+      "name": "Quinton Sung"
+     }
+    }
+   ],
+   "first-release-date": "2012-04-11",
+   "video": null,
+   "length": 262000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "22aef6ea-73c5-4dfb-9471-9500b384a2a2",
+     "title": "OK Computer (8-bit)",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "3b55129d-276c-4c42-8327-e47ba94f2ddf",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "cac23522-f5b8-401a-ada4-134a8ce9d445",
+     "title": "OK Computer (8-bit)",
+     "status": "Official",
+     "release-group": {
+      "id": "3b55129d-276c-4c42-8327-e47ba94f2ddf",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4c6ec922-b45d-4303-928c-0d0bdd0aaf72",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Lena Hall",
+     "artist": {
+      "id": "6698e133-bc90-4a0a-a1a6-45fc5e6cd441",
+      "name": "Lena Hall"
+     }
+    }
+   ],
+   "first-release-date": "2020-04-10",
+   "video": null,
+   "length": 277290,
+   "score": 94,
+   "releases": [
+    {
+     "id": "54a4cd3c-1723-4d63-a031-17d31f7fb5d2",
+     "title": "The Villa Satori: Growing up Haight Ashbury",
+     "status": "Official",
+     "release-group": {
+      "id": "4b122d95-1ce5-4b65-abbf-1ab336136b69",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a97a2939-4845-4d9f-a2fa-dffa32b18a25",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Marlene Kuntz",
+     "artist": {
+      "id": "b948e199-ad8a-4321-9a84-58f36226d9fa",
+      "name": "Marlene Kuntz"
+     }
+    }
+   ],
+   "first-release-date": "2017-06-16",
+   "video": null,
+   "length": 268000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "bf3c9274-0b14-400c-be37-cc5799c8631a",
+     "title": "KO Computer",
+     "status": "Official",
+     "release-group": {
+      "id": "a0ba3996-ec80-4716-bfe3-799da94e34ce",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1f1c734b-c6f1-4b27-b77e-43b2080c2a56",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Skeye",
+     "artist": {
+      "id": "f9a3d17d-0585-4b50-9d38-4b472f978a9d",
+      "name": "Skeye"
+     }
+    }
+   ],
+   "first-release-date": "2013-10-29",
+   "video": null,
+   "length": 281000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "8e1f8e8c-cbd2-493c-9ef6-cd4abb9abbf8",
+     "title": "Radio In My Head (For the Love of Radiohead)",
+     "status": "Official",
+     "release-group": {
+      "id": "012b7539-36fc-4372-bd7f-af333b2cca18",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "98e67e07-e497-48b4-92d1-a0743e162cd2",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Dresden Dolls",
+     "artist": {
+      "id": "107c7983-0728-46ea-8550-77e698adf690",
+      "name": "The Dresden Dolls"
+     }
+    }
+   ],
+   "disambiguation": "live, unknown show",
+   "video": null,
+   "length": 244000,
+   "score": 94,
+   "releases": []
+  },
+  {
+   "id": "c2d59569-9e05-4c67-8005-0ccf7ad202d3",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Tribal Blood",
+     "artist": {
+      "id": "a5f8de09-9c54-4ad6-adba-b0fcd21f0796",
+      "name": "Tribal Blood"
+     }
+    }
+   ],
+   "first-release-date": "2021",
+   "video": null,
+   "length": 284000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "f7abcc97-6217-41b7-816c-c2f8c1162f34",
+     "title": "The Covers",
+     "status": "Official",
+     "release-group": {
+      "id": "46a99740-779e-470f-b940-6aaece82cc6f",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "89d412c3-783b-45cf-a5e7-d773d772444c",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Father & Son",
+     "artist": {
+      "id": "d237278b-ce63-48b8-96a3-d3fd751b98f5",
+      "name": "Father & Son"
+     }
+    }
+   ],
+   "first-release-date": "2005-09",
+   "video": null,
+   "length": 452000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "104b7d6d-5ff6-4b46-a234-d1b269336c16",
+     "title": "Goa Girl",
+     "status": "Official",
+     "release-group": {
+      "id": "a84f5ade-1a51-41b8-8dbd-bca3311d7d8c",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "8657ae89-bacf-44b4-b6ee-0a86e81614d4",
+   "title": "karma police",
+   "artist-credit": [
+    {
+     "name": "sally",
+     "artist": {
+      "id": "ba9f42cb-6de1-4313-af03-8674509da443",
+      "name": "sally"
+     }
+    }
+   ],
+   "first-release-date": "2023-07-07",
+   "video": null,
+   "length": 185000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "463e8695-29f5-4467-9a71-a61e7f8f01eb",
+     "title": "Call me Nihilist",
+     "status": "Official",
+     "release-group": {
+      "id": "c75a173d-6c05-4d86-8790-c3b5136fd039",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b6ff72cd-cdbc-4af9-a091-f62303ac84fd",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Dresden Dolls",
+     "artist": {
+      "id": "107c7983-0728-46ea-8550-77e698adf690",
+      "name": "The Dresden Dolls"
+     }
+    }
+   ],
+   "first-release-date": "2007-06-22",
+   "video": null,
+   "length": 263000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "3eb46ca4-5020-402f-8473-acdd8be5645d",
+     "title": "OK Computer Turns 10",
+     "status": "Official",
+     "release-group": {
+      "id": "48b69eec-852d-3ddb-9200-7585f8425534",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2f57d56-7b23-4b84-8b0d-a5eb715cd80d",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "joinphrase": " feat. ",
+     "name": "Scary Pockets",
+     "artist": {
+      "id": "e42d8a6b-1857-420e-8d46-c26465e87a59",
+      "name": "Scary Pockets"
+     }
+    },
+    {
+     "name": "Monica Martin",
+     "artist": {
+      "id": "bb1d641d-a76e-4c8e-907e-e9de012fe435",
+      "name": "Monica Martin"
+     }
+    }
+   ],
+   "first-release-date": "2020-10-12",
+   "video": null,
+   "length": 231000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "c3a48c05-a37d-4ae5-ac91-2635c219e8b3",
+     "title": "Karma Police",
+     "status": "Official",
+     "release-group": {
+      "id": "c26e8b4c-9643-4016-94e7-7ed7e6fe055a",
+      "primary-type": "Single"
+     }
+    },
+    {
+     "id": "46b4277d-bb57-4068-a131-34077e650eee",
+     "title": "Best of 2020",
+     "status": "Official",
+     "release-group": {
+      "id": "012aa4e1-aa60-4126-a160-8861a340a75a",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "6dfbcbe4-ebca-421e-95ce-e28c2b3152c3",
+     "title": "Agoraphobia",
+     "status": "Official",
+     "release-group": {
+      "id": "206d653b-079e-41c2-9a12-cef74a235544",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "573a672b-9c0a-4f73-a264-d8f4becd49ec",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Arrogant Sons of Bitches",
+     "artist": {
+      "id": "4678bb93-2720-41f1-8712-41a7d075f302",
+      "name": "The Arrogant Sons of Bitches"
+     }
+    }
+   ],
+   "first-release-date": "2006-01-17",
+   "video": null,
+   "length": 38000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "8a3d8220-949c-477e-ae48-fc0f221544f9",
+     "title": "Three Cheers for Disappointment",
+     "status": "Official",
+     "release-group": {
+      "id": "d95fefb5-028b-35cb-856f-617095b82919",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9cd544ee-08c4-42c3-b662-e6e44e45e06b",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Marlene Kuntz",
+     "artist": {
+      "id": "b948e199-ad8a-4321-9a84-58f36226d9fa",
+      "name": "Marlene Kuntz"
+     }
+    }
+   ],
+   "first-release-date": "2019-06-28",
+   "video": null,
+   "length": 269270,
+   "score": 94,
+   "releases": [
+    {
+     "id": "e2b348a9-e8bd-4fbc-884d-40e94dca5e8c",
+     "title": "MK30 Covers & Rarities",
+     "status": "Official",
+     "release-group": {
+      "id": "13ff1401-7010-47fa-a54d-ad051dbcb558",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "8da199ac-6e7b-4a84-af76-4dcad2fe1db5",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Narrative",
+     "artist": {
+      "id": "c34484a0-a449-4f12-9b81-c5400f460d2e",
+      "name": "The Narrative"
+     }
+    }
+   ],
+   "first-release-date": "2011-03-24",
+   "video": null,
+   "length": 257000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "02127044-d5cc-4d39-ab41-bb4e0d32213c",
+     "title": "B-Sides and Seasides",
+     "status": "Official",
+     "release-group": {
+      "id": "bad141ff-2de2-4fc7-b892-bb9ee2dab751",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "d56b0ecb-d736-4a58-b05d-56399a749747",
+     "title": "Kickstarter EP",
+     "status": "Promotion",
+     "release-group": {
+      "id": "0329ea73-6b51-4d6d-9714-205e210c1586",
+      "primary-type": "EP"
+     }
+    },
+    {
+     "id": "5687b06c-6254-461c-8938-8e2f76538fa2",
+     "title": "B-Sides and Seasides",
+     "status": null,
+     "release-group": {
+      "id": "bad141ff-2de2-4fc7-b892-bb9ee2dab751",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "14bd3c44-d33e-4598-a911-842293db8dd6",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Kendra Morris",
+     "artist": {
+      "id": "3d970002-2200-4e0b-81c3-7c14a1ef1308",
+      "name": "Kendra Morris"
+     }
+    }
+   ],
+   "first-release-date": "2013-07-30",
+   "video": null,
+   "length": 193866,
+   "score": 94,
+   "releases": [
+    {
+     "id": "b6498f39-ddae-40f1-8807-fd695f896ce8",
+     "title": "Mockingbird",
+     "status": "Official",
+     "release-group": {
+      "id": "9158335e-4d1d-4d01-936a-ca61878b7343",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "ed696268-a867-4717-ab26-7ed1f579770c",
+     "title": "Mockingbird",
+     "status": "Official",
+     "release-group": {
+      "id": "9158335e-4d1d-4d01-936a-ca61878b7343",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "34c826d1-8556-48cd-a1f6-9d453794c2b0",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Adam Payne",
+     "artist": {
+      "id": "b66b4077-41fb-42e0-a2c8-03df1d17ccff",
+      "name": "Adam Payne"
+     }
+    }
+   ],
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "8c6fc3fd-791c-41c8-bbff-3f4fb8507273",
+     "title": "2009-07-20: Tasty World, Athens, GA, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "aaf59e20-6e01-413e-ac2e-911128cff067",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d2ee191e-2bbe-43b6-9d24-724b576e74a3",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Piano Tribute Players",
+     "artist": {
+      "id": "a645c08f-613f-4ec0-bc8e-dd497fa29e7f",
+      "name": "The Piano Tribute Players"
+     }
+    }
+   ],
+   "first-release-date": "2011-01-25",
+   "video": null,
+   "length": 223000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "282ae7b5-89c7-404e-b0e1-717df8fbbd3d",
+     "title": "Radiohead Piano Tribute",
+     "status": null,
+     "release-group": {
+      "id": "9c4e87e8-dfef-4d8b-a96f-d49064b9a3ec",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "f1fd7467-7617-42df-8a4e-890c32ee55ae",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Scott Bradlee",
+     "artist": {
+      "id": "749001c0-c984-4d4f-9349-831faeafb9ec",
+      "name": "Scott Bradlee"
+     }
+    }
+   ],
+   "first-release-date": "2018-01-17",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "28d3f679-1bb5-4026-b450-a3baca10af30",
+     "title": "Songs I Know By Heart",
+     "status": "Official",
+     "release-group": {
+      "id": "be1804eb-aeed-4b98-9b04-c2848b6ae4d6",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "5bb13811-4871-4541-b40e-da45c43b9e95",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Piano Dreamers",
+     "artist": {
+      "id": "26361bfd-5dd6-4a1d-9be6-90aa773908ce",
+      "name": "Piano Dreamers"
+     }
+    }
+   ],
+   "first-release-date": "2012-10-09",
+   "video": null,
+   "length": 223000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "daea91da-b970-4330-84b9-26436014fb39",
+     "title": "35 Piano Rock Hits of the 90's",
+     "status": "Official",
+     "release-group": {
+      "id": "31cc7e27-d771-4e39-a49f-dc83579e66d2",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bbe8cbab-d36d-4c14-9e41-100238ff7474",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Lööf",
+     "artist": {
+      "id": "fbd49f73-5544-4b6f-a40f-16992e9091c6",
+      "name": "Lööf"
+     }
+    }
+   ],
+   "first-release-date": "2013-12-04",
+   "video": null,
+   "length": 243000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "0c06fef4-77ab-4ae0-a78f-17d7902dd22c",
+     "title": "Helping Hand",
+     "status": "Official",
+     "release-group": {
+      "id": "8a7dce87-173b-414a-b2ee-c5ac8a42ba48",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "26875670-4871-4599-a0b7-d7b940c3d984",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Flunk",
+     "artist": {
+      "id": "101e0102-841f-4858-972b-edf716ee67c9",
+      "name": "Flunk"
+     }
+    }
+   ],
+   "first-release-date": "2019-03-08",
+   "video": null,
+   "length": 323000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "0b46f492-c650-4fb2-ba93-30c87de35000",
+     "title": "Radiohead in Jazz (A Jazz Tribute to Radiohead)",
+     "status": "Official",
+     "release-group": {
+      "id": "0ce39ee4-59c5-4938-956d-25028482d8e9",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "3fbfbd0c-9d73-4ca4-b119-18d740e61c35",
+     "title": "Radiohead In Jazz",
+     "status": null,
+     "release-group": {
+      "id": "0ce39ee4-59c5-4938-956d-25028482d8e9",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fe8b3fd1-17f1-45b1-a468-c6dab92948d8",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Patrick Lentz",
+     "artist": {
+      "id": "90385237-d48f-4a4b-99f0-6cc6ca36d6a0",
+      "name": "Patrick Lentz"
+     }
+    }
+   ],
+   "first-release-date": "2012-02-01",
+   "video": null,
+   "length": 275000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "bec27e31-aa16-4509-a505-f98c7df755d3",
+     "title": "Acoustic Covers No. 1",
+     "status": "Official",
+     "release-group": {
+      "id": "9b5246e3-ee97-4de1-8698-e98108d0c656",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dc88a74b-93f7-4ac9-bf39-94758dfd951f",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "cumgirl8",
+     "artist": {
+      "id": "5e774053-3122-4484-bd0d-70acaa6dd4dc",
+      "name": "cumgirl8"
+     }
+    }
+   ],
+   "first-release-date": "2024-10-04",
+   "video": null,
+   "length": 181968,
+   "score": 94,
+   "releases": [
+    {
+     "id": "88f0fa51-3426-4bbb-bfe6-5df7084a6f9d",
+     "title": "the 8th cumming",
+     "status": "Official",
+     "release-group": {
+      "id": "23d78132-b31c-4a05-a039-fc30040894c5",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "0438c779-bb93-4561-86b6-0d0c0fb371cc",
+     "title": "the 8th cumming",
+     "status": "Official",
+     "release-group": {
+      "id": "23d78132-b31c-4a05-a039-fc30040894c5",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d00ce165-325f-4ae7-8366-eec71462ac4c",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "2012-03-13",
+   "video": null,
+   "length": 323920,
+   "score": 94,
+   "releases": [
+    {
+     "id": "9ec1924a-67c3-4edf-a69d-6c90dbe811f1",
+     "title": "2012-03-13: 1st Bank Center, Broomfield, CO, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "3c67bda1-9eda-4517-933d-8d790d925702",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "32d643f1-5650-434b-89fc-6aafc058c529",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003‐06‐02: Musique Plus, Montréal, QC, Canada",
+   "video": null,
+   "length": 351000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "dea097df-ccbc-4bfd-bc46-dba19a03126f",
+     "title": "2003‐06‐02: Musique Plus, Montréal, QC, Canada",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "ac3f61e8-089f-3dbf-b3ba-c6b9ab8fd60f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "62dab062-17ff-48b6-8c4d-84e2e0054857",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2001‐06‐01: Rock am Ring, Nürburg, Germany",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "7f209882-9939-4830-8acf-a9026bd3a474",
+     "title": "Rock am Ring 2001",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "ceffaef8-3b77-308c-9c26-c47c2052f83f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b3fa8bc7-8fd1-446d-abed-a2a3e23a7137",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003‐06‐04: Electric Lady Studios, New York City, NY, USA",
+   "video": null,
+   "length": 268613,
+   "score": 94,
+   "releases": [
+    {
+     "id": "5726494b-f4fc-481d-aa6e-ba3b36078c06",
+     "title": "2003-06-04: Electric Lady Studios, New York City, NY, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "bfd3541c-2ea6-3c85-acb7-d5501c3b45be",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4b8be892-757a-4a1f-9c65-26351d5ead84",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2008‐08‐06: Parc Jean Drapeau, Montreal, QC, Canada",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "7a2c0be3-5c5f-42d7-b2f1-1e0099b50c0a",
+     "title": "2008‐08‐06: Parc Jean Drapeau, Montreal, QC, Canada",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "aa1b35e9-b698-47cc-bc54-db2a8babc28a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6d283597-6cca-42cb-b9ed-212bcd670c36",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2008‐08‐25: Hollywood Bowl, Los Angeles, CA, USA",
+   "video": null,
+   "length": 253353,
+   "score": 94,
+   "releases": [
+    {
+     "id": "92cb26ef-4d7f-4354-ba24-b2b4a6279b8a",
+     "title": "2008‐08‐25: Hollywood Bowl, Los Angeles, CA, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "65e2f202-d992-4fbd-80b4-d79049286e54",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ede0b14e-791d-43b2-90bb-b07a0de9f18d",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2009‐08‐30: Reading Festival, Reading, UK",
+   "video": null,
+   "length": 262870,
+   "score": 94,
+   "releases": [
+    {
+     "id": "9ec7739c-c093-4525-91f6-6104e1ea44b2",
+     "title": "2009‐08‐30: Reading Festival, Reading, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "30a0391a-01ab-42b1-a858-f22b1350e53a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "5b72756f-65f6-4c80-a6e9-a547098496cf",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "2000-07-01",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "69fca9ab-8b0a-4f37-82b5-f7bf37f5c7e0",
+     "title": "2000‐07‐01: Meltdown Festival, Royal Festival Hall, London, England, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "6be1f03a-3148-494e-b370-99b452cf45b2",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "05f1f9a1-a3a2-401e-8f7e-af211b4a3d8b",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "1998",
+   "video": null,
+   "length": 253600,
+   "score": 94,
+   "releases": [
+    {
+     "id": "7dc1438c-5657-4357-81b6-fc820174a243",
+     "title": "Heading for America",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "038f527a-9dcf-4975-a52c-2d801fe0c714",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dfeb96a7-f78a-4b04-93ce-c39e28c9a173",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "2010-11-22",
+   "video": null,
+   "length": 263000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "728aab3d-5cc1-4775-a183-8f6ce5becf0a",
+     "title": "Veronica’s Top 1000 Allertijden: Editie 2010",
+     "status": "Official",
+     "release-group": {
+      "id": "1dcda332-77f5-4a5f-b59d-8aef036d5d12",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c4645f00-1b8a-4bed-b909-df0cdb0aac9a",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2012‐06‐08: Bonnaroo Music & Arts Festival: Great Stage Park, Manchester, TN, USA",
+   "video": null,
+   "length": 284413,
+   "score": 94,
+   "releases": [
+    {
+     "id": "ca88767f-66c5-4960-b89f-71067ced9f3d",
+     "title": "2012‐06‐08: Bonnaroo Music & Arts Festival: Great Stage Park, Manchester, TN, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "3637c839-808f-44ad-b395-0d8fb43b66f2",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "87cecea4-2013-4853-b889-edd4a21c8167",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2016‐08‐06: Outside Lands Music & Arts Festival, San Francisco, CA, USA",
+   "video": null,
+   "length": 348178,
+   "score": 94,
+   "releases": [
+    {
+     "id": "eded4852-fd17-4154-a6cf-cf4a22e2e446",
+     "title": "2016‐08‐06: Outside Lands Music & Arts Festival, San Francisco, CA, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "af8b523c-a476-43d6-b365-de964157f083",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "2717797f-57c3-442f-b302-3415ff0a90d6",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 1997-06-28: Glastonbury Festival, Glastonbury, UK",
+   "video": null,
+   "length": 271706,
+   "score": 94,
+   "releases": [
+    {
+     "id": "30367d62-0aea-478f-ab62-7c9d1ed82696",
+     "title": "1997-06-28: Mists of Avalon: Glastonbury, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "441803f3-eb4d-3847-93cf-ab473cf0b8ec",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6a29ed9f-b78c-4281-902a-8ff78af43f67",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 1997-12-19: Hammerstein Ballroom, New York City, NY, USA",
+   "first-release-date": "1997",
+   "video": null,
+   "length": 253720,
+   "score": 94,
+   "releases": [
+    {
+     "id": "46e762fe-2ca9-4300-ae7f-8f7e063bc259",
+     "title": "Live From the 10 Spot",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "802b7f93-111d-4264-9ca4-7c1d1c26589e",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "d0d50d23-b732-4797-9b23-d21c4f50d8ad",
+     "title": "Live at the 10 Spot",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "51f2d615-26d9-3352-8302-449c4f93618b",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "30c1a865-fdb4-4962-884e-32c98989f363",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003‐06‐04: Electric Lady Studios, New York, NY, USA",
+   "first-release-date": "2003",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "d2213f17-073e-4935-b4da-b15b32edf79f",
+     "title": "Thieves in New York",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "c1e81ea1-5dc9-4175-a537-71006c8d44ba",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1e5029c0-5086-417f-9936-9e41ef1fe99c",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2006-05-18: Hammersmith Apollo, London, England, UK",
+   "first-release-date": "2006-08-18",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "5667c875-91e6-4aae-bbde-a9e329991b6d",
+     "title": "2006-05-18: Hammersmith Apollo, London, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "a2dc03d5-4338-4c75-8a56-020213e96e0d",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7366f202-39e0-4604-b235-8823b5f96003",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2016‐05‐27: Roundhouse, London, UK",
+   "first-release-date": "2020-01",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "6f9f02b3-fd3e-4292-a675-ea4322419eb8",
+     "title": "2016‐05‐27: Roundhouse, London, UK",
+     "status": "Official",
+     "release-group": {
+      "id": "6e78d500-67be-44e3-9aa5-e4d366e29f61",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a0d5e6e6-ce8a-4e89-b1a8-322ec9afa329",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2008‐08‐28: Santa Barbara Bowl, Santa Barbara, CA, USA",
+   "video": null,
+   "length": 272629,
+   "score": 94,
+   "releases": [
+    {
+     "id": "1ccad622-f1c1-4dad-b0a3-209581d610af",
+     "title": "2008‐08‐28: Santa Barbara Bowl, Santa Barbara, CA, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "3e3004b0-6e83-4efc-be35-58a801a4571b",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "92fdf1f6-323f-496c-b3a5-2224ce6aff9c",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2001‐06‐01: Rock am Ring, Nürburg, Germany",
+   "video": null,
+   "length": 272146,
+   "score": 94,
+   "releases": [
+    {
+     "id": "2a9c9321-24c1-4506-a3e0-5140d5ac6240",
+     "title": "2001‐06‐01: Rock am Ring, Nürburg, Germany",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "ceffaef8-3b77-308c-9c26-c47c2052f83f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "af702aaf-d15a-484e-aa50-b6615a881a29",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003-12-04: Point Theatre, Dublin, Ireland",
+   "first-release-date": "2003-12-04",
+   "video": null,
+   "length": 261800,
+   "score": 94,
+   "releases": [
+    {
+     "id": "1f46aa9a-421d-4bd5-bf70-0b715db4ff93",
+     "title": "2003‐12‐04: Point Theatre, Dublin, Ireland",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "131154ee-b46a-446b-87ef-8e2cd7752124",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6aafa211-34f6-467c-9481-10560e2eb2c8",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2008-06-10: Palais Omnisports de Paris-Bercy, Paris, France",
+   "video": null,
+   "length": 299000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "4f1b7ed9-b5ec-4f72-ad39-66a02fb6eb7d",
+     "title": "2008‐06‐10: Palais Omnisports de Paris‐Bercy, Paris, France",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "35118b37-816b-4e71-951f-dd3b41b42e70",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b80fb0f8-b31a-43c5-b0e5-7b2257a2e41b",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "video": null,
+   "length": 268000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "3b5e00bd-cb0f-4662-a115-576c7c72d4a8",
+     "title": "2018‐07‐19: Scotiabank Arena, Toronto, ON, Canada",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "fb037ccb-5bda-4db2-a16b-28f0aaac33aa",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9579bcf3-f41f-412f-97a5-3ded99b31855",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2009‐08‐25: Cytadela, Poznań, Poland",
+   "first-release-date": "2009-08-25",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "db15332c-de4a-4e68-a69f-d3a10c4892b7",
+     "title": "Cytadela City Park 2009",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "c2844436-f7b9-469e-8fd9-ab7465375a68",
+      "primary-type": "Broadcast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e3648e28-73c0-4cca-a781-f78ee3e5f3ee",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "video": null,
+   "length": 268000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "13ee4fa9-cb6a-4932-a8e4-f1a743330370",
+     "title": "KCRW Sessions 2003‐06‐26",
+     "status": null,
+     "release-group": {
+      "id": "75faca09-1ee6-42dd-81d5-35825986f121",
+      "primary-type": "Broadcast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "adbf08e6-2cf8-4dd3-bb5b-bdddba25da27",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "joinphrase": " feat. ",
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    },
+    {
+     "name": "Michael Stipe",
+     "artist": {
+      "id": "905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1",
+      "name": "Michael Stipe"
+     }
+    }
+   ],
+   "first-release-date": "2004",
+   "video": null,
+   "length": 291000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "70f80946-d618-496f-8384-4e6c5f0578a5",
+     "title": "Towering Above the Rest",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "e449d0a3-5661-338c-a51e-a9910f725fa5",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "aa1e6810-906c-4d4d-b40b-01f277f6fbd2",
+     "title": "Towering Above the Rest Complete",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "e449d0a3-5661-338c-a51e-a9910f725fa5",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "038d1fb2-49a3-4628-97ad-e2de3119aadf",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 1997‐12‐19: Hammerstein Ballroom, New York, NY, USA",
+   "video": null,
+   "length": 261266,
+   "score": 94,
+   "releases": [
+    {
+     "id": "952efb54-6cfd-4122-aa57-4f823ba856fb",
+     "title": "Live at the 10 Spot",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "51f2d615-26d9-3352-8302-449c4f93618b",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "15ec14a9-96e8-4508-9ef8-caff61c66801",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2017‐06‐16: I‐Days Festival, Monza, Italy",
+   "video": null,
+   "length": 392653,
+   "score": 94,
+   "releases": [
+    {
+     "id": "d6940216-31c4-4f90-ab03-a8e2be162d0d",
+     "title": "2017‐06‐16: I‐Days Festival, Monza, Italy",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "9e3ffbf9-7e64-4640-8047-422ecbed6d0c",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "8b8b6723-cbc3-41f8-9453-8ef2aced267f",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2001-08-16: Liberty State Park, Jersey City, NJ, USA",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "60c21e76-247e-4d2b-8f1c-d913908da897",
+     "title": "2001-08-16: Liberty State Park, Jersey City, NJ, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "72a87f54-b800-3fa2-81c1-eae0633b7eaf",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dd2d98a8-778e-4b59-bbc9-7c99942e8839",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2000-06-19: Villa Reale, Milan, Italy",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "d18c8e76-6f31-4820-a130-1b4810445caf",
+     "title": "Optimistic",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "56df5269-0fa3-435b-9150-005f56e99bcc",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7f1641a7-fb45-41d6-8cf3-d1718e74166e",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 1998‐04‐04: Salem Armory Auditorium, Salem, OR, USA",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "f47ffadc-45c1-416a-94ef-df3c33dc14c9",
+     "title": "1998‐04‐04: Salem Armory Auditorium, Salem, OR, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "c448c463-16c8-4826-90b6-9b98b5b681b0",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "96c586a0-0c69-40c3-a948-7b1c81550723",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "video": null,
+   "length": 250000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "c808046f-06e7-4a80-981f-99261890c94f",
+     "title": "2003‐08‐03: Summer Sonic Festival, Chiba Marine Stadium, Tokyo, Japan",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "1c202771-44e1-479e-95a9-2950a0508d4e",
+      "primary-type": "Broadcast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b56697ff-f614-424b-8b50-3f92c9e11feb",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "1997-09",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "86788c5a-6ca3-46e2-9436-af7dbe313922",
+     "title": "BBC In Concert 725: Glastonbury 1997",
+     "status": "Promotion",
+     "release-group": {
+      "id": "dd4a4025-93a4-4468-a0b7-f84f6317a19b",
+      "primary-type": "Broadcast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b39f59f1-6176-411e-8876-38c114a12113",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2002-08-07: Palacio de Congresos, Salamanca, Spain",
+   "video": null,
+   "length": 349720,
+   "score": 94,
+   "releases": [
+    {
+     "id": "55be99e7-2ebf-4e56-9b49-d7c36615c083",
+     "title": "2002‐08‐07: Palacio de Congresos, Salamanca, Spain",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "9bea627f-15a9-3d91-9853-865d053a77f7",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1f60a6c0-8ff5-4a5b-afa6-ba2d4b1497e0",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2000-07-04: Großer Sendesaal des SFB, Berlin, Germany",
+   "video": null,
+   "length": 266000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "977665b3-296b-4209-9ea6-1d377bcddc04",
+     "title": "2000‐07‐04: Großer Sendesaal des SFB, Berlin, Germany",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "e1bf4b7e-a895-395d-9ae9-2362b400a0ef",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "72d20351-a38e-4f7e-b997-80207608e4a5",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "528bf148-46da-449b-8721-3164b78cacdd",
+     "title": "2003‐12‐22: Gideon Coe Show, BBC 6 Music, BBC Broadcasting House, London, England, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "7c4f721e-29cb-4475-942e-35a2828f6c60",
+      "primary-type": "Broadcast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "0fde47d5-2349-41d2-bade-7e0c1da84ca2",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2017‐07‐07: TRNSMT Festival, Glasgow, UK",
+   "video": null,
+   "length": 346857,
+   "score": 94,
+   "releases": [
+    {
+     "id": "994c42ef-b415-49fa-ba90-ea6a93ae4d4c",
+     "title": "2017‐07‐07: TRNSMT Festival, Glasgow, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "0995c2b1-1974-4ebf-8773-576979bb4abe",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4f339dfa-607b-4fee-acc0-e9bf7310a3d4",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "2003",
+   "video": true,
+   "score": 94,
+   "releases": [
+    {
+     "id": "61bf55b6-590d-42a6-9737-07058554ada9",
+     "title": "Live 2003 Eurockeennes Belfort",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "531e6c23-f4e5-4c8c-b23f-56e77d630fed",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "f310ffa6-4412-4c6e-87f1-23cba9916a02",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2006‐05‐07: KB Hallen, Copenhagen, Denmark",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "ae664fe3-b672-4a26-bc59-3b486a72592b",
+     "title": "2006‐05‐07: KB Hallen, Copenhagen, Denmark",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "00cf854a-4dd7-4d2f-91cd-76efc03642a2",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9f69104f-9a8f-45e5-ba5b-6a5df3a963d9",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2001-09-29: Osaka-jō Hall, Osaka, Japan",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "8dcc8c15-9822-4c6c-bfb9-e6289893c0ba",
+     "title": "2001-09-29: Osaka, Japan",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "7d47ca14-b3ab-3fe6-b1eb-3e3867d6ad77",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1f0b2849-c07e-4836-9330-91d33814ff6b",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2002-07-22: Coliseu dos Recreios de Lisboa, Lisbon, Portugal",
+   "video": null,
+   "length": 281000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "1e62c85b-adcd-4808-9d59-b6b6f9c79784",
+     "title": "2002-07-22: Coliseu dos Recreios de Lisboa, Lisbon, Portugal",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "53e003c3-e889-3021-89e8-a54a758d4c18",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b4e3eebc-8ff5-4994-85d9-b6a1c048c2e5",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003-06-04: Electric Lady Studios, New York, USA",
+   "first-release-date": "2003-06-04",
+   "video": null,
+   "length": 270306,
+   "score": 94,
+   "releases": [
+    {
+     "id": "e3fc7e0f-43db-4652-82da-29d4850a366d",
+     "title": "Gagging Order: Acoustic Renditions",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "cfb8d0b5-65ed-3cdc-888d-9100efcf3d65",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "42489e13-b426-4094-bedf-2ac0f68349fb",
+     "title": "not my fault.",
+     "status": "Promotion",
+     "release-group": {
+      "id": "bfd3541c-2ea6-3c85-acb7-d5501c3b45be",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "41bb7920-a3cc-300c-b038-8fd400eb2398",
+     "title": "not my fault.",
+     "status": "Promotion",
+     "release-group": {
+      "id": "bfd3541c-2ea6-3c85-acb7-d5501c3b45be",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a4ecadf7-0a08-4ce7-81db-7b65808c7211",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003-06-28: Glastonbury Festival, Worthy Farm, Pilton, UK",
+   "first-release-date": "2003-06-03",
+   "video": null,
+   "length": 508000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "ee9a9292-c087-4ffc-b604-f41f01a5d08d",
+     "title": "2003‐06‐28: Glastonbury Festival, Pilton, UK (BBC Radio 1)",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "d40a2d79-5fb6-321a-a8bb-65ada7f51160",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "b1490911-184b-4230-b5ad-3d6843875c6a",
+     "title": "2003‐06‐28: Glastonbury Festival, Worthy Farm, Pilton, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "d40a2d79-5fb6-321a-a8bb-65ada7f51160",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f275a54d-0783-4350-ab37-192c61b46d4d",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2012‐03‐09: Scottrade Center, St. Louis, MO, USA",
+   "video": null,
+   "length": 306000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "46427b4e-6504-4dd6-8703-ab5794ab067c",
+     "title": "2012‐03‐09: Scottrade Center, St. Louis, MO, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "9352dd0c-3619-40b8-a472-652b9e4f9979",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "0173a3ab-ffb1-4cd0-b25c-eef34c100bd8",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003‐10‐15: Skydome, Toronto, ON, Canada",
+   "video": null,
+   "length": 283000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "46f298cd-0b42-4bbb-a3a7-2d1ec9de6230",
+     "title": "2003‐10‐15: Skydome, Toronto, ON, Canada",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "b6ef0777-489c-3ff8-b600-9fa4d4a8ad2a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "798562ff-7926-4a19-a5df-6a65c77968a7",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "1997",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "79b43869-9bf6-4779-9e7a-602ce510a4b6",
+     "title": "Glastonbury ’97",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "916e6856-8176-4e3c-a005-a4ff524fe178",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "47640a44-12d6-4e19-bf74-c8550f5be537",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2006‐05‐09: Heineken Music Hall, Amsterdam, Netherlands",
+   "video": null,
+   "length": 271000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "0254b413-3c18-42cd-8476-1ec750e50e5b",
+     "title": "2006‐05‐09: Heineken Music Hall, Amsterdam, Netherlands",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "820b718b-9292-45b1-b53d-6a9d3f4e69f4",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "18d06265-9c8c-4bed-8cc6-38863d965a8f",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2002-07-24: Coliseu de Lisboa, Lisbon, Portugal",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "ca8fe189-f853-4834-ae40-bfa645dc68a1",
+     "title": "2002-07-24: Coliseu de Lisboa, Lisbon, Portugal",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "0bfc2674-d222-35d5-a5a8-da5162a4c170",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3b3bdbaa-e502-43e3-9ad0-bc3ca2860c30",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2006-05-15: Civic Hall, Wolverhampton, UK",
+   "video": null,
+   "length": 274000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "a644f634-1f72-4082-a772-56c939994c10",
+     "title": "2006-05-15: Civic Hall, Wolverhampton, UK",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "815631d0-385e-3914-9d91-96d0b07e7b5a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "0172efb9-b353-4e55-82cd-80136d98069f",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2008-08-08: Blossom Music Center, Cuyahoga Falls, OH, USA",
+   "video": null,
+   "length": 271000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "f7f4d4d3-ca8f-4520-96ac-5e574dbf325a",
+     "title": "2001-08-08: Blossom Center, Cuyahoga Falls, OH, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "dfeb0832-7425-34cf-abd2-a9afe73d2ee4",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b37b5cfc-9cfc-4986-a978-8aa47d82642d",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003-07-09: Piazza Michelangelo, Florence, Italy",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "c4dd547b-65ea-4b70-8c4d-4dcce26db670",
+     "title": "2003-07-09: Piazza Michelangelo, Florence, Italy",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "6c8b35d9-f877-3953-907d-0f1c0bdb0f77",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "37dde2fd-5b5c-4187-810b-c260cc3d56e0",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 1997-10-18: Le Zénith, Paris, France",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "0aafdfcc-2974-40be-b5ae-3721c687463a",
+     "title": "1997-10-18: Le Zénith, Paris, France",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "99dc2e64-2a50-40a9-a425-41c4ffb8f033",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "393620ce-c7fe-44e5-87cb-6dc19e92b013",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live",
+   "first-release-date": "2001",
+   "video": null,
+   "length": 267000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "7ce97f3a-c4ae-44d3-a14c-fdbc6d8bd8ee",
+     "title": "I Might Be Wrong: Live Recordings",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "e404b349-7cef-398f-ac5e-ce06737341d1",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9708736c-2547-4518-9fc0-b511d05b9b88",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2017‐06‐30: Rock Werchter Festival, Werchter, Belgium",
+   "video": null,
+   "length": 371552,
+   "score": 94,
+   "releases": [
+    {
+     "id": "cca61ba1-4f0c-492b-a6de-05cfe408f2dc",
+     "title": "2017‐06‐30: Rock Werchter Festival, Werchter, Belgium",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "d630f9b4-c611-46e2-ae35-0567bdaf3657",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1e5c9e6f-6365-4c41-a23f-81b112d252d7",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "video": null,
+   "length": 269000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "a60b5a61-c533-4034-bb6a-8a3a76c47c6d",
+     "title": "2012‐07‐29: Fuji Rock Festival, Naeba Ski Resort, Niigata, Japan",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "c85f38ff-2736-4882-819d-b3e1fef176d1",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "433ec987-4a51-44d0-a01d-9a3e0aee107c",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "1996-08-19",
+   "video": null,
+   "length": 244000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "8e58503a-86f8-4643-ba6c-52a841b8cb34",
+     "title": "1996‐08‐19: Continental Airlines Arena, East Rutherford, NJ, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "1118b879-b8f0-4f25-9db9-3df2a7fe5c99",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3906a05e-fc47-4531-84e9-76aa94ee3f75",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2009-03-24: Club Ciudad, Buenos Aires, Argentina",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "2238bb4e-e39c-46d1-9e4b-2d25124efd4b",
+     "title": "2009-03-24: Club Ciudad, Buenos Aires, Argentina",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "3334a098-9b59-4a8a-a93c-acd98d56c7f2",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c4a99315-2cc6-4a61-bc42-232dd9739088",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "1997",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "6b32f002-55a1-4dfd-b8f1-c45949931ada",
+     "title": "Switch Radioactivo 98 1/2 Tómbola Musical",
+     "status": "Promotion",
+     "release-group": {
+      "id": "39d06b57-1de2-4cbc-b5a4-0a66dfa67547",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7e2c01ee-4ab2-41c7-9b4a-57f712053183",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "disambiguation": "live, 2003‐06‐04: Electric Lady Studios, New York City, NY, USA",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "b7d8d117-45d1-4934-a22b-b88dd85a56db",
+     "title": "2003‐06‐04: Electric Lady Studios, New York City, NY, USA",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "bfd3541c-2ea6-3c85-acb7-d5501c3b45be",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3837792a-a733-4f3e-b51b-a096e146eb6b",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "video": null,
+   "length": 247000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "97d064f1-3a13-43bf-b225-44e8326d808e",
+     "title": "2001‐06‐02: Rock im Park Festival, Frankenstadion, Nürnberg, Germany",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "d7f2af49-9cf4-4e36-bb65-928cbba5decb",
+      "primary-type": "Broadcast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "262bef76-1b10-4c8a-b2be-a9921a33b4fc",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "2003",
+   "video": null,
+   "length": 280000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "3a566aa2-a9d3-420a-b023-5472ee8cedf3",
+     "title": "Go to Sleep",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "f4b8f066-a9f2-428d-b962-982fe90ab52a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "604216c8-01ab-497b-8a6c-b9fb5855529f",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Flunk",
+     "artist": {
+      "id": "101e0102-841f-4858-972b-edf716ee67c9",
+      "name": "Flunk"
+     }
+    }
+   ],
+   "first-release-date": "2023-04-21",
+   "video": null,
+   "length": 232773,
+   "score": 94,
+   "releases": [
+    {
+     "id": "1d2c6315-7f7f-49eb-97ad-b87eee312b55",
+     "title": "Cover Ups, Vol. 2",
+     "status": "Official",
+     "release-group": {
+      "id": "51aaa0e8-61dd-47b7-a1f2-08908277f400",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "4e2b0388-08de-4ea0-b8d8-bddd59a56658",
+     "title": "Cover Ups, Vol. 1 & 2",
+     "status": null,
+     "release-group": {
+      "id": "69779b87-d29e-4ff5-981d-c37ea012fb40",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "8a274ecb-239e-47dc-8bc6-4777dd890020",
+     "title": "Cover Ups",
+     "status": "Official",
+     "release-group": {
+      "id": "61b4bf78-d3fc-4f7c-a0cf-6b72f8f996c7",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fe2a2054-7638-4b3b-ae5a-3e855f282d1a",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Bad Plus",
+     "artist": {
+      "id": "b9bede5d-89b6-4c43-9c45-ca3930cf4db8",
+      "name": "The Bad Plus"
+     }
+    }
+   ],
+   "first-release-date": "2026-10-30",
+   "video": null,
+   "length": 443000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "5bc63345-bac8-4973-8b17-640e7ee065fc",
+     "title": "Exit Music: Songs With Radio Heads (20th Anniversary Edition)",
+     "status": "Official",
+     "release-group": {
+      "id": "b94f1ec6-1688-36d4-847b-0253ff79a834",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1dec7838-14ed-4fcd-882b-6e76d701d413",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Brassroots",
+     "artist": {
+      "id": "141d957c-5565-44ec-802c-577cd405312b",
+      "name": "Brassroots"
+     }
+    }
+   ],
+   "first-release-date": "2009",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "7149f24e-3c1a-48ff-8e36-413575015332",
+     "title": "Brassroots EP",
+     "status": "Official",
+     "release-group": {
+      "id": "ec0b7e26-177c-4c82-99e3-9692d0c8ca5e",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9e2ad5bc-c6f9-40d2-a36f-3122ee2072a3",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead"
+     }
+    }
+   ],
+   "first-release-date": "1997-05-21",
+   "video": null,
+   "length": 262426,
+   "score": 94,
+   "releases": [
+    {
+     "id": "c14f28ab-a265-46f9-a60a-b661eadc8da1",
+     "title": "The Best Of",
+     "status": "Official",
+     "release-group": {
+      "id": "80975c59-4094-30d5-bb58-365e8b061274",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "d339ba4d-0e44-4d2d-bc7a-b8078c072da9",
+     "title": "OK Computer",
+     "status": "Official",
+     "release-group": {
+      "id": "b1392450-e666-3926-a536-22c65f834433",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "fcb31090-3aa0-46cd-a538-ab2a3db06ac2",
+     "title": "Essential Bands: Today’s Greatest Bands",
+     "status": "Official",
+     "release-group": {
+      "id": "78c7c1e9-c5df-3d26-938d-da193c2ca70b",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "4556f11f-06a2-4351-b51f-a769cef0bf93",
+     "title": "Les 30 ans de M6",
+     "status": "Official",
+     "release-group": {
+      "id": "ce9cb193-505c-4fc1-a621-256fed6ea26d",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4442121b-7e9e-4009-8666-92b3a1ca7d26",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Brown Derbies",
+     "artist": {
+      "id": "5c04fdae-4cf2-4b41-a091-892148fcaa46",
+      "name": "The Brown Derbies"
+     }
+    }
+   ],
+   "first-release-date": "1999",
+   "video": null,
+   "length": 258866,
+   "score": 94,
+   "releases": [
+    {
+     "id": "c8c46b57-af7f-4821-862b-017955b6279c",
+     "title": "Jericho",
+     "status": "Official",
+     "release-group": {
+      "id": "24f0eb0e-4f71-3e14-afcf-8316c456eddd",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1965ab12-7e40-46eb-9871-b554145310b0",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "joinphrase": " vs. ",
+     "name": "Zorba",
+     "artist": {
+      "id": "8bbd9643-0592-4762-b3b0-2212324d9d25",
+      "name": "Zorba"
+     }
+    },
+    {
+     "name": "Father & Son",
+     "artist": {
+      "id": "d237278b-ce63-48b8-96a3-d3fd751b98f5",
+      "name": "Father & Son"
+     }
+    }
+   ],
+   "first-release-date": "2005-02-16",
+   "video": null,
+   "length": 459000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "2928dd63-6ab8-44ee-9933-b3f326a0c153",
+     "title": "Remote Viewing",
+     "status": "Official",
+     "release-group": {
+      "id": "3fe21cc4-7277-3a84-bbaf-de0e14d488e6",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "6c9fc56d-78f7-39b5-af23-bd7608559ac5",
+     "title": "Remote Viewing",
+     "status": "Official",
+     "release-group": {
+      "id": "3fe21cc4-7277-3a84-bbaf-de0e14d488e6",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "550b757b-036b-4731-ac0d-da6b7747b4b0",
+     "title": "Remote Viewing",
+     "status": null,
+     "release-group": {
+      "id": "3fe21cc4-7277-3a84-bbaf-de0e14d488e6",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d7483f28-1b10-452d-944a-3114313d9d53",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "The Bad Plus",
+     "artist": {
+      "id": "b9bede5d-89b6-4c43-9c45-ca3930cf4db8",
+      "name": "The Bad Plus"
+     }
+    }
+   ],
+   "first-release-date": "2006-03",
+   "video": null,
+   "length": 441000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "153db308-f952-4ec5-90f8-3ec64ba3adfc",
+     "title": "Exit Music: Songs With Radio Heads",
+     "status": "Official",
+     "release-group": {
+      "id": "b94f1ec6-1688-36d4-847b-0253ff79a834",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "88a3e5d7-2dbc-4044-b0c5-09e359d81134",
+     "title": "Exit Music: Songs With Radio Heads",
+     "status": "Promotion",
+     "release-group": {
+      "id": "b94f1ec6-1688-36d4-847b-0253ff79a834",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "23d0328b-be8a-4446-9b11-334ca37babfd",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Dragon Style",
+     "artist": {
+      "id": "5905c432-20d7-4d3e-a3f5-07ca58f9133d",
+      "name": "Dragon Style"
+     }
+    }
+   ],
+   "first-release-date": "2001-09-17",
+   "video": null,
+   "length": 272333,
+   "score": 94,
+   "releases": [
+    {
+     "id": "4c7d286f-dbe3-4446-87a9-cee2523b3922",
+     "title": "Anyone Can Play Radiohead: A Tribute to Radiohead",
+     "status": "Official",
+     "release-group": {
+      "id": "9e7a32b3-3ad7-3a99-b11f-182df1539a72",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "5494fcc3-0818-48e8-a866-4060a59c86a5",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Serbian Elephant Trooper",
+     "artist": {
+      "id": "e3d94eee-cd40-4a56-9a64-fc89d86058fc",
+      "name": "Serbian Elephant Trooper"
+     }
+    }
+   ],
+   "video": null,
+   "length": 237000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "0b484c67-2e7f-456c-b79b-a9608bb80d20",
+     "title": "The Boiler Room Sessions",
+     "status": "Promotion",
+     "release-group": {
+      "id": "3da42e0f-0b63-3aaf-b33c-35f4e7dff704",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7bc20b3c-3e4e-4295-9f44-477a323b1ed3",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Cavedoll",
+     "artist": {
+      "id": "2e859d80-4b4a-4255-a327-6e393fe19b2b",
+      "name": "Cavedoll"
+     }
+    }
+   ],
+   "first-release-date": "2008",
+   "video": null,
+   "length": 188000,
+   "score": 94,
+   "releases": [
+    {
+     "id": "fad035e0-d201-4892-a1b2-4de72196d89c",
+     "title": "Robot Love: Scene 1",
+     "status": "Official",
+     "release-group": {
+      "id": "eb38e0a2-2fcc-4b04-9cd9-5f93b0c89115",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e7ac7813-5f82-47fb-bdc9-62f7cdee3556",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "joinphrase": " and ",
+     "name": "Thom Yorke",
+     "artist": {
+      "id": "8ed2e0b3-aa4c-4e13-bec3-dc7393ed4d6b",
+      "name": "Thom Yorke"
+     }
+    },
+    {
+     "name": "Jonny Greenwood",
+     "artist": {
+      "id": "e9fcfbbf-1743-4f73-8744-ada8da7394ea",
+      "name": "Jonny Greenwood"
+     }
+    }
+   ],
+   "disambiguation": "live, 2017-08-20: Sferisterio, Macerata, Italy",
+   "first-release-date": "2017-08-24",
+   "video": null,
+   "length": 302954,
+   "score": 94,
+   "releases": [
+    {
+     "id": "215fd3a2-98eb-425a-84b7-cd87dd394652",
+     "title": "2017‐08‐20: Sferisterio, Macerata, Italy",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "4f22d9f9-eedc-4f25-a106-7e1eacfcc398",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "be44cc22-f541-4b53-8789-a3a38d42d8d6",
+   "title": "Karma Police",
+   "artist-credit": [
+    {
+     "name": "Thom Yorke",
+     "artist": {
+      "id": "8ed2e0b3-aa4c-4e13-bec3-dc7393ed4d6b",
+      "name": "Thom Yorke"
+     }
+    }
+   ],
+   "first-release-date": "2019-06-11",
+   "video": null,
+   "score": 94,
+   "releases": [
+    {
+     "id": "0c282baf-5d74-4485-aa4e-cc8d65ae5713",
+     "title": "MINIDISCS [HACKED]",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "1af3fda4-4281-4ed9-ba38-389ed83d9ab2",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,557 @@
+[
+ {
+  "recording_mbid": "738e7756-70d8-40fe-98cd-7ede2408c3af",
+  "total_listen_count": 122,
+  "total_user_count": 26
+ },
+ {
+  "recording_mbid": "bc1fb887-cb50-4fad-b513-b3001e815f94",
+  "total_listen_count": 72,
+  "total_user_count": 16
+ },
+ {
+  "recording_mbid": "0186c03c-56de-4ced-9d7f-c646bc71d6e5",
+  "total_listen_count": 432,
+  "total_user_count": 149
+ },
+ {
+  "recording_mbid": "99f709c2-97e7-4052-9c65-17967e53b096",
+  "total_listen_count": 23,
+  "total_user_count": 9
+ },
+ {
+  "recording_mbid": "0428194c-a437-4160-9853-5abbda75c24f",
+  "total_listen_count": 2686,
+  "total_user_count": 475
+ },
+ {
+  "recording_mbid": "becd36fe-4ef3-4c26-a94f-cbffe24506ef",
+  "total_listen_count": 1581,
+  "total_user_count": 455
+ },
+ {
+  "recording_mbid": "e381816b-dab2-48c0-afdb-8a572c03a25a",
+  "total_listen_count": 864,
+  "total_user_count": 436
+ },
+ {
+  "recording_mbid": "4c6ec922-b45d-4303-928c-0d0bdd0aaf72",
+  "total_listen_count": 3,
+  "total_user_count": 3
+ },
+ {
+  "recording_mbid": "a97a2939-4845-4d9f-a2fa-dffa32b18a25",
+  "total_listen_count": 45,
+  "total_user_count": 11
+ },
+ {
+  "recording_mbid": "1f1c734b-c6f1-4b27-b77e-43b2080c2a56",
+  "total_listen_count": 15,
+  "total_user_count": 9
+ },
+ {
+  "recording_mbid": "98e67e07-e497-48b4-92d1-a0743e162cd2",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "c2d59569-9e05-4c67-8005-0ccf7ad202d3",
+  "total_listen_count": 4,
+  "total_user_count": 2
+ },
+ {
+  "recording_mbid": "89d412c3-783b-45cf-a5e7-d773d772444c",
+  "total_listen_count": 6,
+  "total_user_count": 4
+ },
+ {
+  "recording_mbid": "8657ae89-bacf-44b4-b6ee-0a86e81614d4",
+  "total_listen_count": 439,
+  "total_user_count": 47
+ },
+ {
+  "recording_mbid": "b6ff72cd-cdbc-4af9-a091-f62303ac84fd",
+  "total_listen_count": 5502,
+  "total_user_count": 1033
+ },
+ {
+  "recording_mbid": "a2f57d56-7b23-4b84-8b0d-a5eb715cd80d",
+  "total_listen_count": 414,
+  "total_user_count": 81
+ },
+ {
+  "recording_mbid": "573a672b-9c0a-4f73-a264-d8f4becd49ec",
+  "total_listen_count": 2821,
+  "total_user_count": 823
+ },
+ {
+  "recording_mbid": "9cd544ee-08c4-42c3-b662-e6e44e45e06b",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "8da199ac-6e7b-4a84-af76-4dcad2fe1db5",
+  "total_listen_count": 609,
+  "total_user_count": 137
+ },
+ {
+  "recording_mbid": "14bd3c44-d33e-4598-a911-842293db8dd6",
+  "total_listen_count": 66,
+  "total_user_count": 27
+ },
+ {
+  "recording_mbid": "34c826d1-8556-48cd-a1f6-9d453794c2b0",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "d2ee191e-2bbe-43b6-9d24-724b576e74a3",
+  "total_listen_count": 20,
+  "total_user_count": 9
+ },
+ {
+  "recording_mbid": "f1fd7467-7617-42df-8a4e-890c32ee55ae",
+  "total_listen_count": 46,
+  "total_user_count": 14
+ },
+ {
+  "recording_mbid": "5bb13811-4871-4541-b40e-da45c43b9e95",
+  "total_listen_count": 7,
+  "total_user_count": 3
+ },
+ {
+  "recording_mbid": "bbe8cbab-d36d-4c14-9e41-100238ff7474",
+  "total_listen_count": 10,
+  "total_user_count": 5
+ },
+ {
+  "recording_mbid": "26875670-4871-4599-a0b7-d7b940c3d984",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "fe8b3fd1-17f1-45b1-a468-c6dab92948d8",
+  "total_listen_count": 20,
+  "total_user_count": 5
+ },
+ {
+  "recording_mbid": "dc88a74b-93f7-4ac9-bf39-94758dfd951f",
+  "total_listen_count": 728,
+  "total_user_count": 266
+ },
+ {
+  "recording_mbid": "d00ce165-325f-4ae7-8366-eec71462ac4c",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "32d643f1-5650-434b-89fc-6aafc058c529",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "62dab062-17ff-48b6-8c4d-84e2e0054857",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "b3fa8bc7-8fd1-446d-abed-a2a3e23a7137",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "4b8be892-757a-4a1f-9c65-26351d5ead84",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "6d283597-6cca-42cb-b9ed-212bcd670c36",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "ede0b14e-791d-43b2-90bb-b07a0de9f18d",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "5b72756f-65f6-4c80-a6e9-a547098496cf",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "05f1f9a1-a3a2-401e-8f7e-af211b4a3d8b",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "dfeb96a7-f78a-4b04-93ce-c39e28c9a173",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "c4645f00-1b8a-4bed-b909-df0cdb0aac9a",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "87cecea4-2013-4853-b889-edd4a21c8167",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "2717797f-57c3-442f-b302-3415ff0a90d6",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "6a29ed9f-b78c-4281-902a-8ff78af43f67",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "30c1a865-fdb4-4962-884e-32c98989f363",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "1e5029c0-5086-417f-9936-9e41ef1fe99c",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "7366f202-39e0-4604-b235-8823b5f96003",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "a0d5e6e6-ce8a-4e89-b1a8-322ec9afa329",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "92fdf1f6-323f-496c-b3a5-2224ce6aff9c",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "af702aaf-d15a-484e-aa50-b6615a881a29",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "6aafa211-34f6-467c-9481-10560e2eb2c8",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "b80fb0f8-b31a-43c5-b0e5-7b2257a2e41b",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "9579bcf3-f41f-412f-97a5-3ded99b31855",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "e3648e28-73c0-4cca-a781-f78ee3e5f3ee",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "adbf08e6-2cf8-4dd3-bb5b-bdddba25da27",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "038d1fb2-49a3-4628-97ad-e2de3119aadf",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "15ec14a9-96e8-4508-9ef8-caff61c66801",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "8b8b6723-cbc3-41f8-9453-8ef2aced267f",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "dd2d98a8-778e-4b59-bbc9-7c99942e8839",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "7f1641a7-fb45-41d6-8cf3-d1718e74166e",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "96c586a0-0c69-40c3-a948-7b1c81550723",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "b56697ff-f614-424b-8b50-3f92c9e11feb",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "b39f59f1-6176-411e-8876-38c114a12113",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "1f60a6c0-8ff5-4a5b-afa6-ba2d4b1497e0",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "72d20351-a38e-4f7e-b997-80207608e4a5",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "0fde47d5-2349-41d2-bade-7e0c1da84ca2",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "4f339dfa-607b-4fee-acc0-e9bf7310a3d4",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "f310ffa6-4412-4c6e-87f1-23cba9916a02",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "9f69104f-9a8f-45e5-ba5b-6a5df3a963d9",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "1f0b2849-c07e-4836-9330-91d33814ff6b",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "b4e3eebc-8ff5-4994-85d9-b6a1c048c2e5",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "a4ecadf7-0a08-4ce7-81db-7b65808c7211",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "f275a54d-0783-4350-ab37-192c61b46d4d",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "0173a3ab-ffb1-4cd0-b25c-eef34c100bd8",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "798562ff-7926-4a19-a5df-6a65c77968a7",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "47640a44-12d6-4e19-bf74-c8550f5be537",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "18d06265-9c8c-4bed-8cc6-38863d965a8f",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "3b3bdbaa-e502-43e3-9ad0-bc3ca2860c30",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "0172efb9-b353-4e55-82cd-80136d98069f",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "b37b5cfc-9cfc-4986-a978-8aa47d82642d",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "37dde2fd-5b5c-4187-810b-c260cc3d56e0",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "393620ce-c7fe-44e5-87cb-6dc19e92b013",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "9708736c-2547-4518-9fc0-b511d05b9b88",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "1e5c9e6f-6365-4c41-a23f-81b112d252d7",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "433ec987-4a51-44d0-a01d-9a3e0aee107c",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "3906a05e-fc47-4531-84e9-76aa94ee3f75",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "c4a99315-2cc6-4a61-bc42-232dd9739088",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "7e2c01ee-4ab2-41c7-9b4a-57f712053183",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "3837792a-a733-4f3e-b51b-a096e146eb6b",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "262bef76-1b10-4c8a-b2be-a9921a33b4fc",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "604216c8-01ab-497b-8a6c-b9fb5855529f",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "fe2a2054-7638-4b3b-ae5a-3e855f282d1a",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "1dec7838-14ed-4fcd-882b-6e76d701d413",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "9e2ad5bc-c6f9-40d2-a36f-3122ee2072a3",
+  "total_listen_count": 3922109,
+  "total_user_count": 286189
+ },
+ {
+  "recording_mbid": "4442121b-7e9e-4009-8666-92b3a1ca7d26",
+  "total_listen_count": 451,
+  "total_user_count": 119
+ },
+ {
+  "recording_mbid": "1965ab12-7e40-46eb-9871-b554145310b0",
+  "total_listen_count": 128,
+  "total_user_count": 34
+ },
+ {
+  "recording_mbid": "d7483f28-1b10-452d-944a-3114313d9d53",
+  "total_listen_count": 13421,
+  "total_user_count": 4190
+ },
+ {
+  "recording_mbid": "23d0328b-be8a-4446-9b11-334ca37babfd",
+  "total_listen_count": 876,
+  "total_user_count": 363
+ },
+ {
+  "recording_mbid": "5494fcc3-0818-48e8-a866-4060a59c86a5",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "recording_mbid": "7bc20b3c-3e4e-4295-9f44-477a323b1ed3",
+  "total_listen_count": 5,
+  "total_user_count": 5
+ },
+ {
+  "recording_mbid": "e7ac7813-5f82-47fb-bdc9-62f7cdee3556",
+  "total_listen_count": 93,
+  "total_user_count": 12
+ },
+ {
+  "recording_mbid": "be44cc22-f541-4b53-8789-a3a38d42d8d6",
+  "total_listen_count": 41,
+  "total_user_count": 21
+ },
+ {
+  "recording_mbid": "6f33dc05-cdc0-4a2f-8039-e8fed082eec6",
+  "total_listen_count": 12396819,
+  "total_user_count": 4491
+ },
+ {
+  "recording_mbid": "53b9351d-c7af-4755-9f16-5549bb91d125",
+  "total_listen_count": 3696564,
+  "total_user_count": 2905
+ },
+ {
+  "recording_mbid": "98faaa53-eb11-4a49-9b69-33262055efb7",
+  "total_listen_count": 4662680,
+  "total_user_count": 3241
+ },
+ {
+  "recording_mbid": "6dfdfc61-89ff-451a-a5e9-5319065beae7",
+  "total_listen_count": 3147137,
+  "total_user_count": 3726
+ },
+ {
+  "recording_mbid": "a045f252-ea1a-42c3-b7a5-f69979e39394",
+  "total_listen_count": 3172138,
+  "total_user_count": 3525
+ },
+ {
+  "recording_mbid": "1d6222e0-77eb-4047-b4fb-045a0c5636d3",
+  "total_listen_count": 3131114,
+  "total_user_count": 3391
+ },
+ {
+  "recording_mbid": "370cb956-910e-4fde-87b4-fdce053168e9",
+  "total_listen_count": 3019274,
+  "total_user_count": 3260
+ },
+ {
+  "recording_mbid": "802e86e2-5da4-40c5-a265-933eb64d864b",
+  "total_listen_count": 2953938,
+  "total_user_count": 3383
+ },
+ {
+  "recording_mbid": "b9462ebb-1d6d-4477-a12b-402c0b65b206",
+  "total_listen_count": 2902856,
+  "total_user_count": 3218
+ },
+ {
+  "recording_mbid": "7bdd2fd6-e7ea-4926-8af9-6ebfcca06adc",
+  "total_listen_count": 2876686,
+  "total_user_count": 3221
+ },
+ {
+  "recording_mbid": "833f00e1-781f-4edd-90e4-e52712618862",
+  "total_listen_count": 194934,
+  "total_user_count": 15780
+ }
+]

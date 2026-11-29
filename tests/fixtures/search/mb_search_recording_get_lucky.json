@@ -1,0 +1,3252 @@
+{
+ "created": "2026-11-29T12:04:50.435Z",
+ "count": 840,
+ "offset": 0,
+ "recordings": [
+  {
+   "id": "dad2fa64-9c97-469b-ab5e-c94ecb943b39",
+   "title": "Get Lucky (live version)",
+   "artist-credit": [
+    {
+     "name": "Get Lucky",
+     "artist": {
+      "id": "4c139176-fc14-4090-8d1e-9c1cc6aa0495",
+      "name": "Get Lucky"
+     }
+    }
+   ],
+   "first-release-date": "2013-05-17",
+   "video": null,
+   "length": 262000,
+   "score": 100,
+   "releases": [
+    {
+     "id": "bd694299-aae6-4270-aa0d-6d24c9770c08",
+     "title": "Get Lucky (Live)",
+     "status": "Official",
+     "release-group": {
+      "id": "1254f594-2094-43d9-bf71-9f476c179e2a",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4e9cbb67-6409-475c-8be7-96e0e207bd5c",
+   "title": "Lucky You",
+   "artist-credit": [
+    {
+     "name": "Get Wet",
+     "artist": {
+      "id": "9ea5bfaa-dacd-42b2-99f4-5315324f38d1",
+      "name": "Get Wet"
+     }
+    }
+   ],
+   "first-release-date": "1981",
+   "video": null,
+   "length": 180511,
+   "score": 60,
+   "releases": [
+    {
+     "id": "beb2cf50-362d-4c06-b4d9-a871b9c58c21",
+     "title": "Get Wet",
+     "status": "Official",
+     "release-group": {
+      "id": "033bf14e-596e-34dd-855d-3d50428034af",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "cdf6724e-b422-471c-8735-801ef11edef9",
+     "title": "Get Wet",
+     "status": "Official",
+     "release-group": {
+      "id": "033bf14e-596e-34dd-855d-3d50428034af",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dea58b3e-1266-4872-97ac-bd022020515b",
+   "title": "Lucky Bastard",
+   "artist-credit": [
+    {
+     "name": "All Get Out",
+     "artist": {
+      "id": "3bd09824-6eaa-4b82-99b7-7fce564d0ebf",
+      "name": "All Get Out"
+     }
+    }
+   ],
+   "first-release-date": "2011-09-20",
+   "video": null,
+   "length": 209000,
+   "score": 55,
+   "releases": [
+    {
+     "id": "6154e241-061a-4c00-afec-d9ded5c0b530",
+     "title": "The Season",
+     "status": "Official",
+     "release-group": {
+      "id": "9fe1a2b4-aa46-4760-84a7-61dbcc56a89e",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "7a3aa525-12f5-4431-ba42-9ec61f87d63e",
+     "title": "The Season",
+     "status": "Official",
+     "release-group": {
+      "id": "9fe1a2b4-aa46-4760-84a7-61dbcc56a89e",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "d22e1599-22d0-4d97-b18d-46cb0368601c",
+     "title": "The Favorite Gentlemen Sampler",
+     "status": "Promotion",
+     "release-group": {
+      "id": "abad9b32-dfe9-4892-9a45-d9aac1515b5b",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "31e4f089-2417-4a5b-ace8-99eb29720219",
+   "title": "Lucky Bastard",
+   "artist-credit": [
+    {
+     "name": "All Get Out",
+     "artist": {
+      "id": "3bd09824-6eaa-4b82-99b7-7fce564d0ebf",
+      "name": "All Get Out"
+     }
+    }
+   ],
+   "first-release-date": "2010-01-15",
+   "video": null,
+   "length": 229574,
+   "score": 55,
+   "releases": [
+    {
+     "id": "1bd2fe1c-cf3c-4dd3-bcd6-5d0e7add940b",
+     "title": "How Many Ways You Can Die: Daytrotter Studio, Rock Island, IL, USA",
+     "status": "Official",
+     "release-group": {
+      "id": "30e59af8-cbfd-4662-a1c9-1fed3f16260f",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "5aeb0145-29bc-4807-ab57-d89592c1c5a4",
+   "title": "Lucky Bastard (Acoustic)",
+   "artist-credit": [
+    {
+     "name": "All Get Out",
+     "artist": {
+      "id": "3bd09824-6eaa-4b82-99b7-7fce564d0ebf",
+      "name": "All Get Out"
+     }
+    }
+   ],
+   "first-release-date": "2021-10-08",
+   "video": null,
+   "length": 234000,
+   "score": 52,
+   "releases": [
+    {
+     "id": "bb4d97d1-f457-45de-996b-f41dd92b28b4",
+     "title": "The Season (Acoustic)",
+     "status": "Official",
+     "release-group": {
+      "id": "58fabcfa-3e1e-4692-a8c7-7df4d609b31f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "58631f2c-4a58-4e66-8125-102e43f718ac",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Bob Brozman",
+     "artist": {
+      "id": "e38ea6d7-825d-490f-8a5d-795e15dac7a9",
+      "name": "Bob Brozman"
+     }
+    },
+    {
+     "joinphrase": " with ",
+     "name": "Jeff Lang",
+     "artist": {
+      "id": "180c10ea-e0e6-4973-be23-c173d6bb8581",
+      "name": "Jeff Lang"
+     }
+    },
+    {
+     "name": "Angus Diggs",
+     "artist": {
+      "id": "eaa87b8f-4cd3-4313-ab90-f5dcf8524406",
+      "name": "Angus Diggs"
+     }
+    }
+   ],
+   "first-release-date": "2002-03-18",
+   "video": null,
+   "length": 303733,
+   "score": 50,
+   "releases": [
+    {
+     "id": "8f93ee93-f77d-4b86-a352-255a61b77e5e",
+     "title": "Rolling Through This World",
+     "status": "Official",
+     "release-group": {
+      "id": "2ad37f21-262a-3168-bb7b-e438ed1c7afb",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fd4db511-20db-4092-a0ed-1684c84b690a",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "New Young Pony Club",
+     "artist": {
+      "id": "61cd6f2a-cdde-4f34-aacd-b992badcacba",
+      "name": "New Young Pony Club"
+     }
+    }
+   ],
+   "first-release-date": "2007-09-18",
+   "video": null,
+   "length": 223986,
+   "score": 50,
+   "releases": [
+    {
+     "id": "39f11ef8-0223-4d83-9812-b151023fb531",
+     "title": "Une rentrée 2007, vol. 2",
+     "status": "Promotion",
+     "release-group": {
+      "id": "0a53d4a2-78de-3f80-b2c6-25a6994694f8",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cd0d8bcb-3da7-42fb-a1ec-ed7a4d190fbc",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Linda Lawley",
+     "artist": {
+      "id": "4e41c5b8-b616-401a-83bc-f95558d838fd",
+      "name": "Linda Lawley"
+     }
+    },
+    {
+     "name": "Danny Pelfrey",
+     "artist": {
+      "id": "84e25145-2bf7-4e32-9bc1-fa63efd5be9a",
+      "name": "Danny Pelfrey"
+     }
+    }
+   ],
+   "video": null,
+   "length": 60000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "77ae975d-d42f-4fc8-abd9-eedb819e1cc9",
+     "title": "Blues Attack",
+     "status": "Official",
+     "release-group": {
+      "id": "6f9f89ee-f7ce-4f0c-9301-eca82931a6b8",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f2e13485-e377-45ce-a513-d630d6820afd",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Peel",
+     "artist": {
+      "id": "652a5adf-efb3-488d-a1e3-54fd55d5c876",
+      "name": "Peel"
+     }
+    }
+   ],
+   "video": null,
+   "length": 123000,
+   "score": 50,
+   "releases": []
+  },
+  {
+   "id": "1a93afb1-339b-44a5-9c9d-1d43f5a7d5de",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Philippe Briand",
+     "artist": {
+      "id": "601a763b-1086-40a7-953b-e6782f60be2a",
+      "name": "Philippe Briand"
+     }
+    }
+   ],
+   "first-release-date": "2023-06-09",
+   "video": null,
+   "length": 134545,
+   "score": 50,
+   "releases": [
+    {
+     "id": "8adfa172-a964-4cb9-b1db-56294c888bbc",
+     "title": "Brass & Hits, Vol. 2: Beats and Hip‐Hop Vocals",
+     "status": "Official",
+     "release-group": {
+      "id": "f5481705-9b8b-4f27-bc39-7d34ff8a04ee",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "db56f20a-ebeb-4afc-9fd1-d5d86dd55a78",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "The Cairn String Quartet",
+     "artist": {
+      "id": "a90d25fc-ce05-40be-bd18-788636c05746",
+      "name": "Cairn String Quartet"
+     }
+    }
+   ],
+   "first-release-date": "2014-03-13",
+   "video": null,
+   "length": 187431,
+   "score": 50,
+   "releases": [
+    {
+     "id": "994c1c0b-b5d1-4678-81a3-b249cd8b18e5",
+     "title": "Two",
+     "status": "Official",
+     "release-group": {
+      "id": "2b6ab7d7-da5b-442c-a0b7-455f4a96a402",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e59f0e1f-b027-4016-ad5b-0c499cd5bef6",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "San Cisco",
+     "artist": {
+      "id": "31dd3369-d9d7-42a4-a586-9029c0520ddd",
+      "name": "San Cisco"
+     }
+    }
+   ],
+   "disambiguation": "live, 2013-05-31: Triple J Studios, Sydney, Australia",
+   "first-release-date": "2013-10-18",
+   "video": true,
+   "length": 225000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "2b5d9809-4691-4bfa-9f4a-eff1f1d02edd",
+     "title": "Triple J: Like a Version, Volume 9",
+     "status": "Official",
+     "release-group": {
+      "id": "aa183e35-7b34-460f-9a13-074d66d9860a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1f345a2-0350-44af-a369-5cfb4d8b9fa1",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Halestorm",
+     "artist": {
+      "id": "eaed2193-e026-493b-ac57-113360407b06",
+      "name": "Halestorm"
+     }
+    }
+   ],
+   "first-release-date": "2024-03-08",
+   "video": null,
+   "length": 188573,
+   "score": 50,
+   "releases": [
+    {
+     "id": "4cc343b5-329b-4300-b114-cfec329af10b",
+     "title": "Thunder - Rock Hits",
+     "status": "Official",
+     "release-group": {
+      "id": "f90cc379-f580-4e4e-9d66-92e1ac4cd803",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "225f7b94-d209-48aa-a2ad-c9958f596202",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Twinkle Twinkle Little Rock Star",
+     "artist": {
+      "id": "5cc9cce8-5d13-44de-8492-87ec0e5f8749",
+      "name": "Twinkle Twinkle Little Rock Star"
+     }
+    }
+   ],
+   "first-release-date": "2021-04-02",
+   "video": null,
+   "length": 225000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "779c6f64-0043-423d-bedf-e510517e8902",
+     "title": "Lullaby Versions of Daft Punk",
+     "status": "Official",
+     "release-group": {
+      "id": "8fae250c-ffb9-4ae0-a677-f9f7286db6c7",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "56351ab3-180d-4db1-8670-cc1dbf7847fe",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Johnny Coppin",
+     "artist": {
+      "id": "be5ccf70-841c-4724-a468-ff40a98e06b4",
+      "name": "Johnny Coppin"
+     }
+    }
+   ],
+   "first-release-date": "1982",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "9124a150-7fc6-40e2-88bf-d22762182620",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "e6fe9ceb-7e5a-4f0c-967e-7998d3d9f3a3",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "87622c29-3d36-40a7-9eea-0521187fab0c",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Flash Mob Jazz",
+     "artist": {
+      "id": "e43d1a44-85d8-4fc7-8b51-271194a2d60d",
+      "name": "Flash Mob Jazz"
+     }
+    }
+   ],
+   "first-release-date": "2015-01-15",
+   "video": null,
+   "length": 224322,
+   "score": 50,
+   "releases": [
+    {
+     "id": "9e6a4b13-3365-45c6-82d3-d7a2d435e608",
+     "title": "They've Only Gone n' Dun n' Done It!",
+     "status": "Official",
+     "release-group": {
+      "id": "b234382d-945f-4256-adf1-71641e24ca0e",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "df0ad968-98b7-4f41-8126-98d0ab7fcbec",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Horst Evers",
+     "artist": {
+      "id": "81c92a1a-04ba-489e-a51a-c7469a2c9e3a",
+      "name": "Horst Evers"
+     }
+    }
+   ],
+   "first-release-date": "2016-02-12",
+   "video": null,
+   "length": 559698,
+   "score": 50,
+   "releases": [
+    {
+     "id": "c198f0c3-4452-4793-8a35-ed4635d4412d",
+     "title": "Der kategorische Imperativ ist keine Stellung beim Sex",
+     "status": "Official",
+     "release-group": {
+      "id": "24bdc8e8-f0e0-4083-9880-e686a4b070ad",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "56cf25f5-2f90-4d59-a74f-f957238fc561",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Brazzo Brazzone & the World Brass Ensemble",
+     "artist": {
+      "id": "a8504537-5444-4cd5-aa73-513ec372caa6",
+      "name": "Brazzo Brazzone & the World Brass Ensemble"
+     }
+    }
+   ],
+   "first-release-date": "2014",
+   "video": null,
+   "length": 242000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "86944e2e-4ebd-4094-8a51-f91dcfc8041c",
+     "title": "Less Conversation - more Action",
+     "status": "Official",
+     "release-group": {
+      "id": "056b3ceb-1f25-4b3c-8d2b-9a23bd8e1836",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2bb84ef-dd81-4a47-8f53-33b01ed6dccb",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Jermaine Stewart",
+     "artist": {
+      "id": "e47ac267-428d-462a-ab9b-0545f744c603",
+      "name": "Jermaine Stewart"
+     }
+    }
+   ],
+   "disambiguation": "part of “Grandmix 88” DJ-mix",
+   "first-release-date": "1989",
+   "video": null,
+   "length": 54000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "800b73ad-54a5-407e-b6a2-07f10e257a91",
+     "title": "Grandmix 88",
+     "status": null,
+     "release-group": {
+      "id": "dd7c0704-c36c-4d31-89bd-14df6c7a390a",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "16d6a4f4-69c8-4008-9e3f-c2322b59ac56",
+     "title": "Grandmix 88",
+     "status": null,
+     "release-group": {
+      "id": "dd7c0704-c36c-4d31-89bd-14df6c7a390a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4bbf7077-a912-499a-8093-a66337f65d53",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Shaï SEBBAG",
+     "artist": {
+      "id": "bdd533f9-152e-4c80-bbb1-5ebe680f2353",
+      "name": "Shaï Sebbag"
+     }
+    },
+    {
+     "name": "Adrien JANIAK'S",
+     "artist": {
+      "id": "65a2abf3-de1e-4fc7-9636-781d87dc22a8",
+      "name": "Adrien Janiak’s"
+     }
+    }
+   ],
+   "video": null,
+   "length": 258506,
+   "score": 50,
+   "releases": [
+    {
+     "id": "1c97d07d-e2d1-41fe-99a9-7e195bf09bc2",
+     "title": "RENDEZ-VOUS",
+     "status": "Official",
+     "release-group": {
+      "id": "8eb70c32-a8d6-4a94-bb9f-30c18a83c1c1",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "0ab77cbd-7104-4bbb-8029-d50c018dc0ab",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Harsh Reality",
+     "artist": {
+      "id": "8b9b9eb4-5713-459e-bb0d-91da0df44308",
+      "name": "Harsh Reality"
+     }
+    }
+   ],
+   "first-release-date": "1991",
+   "video": null,
+   "length": 163000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "52a514d9-64ea-4431-ac73-e6c4d2914d3b",
+     "title": "Vice Versa",
+     "status": "Official",
+     "release-group": {
+      "id": "46da831e-c4bb-4458-a895-6fbf6667564f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "631f647f-4498-4f90-857e-72b79c0aa661",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Brian Davis",
+     "artist": {
+      "id": "b7b12978-db2f-4373-be45-aec7d01e292f",
+      "name": "Brian Davis"
+     }
+    }
+   ],
+   "first-release-date": "2008-01-23",
+   "video": null,
+   "length": 190000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "ba61a322-0870-4d88-b706-744240d93100",
+     "title": "Bd III",
+     "status": "Official",
+     "release-group": {
+      "id": "b837b97a-3856-493e-a985-5bfe78aee31f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "2f939e52-e5eb-42ba-ad0c-cf46ed3d5484",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Davy Knowles",
+     "artist": {
+      "id": "d4bbe641-fc33-46cd-b586-c493f87eb5c3",
+      "name": "Davy Knowles"
+     }
+    }
+   ],
+   "first-release-date": "2021-10-22",
+   "video": null,
+   "length": 171000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "53e2a816-c232-4a10-8f55-843479cfd0bc",
+     "title": "What Happens Next",
+     "status": "Official",
+     "release-group": {
+      "id": "84d791fd-4466-445b-bafb-9b7c0f742405",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9e4e9287-e2f4-4e3c-ad46-a630797ac727",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Back Door",
+     "artist": {
+      "id": "39f3855d-dd7b-49f2-a0ab-0cd57848fab9",
+      "name": "Back Door"
+     }
+    }
+   ],
+   "first-release-date": "2003",
+   "video": null,
+   "length": 145000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "cf1de408-3b66-4b6a-be0d-fae170e72c3b",
+     "title": "Askin' The Way",
+     "status": null,
+     "release-group": {
+      "id": "0e3a58b8-733f-44d0-9f2e-38c872968c09",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4fcd7427-7955-4cb8-bf5d-94c7b54c4cd2",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Max the Band",
+     "artist": {
+      "id": "530ab2c5-81d4-4ce2-890c-f5122ccb79ea",
+      "name": "Max the Band"
+     }
+    }
+   ],
+   "first-release-date": "2014-07-10",
+   "video": null,
+   "length": 17879,
+   "score": 50,
+   "releases": [
+    {
+     "id": "1deca89a-7ae7-4f90-bfb7-84a53d100de0",
+     "title": "Covers",
+     "status": "Official",
+     "release-group": {
+      "id": "f31fd9da-710f-4701-a38d-092c1d08bd18",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "46a80d17-69cb-4a1c-ba57-b050a9bc2c94",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "The Beef Seeds",
+     "artist": {
+      "id": "8639b6da-2afd-4a26-9060-47a0f7437719",
+      "name": "The Beef Seeds"
+     }
+    }
+   ],
+   "first-release-date": "2014-05-01",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "dedf041c-41e4-4c12-9e94-df8cc4c08f32",
+     "title": "Rythm and Moos",
+     "status": "Official",
+     "release-group": {
+      "id": "054b17d2-06dd-4485-a374-4e3e68bf5c64",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "642385df-9d49-49fc-848c-da8bb25419bf",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Jane & The Boy",
+     "artist": {
+      "id": "5e626e38-9842-4584-9eee-ae27af096b40",
+      "name": "Jane & The Boy"
+     }
+    }
+   ],
+   "first-release-date": "2024-09-08",
+   "video": null,
+   "length": 133392,
+   "score": 50,
+   "releases": [
+    {
+     "id": "3f9864f1-7ab2-4644-b0f4-336f46b57482",
+     "title": "Move",
+     "status": "Official",
+     "release-group": {
+      "id": "88ecd629-bfb1-4cd4-b289-f0aefe92aaa7",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "8b680acc-b322-4089-9fb4-70f4fb32b914",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Phil Disco",
+     "artist": {
+      "id": "43129809-5fee-4c7e-9920-bd1724e87acd",
+      "name": "Phil Disco"
+     }
+    }
+   ],
+   "first-release-date": "2024-10-25",
+   "video": null,
+   "length": 280195,
+   "score": 50,
+   "releases": [
+    {
+     "id": "257e831c-14a8-4e97-b80f-6bf0a1d2121f",
+     "title": "Ten Years",
+     "status": "Official",
+     "release-group": {
+      "id": "3061930a-adc0-44e1-b996-3c6a4a967f3f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9be6f02f-cc6b-484b-8068-8460f80bd652",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "The Infamous Stringdusters",
+     "artist": {
+      "id": "43e088bd-2520-4a84-bb8e-827c86d2cf84",
+      "name": "The Infamous Stringdusters"
+     }
+    }
+   ],
+   "first-release-date": "2017-10-27",
+   "video": null,
+   "length": 237373,
+   "score": 50,
+   "releases": [
+    {
+     "id": "34961ccb-9e25-43a3-bf2d-5be77bded3a9",
+     "title": "Undercover, Vol. 2",
+     "status": "Official",
+     "release-group": {
+      "id": "ecda4e2b-d6c7-4e28-9b9d-92621ac8cbe4",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "009a79f5-1dbd-4b87-bf8e-f82ef786d33b",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Acoustic Beat Roots",
+     "artist": {
+      "id": "4982b7c6-f426-4478-8c63-06dc066bc502",
+      "name": "Acoustic Beat Roots"
+     }
+    }
+   ],
+   "first-release-date": "2022-02-11",
+   "video": null,
+   "length": 148000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "e5f95489-03d9-45a3-bfa2-90195d3bfc0f",
+     "title": "Around the World - A Daft Punk Tribute",
+     "status": "Official",
+     "release-group": {
+      "id": "59334b91-9d5a-4c71-8585-c83720355e62",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "061aaeb1-1674-47f8-ad3c-1fe608545841",
+     "title": "Around the World - A Daft Punk Tribute",
+     "status": "Official",
+     "release-group": {
+      "id": "59334b91-9d5a-4c71-8585-c83720355e62",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "c704dbf1-c053-49b5-9415-fbb1f98d1684",
+     "title": "Around the World - A Daft Punk Tribute",
+     "status": "Official",
+     "release-group": {
+      "id": "59334b91-9d5a-4c71-8585-c83720355e62",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "99e16412-7bf1-4efd-aaf0-9cb56b48b4b1",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Flash Mob Jazz",
+     "artist": {
+      "id": "e43d1a44-85d8-4fc7-8b51-271194a2d60d",
+      "name": "Flash Mob Jazz"
+     }
+    }
+   ],
+   "first-release-date": "2022-02-11",
+   "video": null,
+   "length": 222000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "e5f95489-03d9-45a3-bfa2-90195d3bfc0f",
+     "title": "Around the World - A Daft Punk Tribute",
+     "status": "Official",
+     "release-group": {
+      "id": "59334b91-9d5a-4c71-8585-c83720355e62",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "061aaeb1-1674-47f8-ad3c-1fe608545841",
+     "title": "Around the World - A Daft Punk Tribute",
+     "status": "Official",
+     "release-group": {
+      "id": "59334b91-9d5a-4c71-8585-c83720355e62",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "c704dbf1-c053-49b5-9415-fbb1f98d1684",
+     "title": "Around the World - A Daft Punk Tribute",
+     "status": "Official",
+     "release-group": {
+      "id": "59334b91-9d5a-4c71-8585-c83720355e62",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "43d4e814-5902-466e-a8bf-33fc39ded4e5",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Charanga Cubalibre",
+     "artist": {
+      "id": "db444a35-e861-48b5-973f-84c374a399d2",
+      "name": "Charanga Cubalibre"
+     }
+    }
+   ],
+   "first-release-date": "2016-06-30",
+   "video": null,
+   "length": 235125,
+   "score": 50,
+   "releases": [
+    {
+     "id": "8bc06467-877d-450f-9cc9-f180efd30a02",
+     "title": "Menos Mambos y Más Torreznos",
+     "status": "Official",
+     "release-group": {
+      "id": "0a5a451c-8d4a-40e5-a8ee-564bee9dbbd0",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "53d91106-f1b8-42fa-97c6-bda87393f446",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Atlas Genius",
+     "artist": {
+      "id": "967234b5-bef9-4fee-8dfe-61fbcd400d8b",
+      "name": "Atlas Genius"
+     }
+    }
+   ],
+   "disambiguation": "Live Daft Punk Cover from Giel 3FM",
+   "video": null,
+   "length": 180000,
+   "score": 50,
+   "releases": []
+  },
+  {
+   "id": "9f43d348-f0b9-447b-aec2-10e28991b453",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Fire The Mob",
+     "artist": {
+      "id": "0eea3f98-acdd-4d24-b9ca-d7e552a42c36",
+      "name": "Fire The Mob"
+     }
+    }
+   ],
+   "first-release-date": "2014-02-01",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "cc2da5c4-7cf2-4dbf-a776-2039cf8fa1e5",
+     "title": "Get Lucky",
+     "status": "Promotion",
+     "release-group": {
+      "id": "07470049-e412-4662-a308-9d79e3010deb",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e6afce79-2cf7-4257-89b7-bdbc85fbdfd8",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Vitamin String Quartet",
+     "artist": {
+      "id": "56cfe6aa-b464-43d2-bec7-8ec52f313e7d",
+      "name": "Vitamin String Quartet"
+     }
+    }
+   ],
+   "first-release-date": "2013-07-16",
+   "video": null,
+   "length": 294000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "e2a1cd1f-1503-45fc-bb89-b9b87bf48011",
+     "title": "VSQ Performs the Hits of 2013, Volume 1",
+     "status": "Official",
+     "release-group": {
+      "id": "ee7c04c2-b92b-4f55-8a4c-4ffc90dccba8",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4605e065-6c4f-4e16-b1c7-17e4838d205f",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Out of the Blue",
+     "artist": {
+      "id": "f4342f22-eaa6-43fd-93e0-761a7de96468",
+      "name": "Out of the Blue"
+     }
+    }
+   ],
+   "first-release-date": "2014-07-17",
+   "video": null,
+   "length": 203000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "e5b2bf36-6cf0-41f4-bf1f-892949b341f4",
+     "title": "Soul Sisters",
+     "status": "Official",
+     "release-group": {
+      "id": "cabcc91e-bdff-4983-9b37-563a18fded5f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "82a8c471-bb22-4532-8667-dc80e4fc4df5",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Dragonette",
+     "artist": {
+      "id": "00ef5e52-582b-4d53-a03a-bbd5b3084197",
+      "name": "Dragonette"
+     }
+    }
+   ],
+   "first-release-date": "2009-01-13",
+   "video": null,
+   "length": 187093,
+   "score": 50,
+   "releases": [
+    {
+     "id": "7cd7b5f1-c7ba-456b-877a-ca0b6f0db517",
+     "title": "Hotel for Dogs",
+     "status": "Official",
+     "release-group": {
+      "id": "6cfda847-b441-3188-b60d-f8faf7ba9694",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "29c24f27-464a-4651-b430-6940bf9c4fd4",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "ONAIR",
+     "artist": {
+      "id": "ccbbf74d-e1a8-47fd-8a20-1526d1267a01",
+      "name": "ONAIR"
+     }
+    }
+   ],
+   "video": true,
+   "length": 302000,
+   "score": 50,
+   "releases": []
+  },
+  {
+   "id": "a7554122-3003-467a-b16f-c790fe54139a",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Baby Rockstar",
+     "artist": {
+      "id": "abacbee6-728e-4408-87a4-fae7fc08f878",
+      "name": "Baby Rockstar"
+     }
+    }
+   ],
+   "first-release-date": "2014",
+   "video": null,
+   "length": 295106,
+   "score": 50,
+   "releases": [
+    {
+     "id": "b2b46fc5-6327-42b1-aa43-855056c524c4",
+     "title": "Lullabye Renditions of Daft Punk",
+     "status": "Official",
+     "release-group": {
+      "id": "70978c5a-ccb1-47a5-bf42-578f3dc53ddc",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "56be7d7f-cca2-430e-89a8-d6c6f4964677",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Babybird",
+     "artist": {
+      "id": "93aaa233-6b5f-41bf-bfe8-70cf1552c218",
+      "name": "Babybird"
+     }
+    }
+   ],
+   "first-release-date": "2017-11",
+   "video": null,
+   "length": 191000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "59be4c48-5f6d-429b-ba53-4bc7dd4401ab",
+     "title": "King of Nothing Part One",
+     "status": "Official",
+     "release-group": {
+      "id": "3cdfc57e-7e3e-42b0-b28e-a05101d978ae",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bc4818e2-06e9-47cc-8acf-97e92a1e5943",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Meg Birch",
+     "artist": {
+      "id": "a3cd3c49-586b-46b0-b03e-e8409f3fa373",
+      "name": "Meg Birch"
+     }
+    }
+   ],
+   "first-release-date": "2016-05-01",
+   "video": null,
+   "length": 212000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "8922f1a8-445c-4860-9766-d119c3dad8d5",
+     "title": "Acoustic Covers 2",
+     "status": "Official",
+     "release-group": {
+      "id": "d4b313db-f167-4f4a-9173-3a8231592153",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "57cea80b-9b40-45d5-bb60-09066354ae0f",
+     "title": "Acoustic Covers 2016",
+     "status": "Official",
+     "release-group": {
+      "id": "73bcdd27-236b-4c77-ab3c-011a2ff55830",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "41af78a3-523d-4cbb-a313-9f758f366c38",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Helia",
+     "artist": {
+      "id": "e4b40a5a-757e-4276-bdb3-e91c81723ab2",
+      "name": "Helia"
+     }
+    }
+   ],
+   "first-release-date": "2017-10-27",
+   "video": null,
+   "length": 228000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "c9ed9401-ae2b-4032-858f-bfab99c4f8ba",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "7dd61cd5-f487-44b6-9745-5892ed7cce46",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3f490067-4cb3-4fc2-a9d4-c0af38280f72",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Jermaine Stewart",
+     "artist": {
+      "id": "e47ac267-428d-462a-ab9b-0545f744c603",
+      "name": "Jermaine Stewart"
+     }
+    }
+   ],
+   "first-release-date": "1988",
+   "video": null,
+   "length": 224666,
+   "score": 50,
+   "releases": [
+    {
+     "id": "7a93cd35-0d38-4f52-8b81-8ba6e848c83e",
+     "title": "Super Willi's Super Hits",
+     "status": "Official",
+     "release-group": {
+      "id": "07a4e2c6-246d-4d26-801b-5c526e320b93",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "504360c9-7981-4d16-9b3e-f290c191d05f",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "ONAIR",
+     "artist": {
+      "id": "ccbbf74d-e1a8-47fd-8a20-1526d1267a01",
+      "name": "ONAIR"
+     }
+    }
+   ],
+   "first-release-date": "2014",
+   "video": null,
+   "length": 272320,
+   "score": 50,
+   "releases": [
+    {
+     "id": "1df8ba79-8c36-45d6-b87d-be040b0310bc",
+     "title": "Moon",
+     "status": "Official",
+     "release-group": {
+      "id": "48293689-ade4-4f2d-bc29-8b7c3c090eb5",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d719a3ed-4d7e-4184-a2db-d08129a68490",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Babybird",
+     "artist": {
+      "id": "93aaa233-6b5f-41bf-bfe8-70cf1552c218",
+      "name": "Babybird"
+     }
+    }
+   ],
+   "first-release-date": "2017-11",
+   "video": null,
+   "length": 191000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "59be4c48-5f6d-429b-ba53-4bc7dd4401ab",
+     "title": "King of Nothing Part One",
+     "status": "Official",
+     "release-group": {
+      "id": "3cdfc57e-7e3e-42b0-b28e-a05101d978ae",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "738b18f2-485a-40f6-b2f4-1777f89aa432",
+   "title": "Get lucky",
+   "artist-credit": [
+    {
+     "name": "Chart Kids",
+     "artist": {
+      "id": "122c76f5-b9e4-4951-bae5-028ed2206554",
+      "name": "Chart Kids"
+     }
+    }
+   ],
+   "first-release-date": "2014",
+   "video": null,
+   "length": 250466,
+   "score": 50,
+   "releases": [
+    {
+     "id": "437d53b9-85aa-40ff-b7af-bdde8ca6aaa5",
+     "title": "Kinderdisco Chartparty",
+     "status": null,
+     "release-group": {
+      "id": "6be6526e-4dc0-48fa-b4d3-c0344792d111",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "2b3e1be0-4b02-4028-b552-544ba6af5a09",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Mr. B Combo",
+     "artist": {
+      "id": "4c1e4c46-3f30-4798-8cdd-06ba6c928b59",
+      "name": "Mr. B Combo"
+     }
+    }
+   ],
+   "first-release-date": "2022-06-17",
+   "video": null,
+   "length": 200000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "1b75624d-087f-4927-a9f3-e7023df52b21",
+     "title": "Father of the Bride",
+     "status": "Official",
+     "release-group": {
+      "id": "3cf9e145-48b4-465d-8268-f9687ab15b49",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b2261b0f-41bd-434f-9cb3-c6a45ff6efe0",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Casper Esmann",
+     "artist": {
+      "id": "2b397238-a9c1-437c-8289-7d0805aac795",
+      "name": "Casper Esmann"
+     }
+    }
+   ],
+   "first-release-date": "2018",
+   "video": null,
+   "length": 185000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "7a7247f9-a0be-4153-84a8-60fc232f4207",
+     "title": "Fingerstyle Arrangements",
+     "status": "Official",
+     "release-group": {
+      "id": "7d34a35b-265b-4ad3-a6fd-8456b84f3d6b",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "955641c6-d912-4549-8009-7db8f2824580",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "C.J. & Co",
+     "artist": {
+      "id": "d96755ab-87b5-48c4-8590-7d047fb64669",
+      "name": "C.J. & Co"
+     }
+    }
+   ],
+   "first-release-date": "2018-11-30",
+   "video": null,
+   "length": 407000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "c6226168-df33-45fb-98ac-0ce78b887657",
+     "title": "Ain't It Amazing (The Unreleased Westbound Masters)",
+     "status": "Official",
+     "release-group": {
+      "id": "263148a3-5925-445e-a7ad-03adc66a85d5",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "d8a97bbd-89e8-4860-ae55-a5d0d26ecc5c",
+     "title": "Ain't It Amazing",
+     "status": "Official",
+     "release-group": {
+      "id": "263148a3-5925-445e-a7ad-03adc66a85d5",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f320882c-1d71-49bb-9ecc-b9862b57d66a",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Zippy Kid",
+     "artist": {
+      "id": "6b656576-9504-432e-823d-8920139db2f0",
+      "name": "Zippy Kid"
+     }
+    }
+   ],
+   "first-release-date": "2015-01-27",
+   "video": null,
+   "length": 241163,
+   "score": 50,
+   "releases": [
+    {
+     "id": "25fc2dd4-7f06-42ee-8c95-4fb4fa20e626",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "6b11816e-b542-4d74-9e1d-8db4929b6177",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "67031c8d-4928-4096-b6d5-0d76fd151ccc",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Marshall Jefferson",
+     "artist": {
+      "id": "93938558-9a84-4a7f-a15c-6f145100ff5c",
+      "name": "Marshall Jefferson"
+     }
+    },
+    {
+     "name": "Kelli‐Leigh",
+     "artist": {
+      "id": "0a217d30-8ee8-4bfe-81d4-0b746eea096b",
+      "name": "Kelli‐Leigh"
+     }
+    }
+   ],
+   "first-release-date": "2023-03-10",
+   "video": null,
+   "length": 177925,
+   "score": 50,
+   "releases": [
+    {
+     "id": "53f69faf-c7f6-4462-af5b-1b16227f75f2",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "889905a8-3026-4c3d-897f-a6254e8b65b7",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d18865a2-a8a9-4fab-85db-b436e104244b",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Richard Cheese & Lounge Against The Machine",
+     "artist": {
+      "id": "858db18f-1e09-4f0d-96d3-c15d28762c15",
+      "name": "Richard Cheese"
+     }
+    }
+   ],
+   "disambiguation": "live, 2021-06-14: The Bourbon Room, Los Angeles, CA, USA",
+   "first-release-date": "2023-03-31",
+   "video": null,
+   "length": 181392,
+   "score": 50,
+   "releases": [
+    {
+     "id": "7d1f2365-14ba-4f98-ad75-06c2b8f3888c",
+     "title": "Live From Hollywood",
+     "status": "Official",
+     "release-group": {
+      "id": "a5307383-682d-4968-962c-1293354694f5",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "251ad2ea-37ad-4183-9b3e-c974e174fe4e",
+     "title": "Live From Hollywood",
+     "status": "Official",
+     "release-group": {
+      "id": "a5307383-682d-4968-962c-1293354694f5",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "538a1821-768f-46cc-a912-f89fda2a4700",
+     "title": "Live From Hollywood",
+     "status": "Official",
+     "release-group": {
+      "id": "a5307383-682d-4968-962c-1293354694f5",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "86cd1942-b6b4-4f20-931f-548eaa982834",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "The Twilight Singers",
+     "artist": {
+      "id": "53a4de34-35ca-4ad0-aa4b-67382435ed69",
+      "name": "The Twilight Singers"
+     }
+    }
+   ],
+   "first-release-date": "2023-10",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "1dd7e44e-9a55-4671-9cf8-ba10b7560a15",
+     "title": "Black Out the Windows/Ladies and Gentlemen, The Twilight Singers",
+     "status": "Official",
+     "release-group": {
+      "id": "beacfbc7-b9f4-4cee-8122-302e1347346f",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e8246b15-708b-4ec8-8403-867a1460ec24",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Merneg",
+     "artist": {
+      "id": "548b8716-6bcd-468f-85b6-83a3a91a4fff",
+      "name": "Merneg"
+     }
+    }
+   ],
+   "first-release-date": "2025-08-21",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "9d4aafaf-2bad-41be-8401-2168cdc41959",
+     "title": "Blox The Gero",
+     "status": null,
+     "release-group": {
+      "id": "5aadb98d-9af0-4573-8a35-d0d0f6ed7fc6",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "13f4d8aa-9b27-40c5-9b9a-6b600bcf0d52",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Charles Berthoud",
+     "artist": {
+      "id": "b2c73e2d-31da-4150-84a5-83503ab17c81",
+      "name": "Charles Berthoud"
+     }
+    }
+   ],
+   "first-release-date": "2024",
+   "video": null,
+   "length": 169000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "8c781ec0-588a-46e3-889e-95752b1c96b2",
+     "title": "Get Lucky",
+     "status": null,
+     "release-group": {
+      "id": "b7ce2621-9af0-49bd-814b-f2b5c39bf306",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "a7b14b3f-febb-491a-8d53-33402cfd47c3",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Karen Souza",
+     "artist": {
+      "id": "00731a0c-5d56-4bf4-98c3-397a7cd46673",
+      "name": "Karen Souza"
+     }
+    }
+   ],
+   "first-release-date": "2014-12-24",
+   "video": null,
+   "length": 198000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "40431c23-7ca6-4128-829c-bd2b78c4ca3f",
+     "title": "Vintage Café: Lounge & Jazz Blends (Special Selection), Pt. 5",
+     "status": "Official",
+     "release-group": {
+      "id": "64150dbd-c17c-4317-8ba3-cac72bd01059",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "e20e2a2a-29d6-41c8-89bb-37abdebf9e49",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Dan Avidan",
+     "artist": {
+      "id": "cf08a48f-2005-4df5-85f2-42d49487e018",
+      "name": "Dan Avidan"
+     }
+    },
+    {
+     "name": "Super Guitar Bros.",
+     "artist": {
+      "id": "bb26fafc-ae4f-4762-971f-9ceb40697cbc",
+      "name": "Super Guitar Bros."
+     }
+    }
+   ],
+   "first-release-date": "2020",
+   "video": null,
+   "length": 249000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "4abd7dca-da9d-43df-afac-61bb4a02ce93",
+     "title": "Dan Avidan & Super Guitar Bros",
+     "status": "Official",
+     "release-group": {
+      "id": "a0972f5a-ad57-4e55-beb9-3ee87aeaa5bf",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6f1c6e87-d9e4-4e33-92d3-3b93ff9f7e5b",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Blaskapelle",
+     "artist": {
+      "id": "87505d97-6c43-454c-a19c-28f09fd6d08f",
+      "name": "Blaskapelle"
+     }
+    }
+   ],
+   "first-release-date": "2014-08-29",
+   "video": null,
+   "length": 261404,
+   "score": 50,
+   "releases": [
+    {
+     "id": "3eae738c-d42e-450f-b544-d51f7e77bfa0",
+     "title": "Move Your Brass!",
+     "status": "Official",
+     "release-group": {
+      "id": "80a2fa67-f294-46ed-a928-a9d5e20d2ac9",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "3a35bd10-5faf-49ac-89a5-3ee211c80756",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Biffy Clyro",
+     "artist": {
+      "id": "892500b7-09a6-4049-ba92-2d192dd70563",
+      "name": "Biffy Clyro"
+     }
+    }
+   ],
+   "disambiguation": "live",
+   "first-release-date": "2014-03-21",
+   "video": null,
+   "length": 139426,
+   "score": 50,
+   "releases": [
+    {
+     "id": "efdfef79-3ff1-4d2c-a7cc-dac25658c4bf",
+     "title": "The Saturday Sessions From The Dermot O’Leary Show",
+     "status": "Withdrawn",
+     "release-group": {
+      "id": "a0cd6bdf-543f-46da-94e8-dea8348ace06",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "6acfa253-b442-4784-a555-ad9e1c32c643",
+     "title": "The Saturday Sessions From the Dermot O’Leary Show",
+     "status": "Official",
+     "release-group": {
+      "id": "a0cd6bdf-543f-46da-94e8-dea8348ace06",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "800d841a-fb4f-4a10-b36d-3f614d392cb1",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Eli Kelemer",
+     "artist": {
+      "id": "9f288aac-e038-4c1c-9642-0bf403217db1",
+      "name": "Eli Kelemer"
+     }
+    }
+   ],
+   "first-release-date": "2025-06-04",
+   "video": null,
+   "length": 138812,
+   "score": 50,
+   "releases": [
+    {
+     "id": "3ad660db-0605-4156-8d03-5c67ec33e00d",
+     "title": "Winter with me",
+     "status": "Official",
+     "release-group": {
+      "id": "d5b31e10-ab05-4d3b-bcb8-df61d6e403f8",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "eb758748-e223-4abd-903d-866fb022de3b",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Patty Griffin",
+     "artist": {
+      "id": "6fddcfc3-20b6-48d0-87ba-8211eca3420c",
+      "name": "Patty Griffin"
+     }
+    }
+   ],
+   "first-release-date": "2022-06-10",
+   "video": null,
+   "length": 165635,
+   "score": 50,
+   "releases": [
+    {
+     "id": "aaf2cd1f-18a6-4286-8d0d-0d64003d47d0",
+     "title": "Tape",
+     "status": "Official",
+     "release-group": {
+      "id": "5bf20b5c-a660-4815-9a77-2b54765a887d",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "7034a2fb-ca77-4f1c-8042-384b9949b9ce",
+     "title": "Tape",
+     "status": "Official",
+     "release-group": {
+      "id": "5bf20b5c-a660-4815-9a77-2b54765a887d",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9ad00b65-d951-4537-b19a-5ea6ccf62e73",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Saxsquatch",
+     "artist": {
+      "id": "4b7c152d-1fc8-4ff3-a693-1616bd36d773",
+      "name": "Saxsquatch"
+     }
+    }
+   ],
+   "first-release-date": "2025-03-26",
+   "video": null,
+   "length": 195840,
+   "score": 50,
+   "releases": [
+    {
+     "id": "268237ee-61bc-4a97-bcb1-6ff85f5556b4",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "f70c3f9f-90b5-49de-b4d3-2f06bc0cb844",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "2250b086-7578-42f4-b51d-e2977e9342fc",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "San Cisco",
+     "artist": {
+      "id": "31dd3369-d9d7-42a4-a586-9029c0520ddd",
+      "name": "San Cisco"
+     }
+    }
+   ],
+   "disambiguation": "live, 2013-05-31: Triple J Studios, Sydney, Australia",
+   "first-release-date": "2013-06-14",
+   "video": null,
+   "length": 224000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "410fa87b-d000-4d8e-842d-e3461348a913",
+     "title": "Triple J: Hottest 100 of 2013",
+     "status": "Official",
+     "release-group": {
+      "id": "caa2d57b-dcc0-4a8a-866d-3b679c689d1d",
+      "primary-type": "Broadcast"
+     }
+    },
+    {
+     "id": "484aa5fc-9513-432e-8264-7059674dafd7",
+     "title": "Get Lucky (triple j Like a Version)",
+     "status": "Official",
+     "release-group": {
+      "id": "810d58f4-6263-4545-8543-c0441341ea57",
+      "primary-type": "Single"
+     }
+    },
+    {
+     "id": "73e2c0f2-f46c-4829-83ab-e07e6fd4d432",
+     "title": "Triple J: Like a Version",
+     "status": "Official",
+     "release-group": {
+      "id": "4ac564bc-bd39-4062-a661-56ee4e69ace8",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "33917c15-fd14-4aa8-84fc-0f3b8c2b905d",
+     "title": "Indie/Rock Playlist: Even More Covers",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "81b93a0c-0ee2-466b-8b08-b79d5c5e2c8b",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b5f9bea7-ede5-4b9e-b19b-01fa39dff75e",
+   "title": "get lucky",
+   "artist-credit": [
+    {
+     "name": "鷹嶺ルイ",
+     "artist": {
+      "id": "632450ff-a6e8-4b9e-ba0c-7bc442c160ff",
+      "name": "鷹嶺ルイ"
+     }
+    }
+   ],
+   "first-release-date": "2025-10-29",
+   "video": null,
+   "length": 182373,
+   "score": 50,
+   "releases": [
+    {
+     "id": "02eb0094-cf3e-4edf-a105-8f3f79b5140e",
+     "title": "Lapis Lazuli",
+     "status": "Official",
+     "release-group": {
+      "id": "26cd4bbf-940c-45f1-92b3-ef53aa98bd4a",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "b23dfc0e-802a-4593-9c4f-f337fd919610",
+     "title": "Lapis Lazuli",
+     "status": "Official",
+     "release-group": {
+      "id": "26cd4bbf-940c-45f1-92b3-ef53aa98bd4a",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "b4f680af-9d5f-4394-97ad-0dc23ed1a33c",
+     "title": "get lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "7a85be88-83f2-4469-8c42-4f2310459206",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7a3c3950-69a2-4f7f-a4c1-6d515d5622e4",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Diesel",
+     "artist": {
+      "id": "c9ba869f-5751-4fb5-a710-17817111a173",
+      "name": "Diesel"
+     }
+    }
+   ],
+   "first-release-date": "1992-03-02",
+   "video": null,
+   "length": 272466,
+   "score": 50,
+   "releases": [
+    {
+     "id": "899e5045-88b3-45be-a004-67f03681df3b",
+     "title": "Convention ’93 Istanbul",
+     "status": "Promotion",
+     "release-group": {
+      "id": "d98af505-b5e1-49fb-9e14-f7c8bf70dc22",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "cf0cf0ea-1e28-4712-9370-9034f103b118",
+     "title": "Johnny Diesel & The Injectors / Hepfidelity",
+     "status": "Official",
+     "release-group": {
+      "id": "1d6160cd-7046-4572-af83-dfd5ce120388",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "c5562b1a-8303-4aae-bbc3-f8a08b0f08ed",
+     "title": "Hepfidelity",
+     "status": "Official",
+     "release-group": {
+      "id": "3b780bba-9e35-3aa8-b06c-608167c525c1",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "46e38977-7e8d-4050-82cc-5cacba6aec00",
+     "title": "Hepfidelity",
+     "status": "Official",
+     "release-group": {
+      "id": "3b780bba-9e35-3aa8-b06c-608167c525c1",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d22dd524-d7f6-4230-bbbd-f0e768a27091",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " feat. ",
+     "name": "Naughty Boy",
+     "artist": {
+      "id": "1e4460c9-4d4a-4eb7-b2a6-3718e6e1020b",
+      "name": "Naughty Boy"
+     }
+    },
+    {
+     "name": "Tanika",
+     "artist": {
+      "id": "c8d1dd98-6af7-44b9-ae4b-377ba59e39e4",
+      "name": "Tanika"
+     }
+    }
+   ],
+   "first-release-date": "2013-08-26",
+   "video": null,
+   "length": 257546,
+   "score": 50,
+   "releases": [
+    {
+     "id": "8c89894b-a56a-4647-a09d-c71641afa524",
+     "title": "Hotel Cabana (deluxe version)",
+     "status": "Official",
+     "release-group": {
+      "id": "2d0cea34-e009-47f9-b1ea-977cbb776280",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "145f04da-b32e-4357-b590-a8307b68f3e0",
+     "title": "Ministry of Sound: Recover",
+     "status": "Official",
+     "release-group": {
+      "id": "a6f60755-66a1-469e-9f63-b1d6babd0e3b",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "7be05b61-2ae0-4355-8ad1-dcac9a1416a6",
+     "title": "Hotel Cabana",
+     "status": "Official",
+     "release-group": {
+      "id": "2d0cea34-e009-47f9-b1ea-977cbb776280",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "3736106a-9623-460e-8c5e-c61a9ae61014",
+     "title": "Hotel Cabana",
+     "status": "Official",
+     "release-group": {
+      "id": "2d0cea34-e009-47f9-b1ea-977cbb776280",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "257f35f1-c89a-4c6b-9fd5-7f546c2c3ff0",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " × ",
+     "name": "Pete Ellison",
+     "artist": {
+      "id": "ae7a8c10-855e-4957-b88a-cf0674463aa2",
+      "name": "Pete Ellison"
+     }
+    },
+    {
+     "name": "初音ミク",
+     "artist": {
+      "id": "130d679a-9a92-4373-8348-0800b6b93a30",
+      "name": "初音ミク"
+     }
+    }
+   ],
+   "first-release-date": "2015-04-08",
+   "video": null,
+   "length": 241000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "49380b69-fa58-4ae3-9243-ff4dd606ee27",
+     "title": "#PETEWORKS ~Selected Tracks '14-'16~",
+     "status": "Official",
+     "release-group": {
+      "id": "8e1e07a8-55d3-4440-829b-8684ff37c2b3",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "e9c76941-f084-440d-8a64-19f8baadce60",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "8c86e511-7551-4586-9e13-e0f1ba379fca",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "32a8ad33-c6d6-4e28-b09b-6848f4e9ba72",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Halestorm",
+     "artist": {
+      "id": "eaed2193-e026-493b-ac57-113360407b06",
+      "name": "Halestorm"
+     }
+    }
+   ],
+   "first-release-date": "2025-05-22",
+   "video": null,
+   "length": 188573,
+   "score": 50,
+   "releases": [
+    {
+     "id": "d71b2594-bdf7-484b-8157-ea32ae8d769d",
+     "title": "Hard Rock Covers",
+     "status": "Official",
+     "release-group": {
+      "id": "10f62b3b-87d1-4802-b9ca-f1cbe2ac42d7",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e22e1d4a-8b50-4d90-b848-507b98c62607",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Well Red",
+     "artist": {
+      "id": "70868924-3284-45fe-a065-b15021960ae5",
+      "name": "Well Red"
+     }
+    }
+   ],
+   "first-release-date": "1987",
+   "video": null,
+   "length": 315000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "7bbfe043-2fdc-44a4-88c1-5664e91eece0",
+     "title": "Motion",
+     "status": "Official",
+     "release-group": {
+      "id": "8e727fa1-9690-4234-bc35-d40143d0c851",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "776fb4a6-12bc-44ca-a3cb-4e7a6d4073e0",
+     "title": "Motion",
+     "status": "Official",
+     "release-group": {
+      "id": "8e727fa1-9690-4234-bc35-d40143d0c851",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "99ea7825-379c-4d87-806c-b67fde41ea6e",
+     "title": "Motion",
+     "status": "Official",
+     "release-group": {
+      "id": "8e727fa1-9690-4234-bc35-d40143d0c851",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "9481d517-ff21-415a-8fea-0733d92a0587",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Napalm Death",
+     "artist": {
+      "id": "ce7bba8b-026b-4aa6-bddb-f98ed6d595e4",
+      "name": "Napalm Death"
+     }
+    }
+   ],
+   "first-release-date": "2020",
+   "video": null,
+   "length": 9000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "59e2df90-e841-48d2-b670-3c4a4f5e52c0",
+     "title": "You Suffer / Dead: The Remixes",
+     "status": "Official",
+     "release-group": {
+      "id": "087c479b-f6e0-424c-93f2-4bc7a88dcf78",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "345e4a72-46b4-48ba-8541-27c6b23c3b8c",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Daft Punk",
+     "artist": {
+      "id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+      "name": "Daft Punk"
+     }
+    }
+   ],
+   "first-release-date": "2017-10-27",
+   "video": null,
+   "length": 237000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "7f64ab9e-833c-4247-a35f-9a12ba2bcde4",
+     "title": "Undercover, Vol. 2",
+     "status": "Official",
+     "release-group": {
+      "id": "ecda4e2b-d6c7-4e28-9b9d-92621ac8cbe4",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6e3be8e1-0c63-4fb9-8e7b-9ca536857758",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Daft Punk",
+     "artist": {
+      "id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+      "name": "Daft Punk"
+     }
+    }
+   ],
+   "first-release-date": "2015",
+   "video": null,
+   "length": 40013,
+   "score": 50,
+   "releases": [
+    {
+     "id": "29559ffc-280d-4fa8-874a-9bad38a07f31",
+     "title": "Schule für E‐Gitarre",
+     "status": null,
+     "release-group": {
+      "id": "a95524c8-6722-4453-8f35-a4533796d0e2",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "91c1ce46-5b54-4716-92e7-9ef02d704d27",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": ", ",
+     "name": "Daft Punk",
+     "artist": {
+      "id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+      "name": "Daft Punk"
+     }
+    },
+    {
+     "joinphrase": " & ",
+     "name": "Pharrell Williams",
+     "artist": {
+      "id": "149f91ef-1287-46da-9a8e-87fee02f1471",
+      "name": "Pharrell Williams"
+     }
+    },
+    {
+     "name": "Nile Rodgers",
+     "artist": {
+      "id": "c6d571dd-c0ae-4ac8-9500-780b1b9b25e5",
+      "name": "Nile Rodgers"
+     }
+    }
+   ],
+   "disambiguation": "part of “Barbie: Live from the Barbie Dream House” DJ‐mix",
+   "first-release-date": "2023-07-28",
+   "video": null,
+   "length": 90000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "93ad159c-c69b-4cc5-ae5d-1136580fe04d",
+     "title": "Live from the Barbie Dream House",
+     "status": "Official",
+     "release-group": {
+      "id": "6ed861c4-7a13-4571-bae0-cd5eb1c99d17",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d5e7b6f1-efba-4232-a347-055da641d603",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Pretty Pink",
+     "artist": {
+      "id": "772bd784-b4db-4e3e-96e2-f7c91a454d1f",
+      "name": "Pretty Pink"
+     }
+    },
+    {
+     "name": "Gracie Thunder",
+     "artist": {
+      "id": "486d34a4-4539-4846-80aa-262182a83c30",
+      "name": "Gracie Thunder"
+     }
+    }
+   ],
+   "first-release-date": "2024-04-05",
+   "video": null,
+   "length": 225120,
+   "score": 50,
+   "releases": [
+    {
+     "id": "3cd3de6d-7d23-4144-a173-24afe5dd3e2b",
+     "title": "Rider",
+     "status": "Official",
+     "release-group": {
+      "id": "443aacea-e4a8-4a02-8c4a-dddad3142d17",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7ac4248d-8b93-4426-beb9-e6b6b039bbe3",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Jermaine Stewart",
+     "artist": {
+      "id": "e47ac267-428d-462a-ab9b-0545f744c603",
+      "name": "Jermaine Stewart"
+     }
+    }
+   ],
+   "first-release-date": "1987",
+   "video": null,
+   "length": 238746,
+   "score": 50,
+   "releases": [
+    {
+     "id": "ea5c80b4-b895-43dd-892e-da0445bc5896",
+     "title": "Say It Again",
+     "status": "Official",
+     "release-group": {
+      "id": "78a44517-fbde-3f8f-8637-db967202f032",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "bc3dfdb4-2ed0-4bf1-8a68-3fb2924841cd",
+     "title": "Donna's Dansfolie 88-89-90",
+     "status": "Official",
+     "release-group": {
+      "id": "200ffa8a-bed7-423a-b75d-2f41bba964c4",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "b1a84ae9-ee93-4cac-adae-a8b13a4b913c",
+     "title": "Don’t Worry Be Happy",
+     "status": "Official",
+     "release-group": {
+      "id": "59a2e910-f4fc-3c0d-a2b5-c7e439aa07eb",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "c02887d4-b798-4ebc-88bf-52e38be3d019",
+     "title": "Hits der 80er Jahre",
+     "status": "Official",
+     "release-group": {
+      "id": "7a704e92-60fb-338d-b4d2-81fb5420fbdf",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "84b73568-8eea-410a-8c21-f5cdc48d619e",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Matt Mays & El Torpedo",
+     "artist": {
+      "id": "54a96913-f42d-4ffa-883d-7f14fe897ac1",
+      "name": "Matt Mays & El Torpedo"
+     }
+    }
+   ],
+   "first-release-date": "2008-07-08",
+   "video": null,
+   "length": 231000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "e59275a5-a173-4f32-a81c-0dfa25f7e5f2",
+     "title": "Terminal Romance",
+     "status": "Official",
+     "release-group": {
+      "id": "abbae355-b947-3b0c-920c-e277240ece96",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "a9aa2c5f-abda-44b8-878c-1a63aff06062",
+     "title": "Terminal Romance",
+     "status": "Official",
+     "release-group": {
+      "id": "abbae355-b947-3b0c-920c-e277240ece96",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b71f6895-a435-49ec-8eba-a67115495e6f",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "New Young Pony Club",
+     "artist": {
+      "id": "61cd6f2a-cdde-4f34-aacd-b992badcacba",
+      "name": "New Young Pony Club"
+     }
+    }
+   ],
+   "first-release-date": "2006-04-03",
+   "video": null,
+   "length": 223280,
+   "score": 50,
+   "releases": [
+    {
+     "id": "20596d6c-f9a2-40be-b648-c6970f13c0e9",
+     "title": "Indie/Rock Playlist: November 2007",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "0c27c9f0-31eb-4e82-96b2-f348211ac95b",
+      "primary-type": "Other"
+     }
+    },
+    {
+     "id": "2e0535ff-6580-4767-9d86-8cbf79230ee9",
+     "title": "Fantastic Playroom",
+     "status": "Official",
+     "release-group": {
+      "id": "30d7396c-f06f-3f43-91bd-404347a947fc",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "5c917f8f-1ee4-4305-bb36-9c9123889388",
+     "title": "Fantastic Playroom",
+     "status": "Official",
+     "release-group": {
+      "id": "30d7396c-f06f-3f43-91bd-404347a947fc",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "3715ca38-dae0-49f8-a7aa-5e49ad1ca7c0",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "50a0ffe3-ad57-300a-bb23-605f29fa0bd2",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "38f17644-4f99-4a4a-a595-c758665fc868",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Connie Kaldor",
+     "artist": {
+      "id": "c582ec4d-6482-45b0-8f17-356c225c36a8",
+      "name": "Connie Kaldor"
+     }
+    }
+   ],
+   "first-release-date": "1996",
+   "video": null,
+   "length": 223640,
+   "score": 50,
+   "releases": [
+    {
+     "id": "1742fccb-2b13-47ff-8c34-a440b56fe1ed",
+     "title": "Small Café",
+     "status": "Official",
+     "release-group": {
+      "id": "96a7f666-5d8c-3f4e-a50d-c4eeb03c156b",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "c8a1bb3d-1bef-464b-968c-6f9996011998",
+     "title": "Small Café",
+     "status": "Official",
+     "release-group": {
+      "id": "96a7f666-5d8c-3f4e-a50d-c4eeb03c156b",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c62beac6-9f05-4400-ab00-31c7d605d717",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Diesel",
+     "artist": {
+      "id": "c9ba869f-5751-4fb5-a710-17817111a173",
+      "name": "Diesel"
+     }
+    }
+   ],
+   "disambiguation": "live",
+   "first-release-date": "1993",
+   "video": null,
+   "length": 342000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "02b524a5-ad40-4c7d-bfb1-538ce72ce1fc",
+     "title": "The Lobbyist",
+     "status": "Official",
+     "release-group": {
+      "id": "32beed4a-bf89-3bff-a712-a3577d5fc198",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "fcae1734-c472-4e4e-b57a-6b223476296b",
+     "title": "Classic Album Collection",
+     "status": "Official",
+     "release-group": {
+      "id": "10f95afb-02f3-4180-a128-40c00302cf66",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "8cad54a8-4658-487c-b49f-24a51db2a9d1",
+     "title": "All Come Together",
+     "status": "Official",
+     "release-group": {
+      "id": "7457acf7-bcb1-481e-ae1a-b9c6eba374d0",
+      "primary-type": "Single"
+     }
+    },
+    {
+     "id": "f73fadff-f7bb-4786-b31e-f867305e449b",
+     "title": "The Lobbyist",
+     "status": "Official",
+     "release-group": {
+      "id": "32beed4a-bf89-3bff-a712-a3577d5fc198",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "78d47bf0-cea1-4336-b39a-0962a69370d7",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Linda Lawley",
+     "artist": {
+      "id": "4e41c5b8-b616-401a-83bc-f95558d838fd",
+      "name": "Linda Lawley"
+     }
+    },
+    {
+     "name": "Danny Pelfrey",
+     "artist": {
+      "id": "84e25145-2bf7-4e32-9bc1-fa63efd5be9a",
+      "name": "Danny Pelfrey"
+     }
+    }
+   ],
+   "video": null,
+   "length": 60000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "77ae975d-d42f-4fc8-abd9-eedb819e1cc9",
+     "title": "Blues Attack",
+     "status": "Official",
+     "release-group": {
+      "id": "6f9f89ee-f7ce-4f0c-9301-eca82931a6b8",
+      "primary-type": "Other"
+     }
+    }
+   ]
+  },
+  {
+   "id": "897b7ed8-a1e9-488e-ba83-065d1fa540d3",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "The Twilight Singers",
+     "artist": {
+      "id": "53a4de34-35ca-4ad0-aa4b-67382435ed69",
+      "name": "The Twilight Singers"
+     }
+    }
+   ],
+   "first-release-date": "2011-02-15",
+   "video": null,
+   "length": 251173,
+   "score": 50,
+   "releases": [
+    {
+     "id": "c7f8c319-d0db-49a3-8a6b-a6f052b506c0",
+     "title": "Dynamite Steps",
+     "status": "Official",
+     "release-group": {
+      "id": "63e78a07-ec51-4123-aaae-a121a887615a",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4c6efb4d-f5ee-4445-aa50-170caada2a1f",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "New Young Pony Club",
+     "artist": {
+      "id": "61cd6f2a-cdde-4f34-aacd-b992badcacba",
+      "name": "New Young Pony Club"
+     }
+    }
+   ],
+   "first-release-date": "2006-04-03",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "477851f0-d1fd-4911-ac05-7d8fd771d7d1",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "50a0ffe3-ad57-300a-bb23-605f29fa0bd2",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d9d3e196-0188-4040-bf37-06ed8db85149",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Jermaine Stewart",
+     "artist": {
+      "id": "e47ac267-428d-462a-ab9b-0545f744c603",
+      "name": "Jermaine Stewart"
+     }
+    }
+   ],
+   "first-release-date": "1988",
+   "video": null,
+   "length": 224000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "b2af3d14-d1f1-4415-b9c2-6223cff34d23",
+     "title": "Hits '88 - Die Internationalen Superhits",
+     "status": "Official",
+     "release-group": {
+      "id": "0517d075-598c-47c0-88c6-7cc80694b696",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7f3f74f6-6bba-46b0-ab4a-bc348c6f2a7e",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Dallas String Quartet",
+     "artist": {
+      "id": "b47fd56c-f8ca-43cb-87c4-418a3976312d",
+      "name": "Dallas String Quartet"
+     }
+    }
+   ],
+   "first-release-date": "2014-05-15",
+   "video": null,
+   "length": 253000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "43a770cf-84b3-4374-b99d-f2033192ee60",
+     "title": "Between Us",
+     "status": "Official",
+     "release-group": {
+      "id": "2bf4a7e6-571c-4c28-af70-5f7f07852c53",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d45c79f6-86fb-4e14-b169-22f1f4c782ac",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Mark Knopfler",
+     "artist": {
+      "id": "e49f69da-17d5-4c5c-bac0-dadcb0e588f5",
+      "name": "Mark Knopfler"
+     }
+    }
+   ],
+   "first-release-date": "2009",
+   "video": null,
+   "length": 273000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "cf51804c-ae21-4530-9403-7ae0773ee667",
+     "title": "Border Reiver",
+     "status": "Promotion",
+     "release-group": {
+      "id": "7ffd7341-03e3-42b8-bce8-6440b2fad6e8",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ca8befb7-f660-418d-b1c5-ee667ca0d555",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Jermaine Stewart",
+     "artist": {
+      "id": "e47ac267-428d-462a-ab9b-0545f744c603",
+      "name": "Jermaine Stewart"
+     }
+    }
+   ],
+   "first-release-date": "1988",
+   "video": null,
+   "length": 221000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "dc7e4898-3232-4c2c-a912-65236c342349",
+     "title": "Bravo Sommer Smash Hits",
+     "status": "Official",
+     "release-group": {
+      "id": "53927303-2dea-4512-b97d-0f56d88de198",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "df5d72e1-6151-4c22-904b-a3150269b3b4",
+     "title": "Bravo Sommer Smash Hits",
+     "status": "Official",
+     "release-group": {
+      "id": "53927303-2dea-4512-b97d-0f56d88de198",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ba834d04-a444-49d8-ab36-84804b412c19",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Russkaja",
+     "artist": {
+      "id": "ada5f7ba-30da-4527-a4b0-e9b9989b6642",
+      "name": "Russkaja"
+     }
+    }
+   ],
+   "first-release-date": "2013-11-29",
+   "video": null,
+   "length": 232000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "7ceb791c-2fbd-4d92-a577-ea4c45a49d89",
+     "title": "Barada",
+     "status": "Official",
+     "release-group": {
+      "id": "f9295db0-b864-4e5a-9eb7-c7260e13f5ac",
+      "primary-type": "EP"
+     }
+    },
+    {
+     "id": "7693404e-c0aa-4dd5-be23-a48555224552",
+     "title": "Barada",
+     "status": "Official",
+     "release-group": {
+      "id": "f9295db0-b864-4e5a-9eb7-c7260e13f5ac",
+      "primary-type": "EP"
+     }
+    }
+   ]
+  },
+  {
+   "id": "83cf4faf-327b-4e4e-9189-124539c0c8d5",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "BBQ Masters",
+     "artist": {
+      "id": "4bab7415-bd15-446e-b189-d364ffbfb305",
+      "name": "BBQ Masters"
+     }
+    }
+   ],
+   "first-release-date": "2014-07-13",
+   "video": null,
+   "length": 247000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "81f2ad55-ad7d-4f57-89a7-f334698864ba",
+     "title": "BBQ Party Anthems! - 40 of the Best Sizzling Barbeque Classics Ever!",
+     "status": "Official",
+     "release-group": {
+      "id": "bb33cd95-12e5-4128-bc2e-3ce3a171982d",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "586b8e62-5a26-46f9-a2ba-017c26676058",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "joinphrase": " feat. ",
+     "name": "Beats Antique",
+     "artist": {
+      "id": "5eb38f71-96c3-48a3-9b69-2995cfb74982",
+      "name": "Beats Antique"
+     }
+    },
+    {
+     "name": "Charles Butler",
+     "artist": {
+      "id": "26759bfa-61f7-420c-afae-1aaa3a2876e9",
+      "name": "Charles Butler"
+     }
+    }
+   ],
+   "first-release-date": "2013-05-31",
+   "video": null,
+   "length": 222325,
+   "score": 50,
+   "releases": [
+    {
+     "id": "775227ce-ebfc-49b2-83cc-8b38da342459",
+     "title": "Get Lucky",
+     "status": "Official",
+     "release-group": {
+      "id": "a4bee98b-d2ed-422e-ae1f-267b130b87c5",
+      "primary-type": "Single"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6e0e6204-76d1-4694-aff8-81c2d62bddae",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "The Heimatdamisch",
+     "artist": {
+      "id": "6bb4d7a4-d622-44e7-b14b-134371962548",
+      "name": "The Heimatdamisch"
+     }
+    }
+   ],
+   "first-release-date": "2019-05-13",
+   "video": null,
+   "length": 268120,
+   "score": 50,
+   "releases": [
+    {
+     "id": "a0b4e261-f9d6-4a0f-a64e-ec20f4b2ad95",
+     "title": "Circus Oberkrain",
+     "status": "Official",
+     "release-group": {
+      "id": "14472323-255d-4079-9146-2e53b8c5dbd8",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f6f39be2-e61e-4ad3-9322-3205f5f72112",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "L.E.J.",
+     "artist": {
+      "id": "dba8b662-4d39-4881-9c87-d306183aac12",
+      "name": "L.E.J"
+     }
+    }
+   ],
+   "first-release-date": "2016-07-06",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "8f04d500-33a0-4e9b-8bcc-510bd48eb549",
+     "title": "Les Hits de Gulli : Spécial été 2016",
+     "status": "Official",
+     "release-group": {
+      "id": "ea701c4c-079e-48b6-9ca2-98f2ca8cc577",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "666fd623-e7cc-455f-8498-79f0af313101",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Pene Corrida",
+     "artist": {
+      "id": "19eded26-9f04-4876-86b9-01a79781cfe7",
+      "name": "Pene Corrida"
+     }
+    }
+   ],
+   "first-release-date": "2020-02-29",
+   "video": null,
+   "length": 226000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "ca8c4987-3645-470d-b33b-01e0e4a8044c",
+     "title": "Air Force Juan",
+     "status": "Official",
+     "release-group": {
+      "id": "c8f8ace9-122b-441b-8d2e-71de43397a1e",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "10b3cf3d-d122-4176-8277-69f6d14dc3f2",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Walking Voices",
+     "artist": {
+      "id": "24493ce5-8cbd-4add-8022-a19d175ceb4d",
+      "name": "Walking Voices"
+     }
+    }
+   ],
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "660e9b44-7091-4f90-9efd-828d7bcf9702",
+     "title": "Walking Voices",
+     "status": "Official",
+     "release-group": {
+      "id": "cb1a2ab7-a40e-4587-80ba-92ddbafdea45",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d3a2348e-ac08-4c9a-bf59-7edf831f6c75",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Mark Knopfler",
+     "artist": {
+      "id": "e49f69da-17d5-4c5c-bac0-dadcb0e588f5",
+      "name": "Mark Knopfler"
+     }
+    }
+   ],
+   "disambiguation": "live, 2010‐04‐11: Hult Center, Eugene, OR, USA",
+   "first-release-date": "2010",
+   "video": null,
+   "length": 297000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "2ab94e65-a2a3-4812-ac6c-4ea1e65074c4",
+     "title": "11.04.2010 Hult Center Eugene",
+     "status": "Bootleg",
+     "release-group": {
+      "id": "50316a93-8b68-4b59-bf74-ceefbd2631ff",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7d4cfab9-2d64-44bc-8d37-34c8e08efd7f",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "The Saturday Night Live Band",
+     "artist": {
+      "id": "9dd212dd-2af1-4b41-b050-38b53a3f61a8",
+      "name": "The Saturday Night Live Band"
+     }
+    }
+   ],
+   "first-release-date": "2014-12-10",
+   "video": null,
+   "length": 297040,
+   "score": 50,
+   "releases": [
+    {
+     "id": "ba54ba3a-68f2-40ba-a02a-5992da6bef64",
+     "title": "Gotta Keep My Eye On You",
+     "status": "Official",
+     "release-group": {
+      "id": "991af1d5-fea5-4cdb-b4ac-28c5c1d05c2f",
+      "primary-type": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "95949d38-54b8-4916-b7ae-15565122caf3",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Tomato Kiss",
+     "artist": {
+      "id": "89044d6a-9b9d-4a43-840c-9456625cd09f",
+      "name": "Tomato Kiss"
+     }
+    }
+   ],
+   "first-release-date": "1986",
+   "video": null,
+   "length": 247000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "293e1232-a0e9-4cb2-a612-940e11cd24ff",
+     "title": "Tomato Kiss",
+     "status": "Official",
+     "release-group": {
+      "id": "88238be6-1703-4b26-b814-d9c07fe522ce",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f4ed0a87-dfef-439b-acd8-976333ef7ff9",
+   "title": "GET LUCKY",
+   "artist-credit": [
+    {
+     "name": "EKIP association",
+     "artist": {
+      "id": "2d3deda1-fb55-4bda-adb7-29d2f0e3c8d6",
+      "name": "EKIP association"
+     }
+    }
+   ],
+   "first-release-date": "2022-02-26",
+   "video": null,
+   "length": 249000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "d5d67004-4185-45fc-b551-53d9a6572ce8",
+     "title": "MESSAOUDI MIXTAPE",
+     "status": "Official",
+     "release-group": {
+      "id": "1e6e9860-e252-4562-9704-f59277c05879",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f77de30a-c9c1-49d4-8990-8f2f2f6362f2",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "VASCO VIDEO",
+     "artist": {
+      "id": "d466139a-65d0-4720-b5f6-97c024e02583",
+      "name": "VASCO VIDEO"
+     }
+    }
+   ],
+   "first-release-date": "2014",
+   "video": null,
+   "score": 50,
+   "releases": [
+    {
+     "id": "f9de8d2f-559d-4ece-a707-c8df41dbd330",
+     "title": "UDAGAWA CAFE \"JAZZY NIGHT\"",
+     "status": "Official",
+     "release-group": {
+      "id": "fc5b695a-3e93-4e7c-967b-794df08b9b0e",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4b7d6647-f602-4294-9259-b4f07b68e76d",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Lotus",
+     "artist": {
+      "id": "b4681cdc-4002-4521-8458-ac812f1b6d28",
+      "name": "Lotus"
+     }
+    }
+   ],
+   "first-release-date": "2016-11-10",
+   "video": null,
+   "length": 619000,
+   "score": 50,
+   "releases": [
+    {
+     "id": "72953405-950e-4b51-aaf5-e871b65381b5",
+     "title": "Space Disco (live)",
+     "status": "Official",
+     "release-group": {
+      "id": "831d2837-7403-467d-ad9a-b7b5761bd076",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  },
+  {
+   "id": "58d09276-00bc-429f-afa0-5a8570bbd04c",
+   "title": "Get Lucky",
+   "artist-credit": [
+    {
+     "name": "Diesel",
+     "artist": {
+      "id": "c9ba869f-5751-4fb5-a710-17817111a173",
+      "name": "Diesel"
+     }
+    }
+   ],
+   "first-release-date": "2022-08-06",
+   "video": null,
+   "length": 270960,
+   "score": 50,
+   "releases": [
+    {
+     "id": "6e0c9159-5bb8-4aca-a180-15be6c7f6950",
+     "title": "Hepfidelity (30)",
+     "status": "Official",
+     "release-group": {
+      "id": "3b780bba-9e35-3aa8-b06c-608167c525c1",
+      "primary-type": "Album"
+     }
+    },
+    {
+     "id": "0f719cdb-d82c-4a3f-b040-3c083b3b1496",
+     "title": "Hepfidelity",
+     "status": "Official",
+     "release-group": {
+      "id": "3b780bba-9e35-3aa8-b06c-608167c525c1",
+      "primary-type": "Album"
+     }
+    }
+   ]
+  }
+ ]
+}

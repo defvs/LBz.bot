@@ -1,0 +1,171 @@
+{
+ "payload": {
+  "count": 1000,
+  "from_ts": 1009843200,
+  "last_updated": 1792921533,
+  "offset": 0,
+  "range": "all_time",
+  "recordings": [
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 579670,
+    "recording_mbid": "6f33dc05-cdc0-4a2f-8039-e8fed082eec6",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "SWIM"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 505269,
+    "recording_mbid": "53b9351d-c7af-4755-9f16-5549bb91d125",
+    "release_mbid": "efb0cfe1-ac49-449d-bbe2-2121cac844d8",
+    "release_name": "ARIRANG",
+    "track_name": "Come Over"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 493107,
+    "recording_mbid": "98faaa53-eb11-4a49-9b69-33262055efb7",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "NORMAL"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 476878,
+    "recording_mbid": "6dfdfc61-89ff-451a-a5e9-5319065beae7",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "Body to Body"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 475299,
+    "recording_mbid": "a045f252-ea1a-42c3-b7a5-f69979e39394",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "Hooligan"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 472271,
+    "recording_mbid": "1d6222e0-77eb-4047-b4fb-045a0c5636d3",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "2.0"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 472199,
+    "recording_mbid": "370cb956-910e-4fde-87b4-fdce053168e9",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "Aliens"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 466865,
+    "recording_mbid": "802e86e2-5da4-40c5-a265-933eb64d864b",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "FYA"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 465001,
+    "recording_mbid": "b9462ebb-1d6d-4477-a12b-402c0b65b206",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "Merry Go Round"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649518152,
+    "caa_release_mbid": "a0e20443-675e-4817-b482-9cba5f47ed7a",
+    "listen_count": 461258,
+    "recording_mbid": "7bdd2fd6-e7ea-4926-8af9-6ebfcca06adc",
+    "release_mbid": "bfa4553e-fa39-44b2-b17e-14f2875d352f",
+    "release_name": "ARIRANG",
+    "track_name": "they don’t know ’bout us"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "caa_id": 18174904878,
+    "caa_release_mbid": "1834eae1-741b-3c03-9ca5-0df3decb43ea",
+    "listen_count": 246826,
+    "recording_mbid": "9e2ad5bc-c6f9-40d2-a36f-3122ee2072a3",
+    "release_mbid": "1834eae1-741b-3c03-9ca5-0df3decb43ea",
+    "release_name": "OK Computer",
+    "track_name": "Karma Police"
+   },
+   {
+    "artist_mbids": [
+     "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+     "149f91ef-1287-46da-9a8e-87fee02f1471",
+     "c6d571dd-c0ae-4ac8-9500-780b1b9b25e5"
+    ],
+    "artist_name": "Daft Punk feat. Pharrell Williams & Nile Rodgers",
+    "caa_id": 25063975521,
+    "caa_release_mbid": "bbfc83ad-826f-4957-893d-a808105c828b",
+    "listen_count": 184806,
+    "recording_mbid": "833f00e1-781f-4edd-90e4-e52712618862",
+    "release_mbid": "bbfc83ad-826f-4957-893d-a808105c828b",
+    "release_name": "Random Access Memories",
+    "track_name": "Get Lucky"
+   }
+  ],
+  "to_ts": 1792889532,
+  "total_recording_count": 84169859
+ }
+}

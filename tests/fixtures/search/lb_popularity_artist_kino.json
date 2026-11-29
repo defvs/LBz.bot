@@ -1,0 +1,127 @@
+[
+ {
+  "artist_mbid": "064db6e8-fdfb-4acb-a327-fc2de75b37de",
+  "total_listen_count": 2422114,
+  "total_user_count": 28011
+ },
+ {
+  "artist_mbid": "396a5e36-177c-41a3-8c10-bd460c1f8da3",
+  "total_listen_count": 32,
+  "total_user_count": 8
+ },
+ {
+  "artist_mbid": "39568c43-87a3-4711-92dd-7a33bd4e92ef",
+  "total_listen_count": 47129,
+  "total_user_count": 1460
+ },
+ {
+  "artist_mbid": "c8fe3e3c-f54b-44b5-be41-ebdcda5de82e",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "artist_mbid": "146f3d2d-b61b-446d-b3e1-9415d7599837",
+  "total_listen_count": 50,
+  "total_user_count": 29
+ },
+ {
+  "artist_mbid": "32d82427-5d14-4e45-8fca-840da9938a16",
+  "total_listen_count": 67,
+  "total_user_count": 33
+ },
+ {
+  "artist_mbid": "a4588f85-3cbd-46fe-87f0-28a2ffdf305a",
+  "total_listen_count": 80,
+  "total_user_count": 32
+ },
+ {
+  "artist_mbid": "bdcb8241-1da9-4faf-904a-e02d8ae53bd2",
+  "total_listen_count": 36,
+  "total_user_count": 11
+ },
+ {
+  "artist_mbid": "3183219a-8ba4-4ab2-9b34-717541d1a7a9",
+  "total_listen_count": 2,
+  "total_user_count": 2
+ },
+ {
+  "artist_mbid": "ed614ba2-3c52-4d16-9707-6955caec44dc",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "artist_mbid": "7f4d4de9-d0c6-4207-aa12-9844876c2f0d",
+  "total_listen_count": 7,
+  "total_user_count": 6
+ },
+ {
+  "artist_mbid": "ba28fe51-16de-405f-97c8-74919f5a184d",
+  "total_listen_count": 2,
+  "total_user_count": 1
+ },
+ {
+  "artist_mbid": "de31f61e-4c2a-47e4-b3be-3cf95221e1d5",
+  "total_listen_count": 43103,
+  "total_user_count": 2907
+ },
+ {
+  "artist_mbid": "6e1fe9b2-6477-4ece-ad0b-f83261f29790",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "artist_mbid": "e2f225f4-a005-441c-8fc9-c8851992330a",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "artist_mbid": "f1581a7d-fb9e-4366-a61f-5eb1daebbed8",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "artist_mbid": "3c84a3ef-fffc-4265-8d1a-bc105373be4d",
+  "total_listen_count": 30232,
+  "total_user_count": 1194
+ },
+ {
+  "artist_mbid": "385f5e2e-afa9-4e89-b32f-4fb7663aa2dd",
+  "total_listen_count": 81,
+  "total_user_count": 13
+ },
+ {
+  "artist_mbid": "1186a8a1-55e7-4d50-b90e-71e6ebb4a6b8",
+  "total_listen_count": null,
+  "total_user_count": null
+ },
+ {
+  "artist_mbid": "070962e0-b227-4507-b0f1-c58e387313e5",
+  "total_listen_count": 2474,
+  "total_user_count": 227
+ },
+ {
+  "artist_mbid": "15f08af7-470d-498b-a1cf-4fe4378e7596",
+  "total_listen_count": 125,
+  "total_user_count": 5
+ },
+ {
+  "artist_mbid": "9a051388-eca6-457c-91b6-0198325d3ef0",
+  "total_listen_count": 1973,
+  "total_user_count": 188
+ },
+ {
+  "artist_mbid": "7cca752c-a3e6-438f-bdbb-280dc54d9f44",
+  "total_listen_count": 529,
+  "total_user_count": 60
+ },
+ {
+  "artist_mbid": "4231ea39-1f01-4aa6-a336-89af2b78f87f",
+  "total_listen_count": 153,
+  "total_user_count": 31
+ },
+ {
+  "artist_mbid": "a2aa58d8-7d4b-4c49-8725-74f73fa323e0",
+  "total_listen_count": 140,
+  "total_user_count": 26
+ }
+]

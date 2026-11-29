@@ -1,0 +1,123 @@
+{
+ "payload": {
+  "count": 1000,
+  "from_ts": 1009843200,
+  "last_updated": 1792921533,
+  "offset": 0,
+  "range": "all_time",
+  "release_groups": [
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "caa_id": 43287476628,
+    "caa_release_mbid": "30702389-5c67-4438-9ea0-2351c8de0f1d",
+    "listen_count": 1462621,
+    "release_group_mbid": "b1392450-e666-3926-a536-22c65f834433",
+    "release_group_name": "OK Computer"
+   },
+   {
+    "artist_mbids": [
+     "5b11f4ce-a62d-471e-81fc-a69a8278c7da"
+    ],
+    "artist_name": "Nirvana",
+    "caa_id": 30501372565,
+    "caa_release_mbid": "c771f7fc-9e62-4349-a2e3-ceaf7122bf5b",
+    "listen_count": 1339951,
+    "release_group_mbid": "1b022e01-4da6-387b-8658-8678046e4cef",
+    "release_group_name": "Nevermind"
+   },
+   {
+    "artist_mbids": [
+     "f59c5520-5f46-4d2c-b2c4-822eabf53419"
+    ],
+    "artist_name": "Linkin Park",
+    "caa_id": 17357251129,
+    "caa_release_mbid": "e1656e7e-c23f-48e4-894e-fe1e0d5e6707",
+    "listen_count": 1154295,
+    "release_group_mbid": "09474d62-17dd-3a4f-98fb-04c65f38a479",
+    "release_group_name": "Meteora"
+   },
+   {
+    "artist_mbids": [
+     "f59c5520-5f46-4d2c-b2c4-822eabf53419"
+    ],
+    "artist_name": "Linkin Park",
+    "caa_id": 17352139218,
+    "caa_release_mbid": "69b7b91a-43fc-483f-b8cf-22cdc8f69079",
+    "listen_count": 1153846,
+    "release_group_mbid": "b5b4bb4b-8ba5-3acf-88cb-4cae2699d8da",
+    "release_group_name": "Hybrid Theory"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "caa_id": 14926982777,
+    "caa_release_mbid": "1a33443c-3fff-450f-8298-efbc65659d32",
+    "listen_count": 1130892,
+    "release_group_mbid": "6e335887-60ba-38f0-95af-fae7774336bf",
+    "release_group_name": "In Rainbows"
+   },
+   {
+    "artist_mbids": [
+     "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+    ],
+    "artist_name": "BTS",
+    "caa_id": 44649468687,
+    "caa_release_mbid": "909d000d-56e9-4b38-aa3f-008d38436ea2",
+    "listen_count": 1111250,
+    "release_group_mbid": "21159e3f-172e-43f6-aa7d-8e06a81fea49",
+    "release_group_name": "ARIRANG"
+   },
+   {
+    "artist_mbids": [
+     "cc0b7089-c08d-4c10-b6b0-873582c17fd6"
+    ],
+    "artist_name": "System of a Down",
+    "caa_id": 21505269729,
+    "caa_release_mbid": "8a3f60ff-5b9b-4918-b20a-de16589a0629",
+    "listen_count": 1107804,
+    "release_group_mbid": "f50fbcb4-bfcd-3784-b4c9-44f4793e66b2",
+    "release_group_name": "Toxicity"
+   },
+   {
+    "artist_mbids": [
+     "056e4f3e-d505-4dad-8ec1-d04f521cbb56"
+    ],
+    "artist_name": "Daft Punk",
+    "caa_id": 43702618964,
+    "caa_release_mbid": "6cd30d99-4923-4d5e-8e51-9d87506976f1",
+    "listen_count": 1084917,
+    "release_group_mbid": "48117b90-a16e-34ca-a514-19c702df1158",
+    "release_group_name": "Discovery"
+   },
+   {
+    "artist_mbids": [
+     "f4abc0b5-3f7a-4eff-8f78-ac078dbce533"
+    ],
+    "artist_name": "Billie Eilish",
+    "caa_id": 22215152113,
+    "caa_release_mbid": "84ad6fdf-491a-4c33-9fba-b684c9063e37",
+    "listen_count": 1049030,
+    "release_group_mbid": "72375978-a9a1-4254-b957-85565c716b7e",
+    "release_group_name": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?"
+   },
+   {
+    "artist_mbids": [
+     "83d91898-7763-47d7-b03b-b92132375c47"
+    ],
+    "artist_name": "Pink Floyd",
+    "caa_id": 34025419985,
+    "caa_release_mbid": "956fbc58-362d-43b8-b880-3779e0508559",
+    "listen_count": 1017244,
+    "release_group_mbid": "f5093c06-23e3-404f-aeaa-40f72885ee3a",
+    "release_group_name": "The Dark Side of the Moon"
+   }
+  ],
+  "to_ts": 1792889532,
+  "total_release_group_count": 23943771
+ }
+}

@@ -6,7 +6,7 @@ import asyncio
 import logging
 import re
 import sys
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from types import SimpleNamespace
@@ -21,9 +21,18 @@ from stylus.art import CoverArt
 from stylus.cogs.nowplaying import map_track
 from stylus.errors import TokenRequired, UserError
 from stylus.http import _MISS, HttpError, NotFound, TTLCache
-from stylus.lb.models import ArtistCredit, EntityListeners, Feedback, Popularity, Track
+from stylus.lb.models import (
+    ArtistCredit,
+    EntityListeners,
+    Feedback,
+    Popularity,
+    ReleaseGroupMetadata,
+    StatRecording,
+    StatReleaseGroup,
+    Track,
+)
 from stylus.library import Kind, Library, LibraryCache, norm, words
-from stylus.mb.client import MBArtist, MBRecording, MBReleaseGroup, lucene_escape
+from stylus.mb.client import MBArtist, MBRecording, MBRelease, MBReleaseGroup, lucene_escape
 from stylus.services import Services
 from stylus.views import OwnerView
 
@@ -35,15 +44,18 @@ if TYPE_CHECKING:
 log = logging.getLogger(__name__)
 
 CardKind = Literal["track", "album", "artist"]
-SEARCH_LIMIT = 25  # MB results fetched per search (one request)
-TRACK_SEARCH_LIMIT = 50  # recordings: covers, remixes and DJ edits crowd out the original otherwise
+SEARCH_LIMIT = 25  # MB artists fetched per search (one request), ranked by LB popularity
+ALBUM_SEARCH_LIMIT = 100  # release groups
+TRACK_SEARCH_LIMIT = 100  # recordings: one title can have hundreds (covers, remixes, DJ edits)
+SITEWIDE_MATCHES = 20  # entries of LB's sitewide top 1,000 added to a search's candidates
 MENU_SIZE = 10  # matches offered in the select menu
 TOP_N = 5  # top tracks / top listeners per card
 TAGS_N = 5
 CARD_TTL = 120.0
+SITEWIDE_TTL = 6 * 3600.0
 REF_PREFIX = "mbid:"  # autocomplete values that point at an exact item
 
-NEEDS_LOGIN = {"track": "Global listens need /login", "album": "Popular tracks need /login",
+NEEDS_LOGIN = {"track": "Global listens need /login", "album": "Album listeners need /login",
                "artist": "Popular tracks need /login"}
 
 
@@ -98,19 +110,20 @@ def parse_ref(query: str) -> str | None:
     return q if _UUID.match(q) else None
 
 
-def cross_field_query(fields: tuple[str, str], text: str, max_words: int = 12) -> str | None:
-    """Lucene query requiring every word in either field: `(recording:"a" OR artist:"a") AND ...`."""
+def cross_field_query(fields: Sequence[str], text: str, max_words: int = 12) -> str | None:
+    """Lucene query requiring every word in any of the fields: `(recording:"a" OR artist:"a") AND ...`."""
     ws = list(dict.fromkeys(words(text)))[:max_words]
     if not ws:
         return None
-    f1, f2 = fields
-    return " AND ".join(f'({f1}:"{lucene_escape(w)}" OR {f2}:"{lucene_escape(w)}")' for w in ws)
+    return " AND ".join("(" + " OR ".join(f'{f}:"{lucene_escape(w)}"' for f in fields) + ")" for w in ws)
 
 
 def match_rank(query_words: set[str], artist: str, title: str) -> tuple[int, int]:
-    """Sort key part: (tier, -artist word hits). Tier 0: the title is fully typed and the other words
-    are in the artist name; 1: every word appears somewhere; 2: partial."""
+    """(tier, -artist word hits). Tier 0: the title is fully typed and the other words are in the artist
+    name; 1: every word appears somewhere; 2: partial. Rankings sort by tier, then listens, then hits."""
     a, t = set(words(artist)), set(words(title))
+    if not t:  # a title of symbols (Bowie's "★"): MB matched it by an alias, so it holds the other words
+        t = query_words - a
     if t and t <= query_words and (query_words - t) <= a:
         tier = 0
     elif query_words <= (a | t):
@@ -135,11 +148,18 @@ class Candidate:
     hint: str | None = None  # second line in the select menu
     mb: Any = None  # MBRecording | MBReleaseGroup | MBArtist the match came from
     members: list[Any] = field(default_factory=list)  # MB recordings grouped into this track
-    resolved: bool = False  # mbid is final (recordings get LB's canonical one on demand)
+    resolved: bool = False  # mbid is final (a track's most listened recording is found on demand)
+    listens: int = 0  # LB popularity (all time) of the match: the best member for a track
+    total_listens: int = 0  # a track: all its recordings' listens (the ranking key); else = listens
+    complete: bool = True  # members hold every recording of this track (else `resolve_recording` searches)
 
     @property
     def label(self) -> str:
         return self.artist if self.kind == "artist" else embeds.artist_title(self.artist, self.title)
+
+    @property
+    def artist_mbid(self) -> str | None:
+        return next((c.mbid for c in self.credits if c.mbid), None)
 
 
 def mb_credits(raw: dict[str, Any]) -> tuple[ArtistCredit, ...]:
@@ -157,6 +177,50 @@ def credit_text(credits: Sequence[ArtistCredit]) -> str:
 
 def _year(date: str | None) -> str | None:
     return date[:4] if date and date[:4].isdigit() else None
+
+
+def _mb_credit_list(credits: Sequence[ArtistCredit], fallback: str, mbids: Sequence[str] = ()) -> list[dict[str, Any]]:
+    """MB-style artist credit; LB's sitewide lists give only the credit text and the artists' MBIDs, which
+    become one credit for the main artist (enough to group it with MB's recordings of the track)."""
+    if not credits:
+        return [{"name": fallback, **({"artist": {"id": mbids[0]}} if mbids else {})}]
+    return [{"name": c.name, "joinphrase": c.join_phrase, **({"artist": {"id": c.mbid}} if c.mbid else {})}
+            for c in credits]
+
+
+def sitewide_recording(r: StatRecording) -> MBRecording:
+    """A sitewide top-tracks entry in the shape of an MB search hit (`raw["sitewide"]` marks it)."""
+    release = [{"id": r.release_mbid, "title": r.release_name}] if r.release_mbid and r.release_name else []
+    return MBRecording.parse({"id": r.recording_mbid, "title": r.title, "releases": release, "sitewide": True,
+                              "artist-credit": _mb_credit_list(r.artists, r.artist_name, r.artist_mbids)})
+
+
+def sitewide_release_group(r: StatReleaseGroup, meta: ReleaseGroupMetadata | None) -> MBReleaseGroup:
+    raw: dict[str, Any] = {"id": r.release_group_mbid, "title": r.name, "sitewide": True,
+                           "artist-credit": _mb_credit_list(r.artists, r.artist_name, r.artist_mbids)}
+    if meta is not None:
+        raw.update({"primary-type": meta.type, "first-release-date": meta.date})
+    return MBReleaseGroup.parse(raw)
+
+
+def sitewide_matches[T](items: Sequence[T], query: str, artist_of: Callable[[T], str], title_of: Callable[[T], str],
+                        limit: int = SITEWIDE_MATCHES) -> list[T]:
+    """Entries of a sitewide top list holding every word of the query (most listened first)."""
+    qw = set(words(query))
+    if not qw:
+        return []
+    out = []
+    for item in items:
+        if qw <= set(words(artist_of(item))) | set(words(title_of(item))):
+            out.append(item)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def _listens(pops: Mapping[str, Popularity], mbid: str | None) -> int:
+    pop = pops.get(mbid or "")
+    return (pop.total_listen_count or 0) if pop else 0
 
 
 _VERSION_WORDS = ("live", "remix", "demo", "instrumental", "acoustic", "edit", "karaoke", "version", "mix")
@@ -186,14 +250,29 @@ def _recording_hint(rec: MBRecording) -> str | None:
     return embeds.footer_text(_year(rec.first_release_date), album, rec.disambiguation) or None
 
 
-def group_recordings(recs: Sequence[MBRecording], query: str, lib: Library | None) -> list[Candidate]:
-    """Distinct (artist, title) tracks, best match first. Live versions etc. fold into their track."""
+def track_key(rec: MBRecording) -> tuple[str, str]:
+    """Recordings of one track: same main artist (MBID, else name) and same title."""
+    return (rec.artist_mbids[0] if rec.artist_mbids else norm(rec.artist_credit)), norm(rec.title)
+
+
+def best_recording(members: Sequence[MBRecording], pops: Mapping[str, Popularity]) -> MBRecording:
+    """The most listened recording; without listens, the plain studio one."""
+    return min(members, key=lambda m: (-_listens(pops, m.mbid), _recording_quality(m)))
+
+
+def group_recordings(recs: Sequence[MBRecording], query: str, lib: Library | None,
+                     pops: Mapping[str, Popularity] | None = None, *, complete: bool = True) -> list[Candidate]:
+    """Distinct tracks, best match first: name match, then all-time listens on LB (summed over the track's
+    recordings), then the user's library. Each track shows its most listened recording. `complete`: `recs` hold every match MB has."""
+    pops = pops or {}
     groups: dict[tuple[str, str], Candidate] = {}
     order: dict[tuple[str, str], int] = {}
+    seen: set[str] = set()
     for i, rec in enumerate(recs):
-        if rec.raw.get("video"):
+        if rec.raw.get("video") or rec.mbid in seen:
             continue
-        key = (norm(rec.artist_credit), norm(rec.title))
+        seen.add(rec.mbid)
+        key = track_key(rec)
         cand = groups.get(key)
         if cand is None:
             groups[key] = Candidate("track", rec.mbid, rec.artist_credit, rec.title, mb_credits(rec.raw),
@@ -202,17 +281,27 @@ def group_recordings(recs: Sequence[MBRecording], query: str, lib: Library | Non
         else:
             cand.members.append(rec)
     for cand in groups.values():
-        best = min(cand.members, key=_recording_quality)
+        best = best_recording(cand.members, pops)
         cand.mb, cand.mbid, cand.hint = best, best.mbid, _recording_hint(best)
+        cand.artist, cand.title, cand.credits = best.artist_credit, best.title, mb_credits(best.raw)
+        cand.listens = _listens(pops, best.mbid)
+        cand.total_listens = sum(_listens(pops, m.mbid) for m in cand.members)
+        # a sitewide top entry is the recording most listens map to: no need to look for others
+        cand.complete = complete or any(m.raw.get("sitewide") for m in cand.members)
     qw = set(words(query))
+
+    def mine(cand: Candidate) -> int:
+        if lib is None:
+            return 0
+        return max((e.listen_count for m in cand.members if (e := lib.find(m.mbid, m.artist_credit, m.title))),
+                   default=0)
 
     def key(item: tuple[tuple[str, str], Candidate]) -> tuple[Any, ...]:
         k, cand = item
-        entry = lib.find(cand.mbid, cand.artist, cand.title) if lib else None
         # releases the track is on: the well-known song is on many, a mis-credited cover on one
         releases = sum(len(m.raw.get("releases") or ()) for m in cand.members)
-        return (*match_rank(qw, cand.artist, cand.title), -(entry.listen_count if entry else 0), -releases,
-                order[k])
+        tier, hits = match_rank(qw, cand.artist, cand.title)
+        return (tier, -cand.total_listens, -mine(cand), hits, -releases, order[k])
 
     return [c for _, c in sorted(groups.items(), key=key)]
 
@@ -220,68 +309,166 @@ def group_recordings(recs: Sequence[MBRecording], query: str, lib: Library | Non
 _TYPE_ORDER = {"Album": 0, "EP": 1, "Single": 2}
 
 
-def rank_release_groups(rgs: Sequence[MBReleaseGroup], query: str, lib: Library | None) -> list[Candidate]:
+def rank_release_groups(rgs: Sequence[MBReleaseGroup], query: str, lib: Library | None,
+                        pops: Mapping[str, Popularity] | None = None) -> list[Candidate]:
+    """Name match, then all-time listens on LB, then the user's library, then albums before EPs and singles."""
+    pops = pops or {}
     qw = set(words(query))
     out = []
+    seen: set[str] = set()
     for i, rg in enumerate(rgs):
+        if rg.mbid in seen:
+            continue
+        seen.add(rg.mbid)
         entry = lib.find(rg.mbid, rg.artist_credit, rg.title) if lib else None
         kinds = " + ".join(t for t in (rg.primary_type, *rg.secondary_types) if t) or None
         cand = Candidate("album", rg.mbid, rg.artist_credit, rg.title, mb_credits(rg.raw),
-                         hint=embeds.footer_text(_year(rg.first_release_date), kinds) or None, mb=rg, resolved=True)
-        sort = (*match_rank(qw, rg.artist_credit, rg.title), -(entry.listen_count if entry else 0),
+                         hint=embeds.footer_text(_year(rg.first_release_date), kinds) or None, mb=rg, resolved=True,
+                         listens=_listens(pops, rg.mbid))
+        # an album is also known by its releases' titles (Bowie's "★" has releases called "Blackstar")
+        titles = dict.fromkeys([rg.title, *(r.get("title") or "" for r in rg.raw.get("releases") or ())])
+        tier, hits = min(match_rank(qw, rg.artist_credit, t) for t in titles if t)
+        sort = (tier, -cand.listens, -(entry.listen_count if entry else 0), hits,
                 int(bool(rg.secondary_types)), _TYPE_ORDER.get(rg.primary_type or "", 3), i)
         out.append((sort, cand))
     return [c for _, c in sorted(out, key=lambda x: x[0])]
 
 
-def rank_artists(artists: Sequence[MBArtist], lib: Library | None) -> list[Candidate]:
+def artist_names(a: MBArtist) -> set[str]:
+    """Comparable forms of an artist's name, sort name and aliases."""
+    names = {norm(a.name), norm(a.sort_name)}
+    names.update(norm(x.get("name")) for x in a.raw.get("aliases") or [] if isinstance(x, dict))
+    names.update(norm(x.get("sort-name")) for x in a.raw.get("aliases") or [] if isinstance(x, dict))
+    names.discard("")
+    return names
+
+
+def rank_artists(artists: Sequence[MBArtist], lib: Library | None, query: str = "",
+                 pops: Mapping[str, Popularity] | None = None) -> list[Candidate]:
+    """Artists whose name (or an alias) is exactly the query first, most listened on LB first; the rest by
+    MB's own relevance, then listens."""
+    pops = pops or {}
+    q = norm(query)
     out = []
     for i, a in enumerate(artists):
         entry = lib.find(a.mbid, None, a.name) if lib else None
         cand = Candidate("artist", a.mbid, a.name, "", (ArtistCredit(a.name, a.mbid),),
                          hint=embeds.footer_text(a.type, a.area or a.country, a.disambiguation) or None,
-                         mb=a, resolved=True)
-        # MB's own ranking (aliases, sort names) first; the user's library breaks near-ties
-        out.append(((-(a.score or 0) // 10, -(entry.listen_count if entry else 0), i), cand))
+                         mb=a, resolved=True, listens=_listens(pops, a.mbid))
+        exact = bool(q) and q in artist_names(a)
+        relevance = 0 if exact else -(a.score or 0) // 10
+        out.append(((int(not exact), relevance, -cand.listens, -(entry.listen_count if entry else 0), i), cand))
     return [c for _, c in sorted(out, key=lambda x: x[0])]
 
 
-async def search(services: Services, kind: CardKind, query: str, lib: Library | None = None) -> list[Candidate]:
-    """MusicBrainz search (one request, a second only when the first finds nothing)."""
-    mb = services.mb
-    query = clean_query(query)
-    if kind == "artist":
-        found = await mb.search_raw("artist", lucene_escape(query), limit=SEARCH_LIMIT)
-        if not found:
-            artist, _title = split_query(query)
-            if artist:
-                found = await mb.search_raw("artist", lucene_escape(artist), limit=SEARCH_LIMIT)
-        return rank_artists(found, lib)
-
-    entity, field_ = ("recording", "recording") if kind == "track" else ("release-group", "releasegroup")
-    limit = TRACK_SEARCH_LIMIT if kind == "track" else SEARCH_LIMIT
+async def _search_tracks(cards: Cards, query: str, lib: Library | None) -> list[Candidate]:
+    services = cards.services
+    mb, lb = services.mb, services.lb
     artist, title = split_query(query)
-    found: list[Any] = []
+    sitewide = asyncio.ensure_future(cards.sitewide("recordings"))
+    found: list[MBRecording] = []
+    total = 0
     if artist:
-        found = await mb.search_raw(
-            entity, f'{field_}:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"', limit=limit)
-        if not found and kind == "track":
-            hit = await _quiet(services.lb.labs_lookup(artist, title), None)
-            if hit is not None and hit.recording_mbid:
-                return [Candidate("track", hit.recording_mbid, hit.artist_credit_name, hit.recording_name,
-                                  resolved=True)]
+        found, total = await _quiet(mb.search_counted(
+            "recording", f'recording:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"',
+            limit=TRACK_SEARCH_LIMIT), ([], 0))
+    failed: Exception | None = None
     if not found:
-        q = cross_field_query((field_, "artist"), query)
-        found = await mb.search_raw(entity, q, limit=limit) if q else []
-    if kind == "track":
-        return group_recordings(found, query, lib)
-    return rank_release_groups(found, query, lib)
+        q = cross_field_query(("recording", "artist"), query)
+        if q:
+            try:
+                found, total = await mb.search_counted("recording", q, limit=TRACK_SEARCH_LIMIT)
+            except (TimeoutError, HttpError) as exc:
+                failed = exc
+    top = await sitewide
+    extra = [sitewide_recording(r) for r in sitewide_matches(top, query, lambda r: r.artist_name, lambda r: r.title)
+             if r.recording_mbid]
+    if failed is not None and not extra:
+        raise failed
+    if not found and not extra and artist:
+        hit = await _quiet(lb.labs_lookup(artist, title), None)
+        if hit is not None and hit.recording_mbid:
+            return [Candidate("track", hit.recording_mbid, hit.artist_credit_name, hit.recording_name,
+                              resolved=True)]
+    recs = [*found, *extra]
+    pops = await _quiet(lb.recording_popularity([r.mbid for r in recs]), {})
+    return group_recordings(recs, query, lib, pops, complete=total <= len(found))
+
+
+async def _search_albums(cards: Cards, query: str, lib: Library | None) -> list[Candidate]:
+    services = cards.services
+    mb, lb = services.mb, services.lb
+    artist, title = split_query(query)
+    sitewide = asyncio.ensure_future(cards.sitewide("release_groups"))
+    found: list[MBReleaseGroup] = []
+    if artist:
+        found = await _quiet(mb.search_raw(
+            "release-group", f'releasegroup:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"',
+            limit=ALBUM_SEARCH_LIMIT), [])
+    failed: Exception | None = None
+    if not found:
+        q = cross_field_query(("releasegroup", "alias", "release", "artist"), query)
+        try:
+            found = await mb.search_raw("release-group", q, limit=ALBUM_SEARCH_LIMIT) if q else []
+        except (TimeoutError, HttpError) as exc:
+            failed = exc
+    top = await sitewide
+    ids = {rg.mbid for rg in found}
+    extra = [r for r in sitewide_matches(top, query, lambda r: r.artist_name, lambda r: r.name)
+             if r.release_group_mbid and r.release_group_mbid not in ids]
+    if failed is not None and not extra:
+        raise failed
+    pops, metas = await asyncio.gather(
+        _quiet(lb.release_group_popularity([*ids, *(r.release_group_mbid or "" for r in extra)]), {}),
+        _quiet(lb.release_group_metadata(r.release_group_mbid or "" for r in extra), {}))
+    rgs = [*found, *(sitewide_release_group(r, metas.get(r.release_group_mbid or "")) for r in extra)]
+    return rank_release_groups(rgs, query, lib, pops)
+
+
+async def _search_artists(cards: Cards, query: str, lib: Library | None) -> list[Candidate]:
+    mb, lb = cards.services.mb, cards.services.lb
+    found = await mb.search_raw("artist", lucene_escape(query), limit=SEARCH_LIMIT)
+    name = query
+    if not found:
+        artist, _title = split_query(query)
+        if artist:
+            found, name = await mb.search_raw("artist", lucene_escape(artist), limit=SEARCH_LIMIT), artist
+    pops = await _quiet(lb.artist_popularity([a.mbid for a in found]), {})
+    return rank_artists(found, lib, name, pops)
+
+
+async def search(cards: Cards, kind: CardKind, query: str, lib: Library | None = None) -> list[Candidate]:
+    """MusicBrainz search (one request, a second only when the first finds nothing), plus LB's sitewide top
+    lists for tracks and albums, ranked with LB's all-time popularity (one request)."""
+    query = clean_query(query)
+    fetch = {"track": _search_tracks, "album": _search_albums, "artist": _search_artists}[kind]
+    return await fetch(cards, query, lib)
 
 
 async def resolve_recording(services: Services, cand: Candidate) -> Candidate:
-    """Use LB's canonical recording of a track (the one listens map to) when its mapper knows it."""
+    """Show a track's most listened recording. When the search only held some of the track's recordings,
+    fetch them all (one MB search by artist MBID and title) and compare their listens."""
     if cand.kind != "track" or cand.resolved:
         return cand
+    members: list[MBRecording] = list(cand.members)
+    pops: dict[str, Popularity] = {}
+    mbid = cand.artist_mbid
+    if not cand.complete and mbid:
+        more = await _quiet(services.mb.search_raw(
+            "recording", f'recording:"{lucene_escape(cand.title)}" AND arid:"{mbid}"', limit=TRACK_SEARCH_LIMIT), [])
+        have = {m.mbid for m in members}
+        members += [r for r in more if r.mbid not in have and track_key(r) == (mbid, norm(cand.title))
+                    and not r.raw.get("video")]
+        pops = await _quiet(services.lb.recording_popularity([m.mbid for m in members]), {})
+    if members and (pops or cand.listens):
+        if pops:
+            best = best_recording(members, pops)
+            if _listens(pops, best.mbid) > cand.listens:
+                cand.mb, cand.mbid, cand.listens = best, best.mbid, _listens(pops, best.mbid)
+                cand.artist, cand.title, cand.credits = best.artist_credit, best.title, mb_credits(best.raw)
+        cand.members, cand.resolved = members, True
+        return cand
+    # no listens known for any recording: use LB's canonical one (the one listens map to), if its mapper knows it
     hit = await _quiet(services.lb.labs_lookup(cand.artist, cand.title), None)
     if hit is not None and hit.recording_mbid and norm(hit.recording_name) == norm(cand.title) \
             and norm(hit.artist_credit_name) == norm(cand.artist):
@@ -326,6 +513,63 @@ class TopTrack:
 
 
 @dataclass(frozen=True, slots=True)
+class AlbumTrack:
+    """One track of an album's tracklist."""
+
+    title: str
+    recording_mbid: str | None
+    credits: tuple[ArtistCredit, ...] = ()
+    length_ms: int | None = None
+
+    def top(self, listens: int) -> TopTrack:
+        return TopTrack(self.credits, credit_text(self.credits), self.title, self.recording_mbid, listens,
+                        tuple(c.mbid for c in self.credits if c.mbid))
+
+
+def lb_tracklist(raw: Any) -> list[AlbumTrack]:
+    """The tracklist in LB release-group metadata (`inc=recording`): LB's album page shows the same one."""
+    out = []
+    for medium in (raw or {}).get("mediums") or [] if isinstance(raw, dict) else []:
+        for t in medium.get("tracks") or []:
+            if isinstance(t, dict) and t.get("name"):
+                out.append(AlbumTrack(t["name"], t.get("recording_mbid"), ArtistCredit.parse_list(t.get("artists")),
+                                      t.get("length")))
+    return out
+
+
+def album_global_tracks(tracklist: Sequence[AlbumTrack], pops: Mapping[str, Popularity]) -> list[TopTrack]:
+    """Tracks by all-time listens; a song on the album twice (e.g. a bonus mix) counts once, its best."""
+    best: dict[str, TopTrack] = {}
+    for t in tracklist:
+        n = _listens(pops, t.recording_mbid)
+        k = norm(t.title)
+        if n and (k not in best or n > best[k].listens):
+            best[k] = t.top(n)
+    return sorted(best.values(), key=lambda t: -t.listens)
+
+
+def album_user_tracks(lib: Library, tracklist: Sequence[AlbumTrack], album_title: str) -> list[TopTrack]:
+    """The user's listens of each song on the album, summed over every recording of it they listened to:
+    the tracklist's own recordings, and same-titled ones they listened to on a release of this album's name
+    (other editions often have their own recording MBIDs)."""
+    by_id = {t.recording_mbid: t for t in tracklist if t.recording_mbid}
+    by_title: dict[str, AlbumTrack] = {}
+    for t in tracklist:
+        by_title.setdefault(norm(t.title), t)
+    album = norm(album_title)
+    totals: dict[str, int] = {}
+    for r in lib.items:
+        t = by_id.get(r.recording_mbid or "")
+        if t is None and norm(r.release_name) == album:
+            t = by_title.get(norm(r.title))
+        if t is not None:
+            k = norm(t.title)
+            totals[k] = totals.get(k, 0) + r.listen_count
+    ranked = sorted(totals.items(), key=lambda kv: -kv[1])
+    return [by_title[k].top(n) for k, n in ranked]
+
+
+@dataclass(frozen=True, slots=True)
 class TrackCard:
     mbid: str
     title: str
@@ -357,7 +601,8 @@ class AlbumCard:
     length_ms: int | None = None
     tags: tuple[str, ...] = ()
     cover: CoverArt | None = None
-    listeners: EntityListeners | None = None
+    popularity: Popularity | None = None  # all-time listens / listeners (LB popularity, same source as tracks)
+    listeners: EntityListeners | None = None  # top ListenBrainz listeners
     user: UserCount | None = None
     top_tracks: tuple[TopTrack, ...] = ()
     top_tracks_global: bool = False
@@ -375,6 +620,7 @@ class ArtistCard:
     disambiguation: str | None = None
     tags: tuple[str, ...] = ()
     image: CoverArt | None = None
+    popularity: Popularity | None = None
     listeners: EntityListeners | None = None
     user: UserCount | None = None
     top_tracks: tuple[TopTrack, ...] = ()
@@ -403,6 +649,27 @@ class Cards:
         self.services = services
         self.libraries = LibraryCache(services.lb)
         self._cards = TTLCache(max_size=256)
+        self._sitewide = TTLCache(max_size=4)
+        self._sitewide_inflight: dict[str, asyncio.Future[tuple[Any, ...]]] = {}
+
+    async def sitewide(self, kind: Literal["recordings", "release_groups"]) -> tuple[Any, ...]:
+        """LB's sitewide all-time top 1,000 tracks or albums (parsed once, kept for hours; empty on failure)."""
+        hit = self._sitewide.get(kind)
+        if hit is not _MISS:
+            return hit
+        pending = self._sitewide_inflight.get(kind)
+        if pending is None:
+            pending = self._sitewide_inflight[kind] = asyncio.ensure_future(self._fetch_sitewide(kind))
+            pending.add_done_callback(lambda _: self._sitewide_inflight.pop(kind, None))
+        return await asyncio.shield(pending)
+
+    async def _fetch_sitewide(self, kind: Literal["recordings", "release_groups"]) -> tuple[Any, ...]:
+        lb = self.services.lb
+        fetch = lb.sitewide_recordings if kind == "recordings" else lb.sitewide_release_groups
+        page = await _quiet(fetch(), None)
+        items = page.items if page else ()
+        self._sitewide.set(kind, items, SITEWIDE_TTL if items else 60.0)
+        return items
 
     async def library(self, user: str | None, kind: Kind) -> Library | None:
         if not user:
@@ -474,16 +741,16 @@ class Cards:
 
     # --- album ---
 
-    async def _tracklist(self, release_mbid: str) -> list[TopTrack]:
+    async def _tracklist(self, release_mbid: str) -> list[AlbumTrack]:
+        """Tracklist of one release from MusicBrainz (when LB has none for the album)."""
         data = await self.services.mb.release(release_mbid, inc="recordings+artist-credits")
         out = []
         for medium in (data or {}).get("media") or []:
             for t in medium.get("tracks") or []:
                 rec = t.get("recording") or {}
                 credits = mb_credits(rec) or mb_credits(t)
-                out.append(TopTrack(credits, credit_text(credits), rec.get("title") or t.get("title") or "",
-                                    rec.get("id"), int(t.get("length") or rec.get("length") or 0),
-                                    tuple(c.mbid for c in credits if c.mbid)))
+                out.append(AlbumTrack(rec.get("title") or t.get("title") or "", rec.get("id"), credits,
+                                      t.get("length") or rec.get("length")))
         return out
 
     async def _release_for(self, rg_mbid: str, cand: Candidate | None) -> str | None:
@@ -496,67 +763,98 @@ class Cards:
         best = min(rg.releases, key=lambda r: (r.status != "Official", r.date or "9999"))
         return best.mbid
 
+    async def _album_totals(self, mbid: str, artist_mbid: str | None, release_ids: Callable[[], Awaitable[list[str] | None]],
+                            token: str | None) -> tuple[Popularity | None, bool]:
+        """All-time listens and listeners of an album from LB popularity, the source of the track counts.
+        LB serves an album's listeners in the artist's top albums (token only); without a token the listens
+        are summed over the album's releases (one MB request; no total when MB fails, rather than a partial
+        sum) and the listener count is left out. Returns (totals, listeners refused for want of a token)."""
+        lb = self.services.lb
+        if token and artist_mbid:
+            top = await _quiet(lb.top_release_groups_for_artist(artist_mbid, token=token), [])
+            hit = next((p for p in top if p.release_group_mbid == mbid), None)
+            if hit is not None:
+                return Popularity(mbid, hit.total_listen_count, hit.total_user_count), False
+        ids = await release_ids()
+        if not ids:
+            return None, not token
+        pops = await _quiet(lb.release_popularity(ids), {})
+        listens = sum(_listens(pops, i) for i in ids)
+        return (Popularity(mbid, listens, None) if listens else None), not token
+
     async def album(self, mbid: str, *, username: str | None, token: str | None,
                     cand: Candidate | None = None) -> AlbumCard:
-        lb = self.services.lb
-        metas, listeners, lib, recs = await asyncio.gather(
-            _quiet(lb.release_group_metadata([mbid]), {}),
-            _quiet(lb.release_group_listeners(mbid), None),
-            self.library(username, "release_groups"),
-            self.library(username, "recordings"),
-        )
-        meta = metas.get(mbid)
+        lb, mb = self.services.lb, self.services.mb
         mbrg: MBReleaseGroup | None = cand.mb if cand and isinstance(cand.mb, MBReleaseGroup) else None
-        if meta is None and mbrg is None:
-            mbrg = await self.services.mb.release_group(mbid, inc="artist-credits+releases+genres")
-        if meta is not None:
-            tag = meta.raw.get("tag") or {}
-            credits, title = meta.artist.artists, meta.name
-            artist = meta.artist.name or credit_text(credits)
-            types = tuple(t for t in (meta.type, *(mbrg.secondary_types if mbrg else ())) if t)
-            released = meta.date
-            tags = genres(tag.get("release_group")) or genres(tag.get("artist"))
-            caa_id, caa_release = meta.caa_id, meta.caa_release_mbid
-        else:
-            assert mbrg is not None
-            credits, title, artist = mb_credits(mbrg.raw), mbrg.title, mbrg.artist_credit
-            types = tuple(t for t in (mbrg.primary_type, *mbrg.secondary_types) if t)
-            released, tags = mbrg.first_release_date, mbrg.tags[:TAGS_N]
-            caa_id = listeners.caa_id if listeners else None
-            caa_release = listeners.caa_release_mbid if listeners else None
-        release = caa_release or await self._release_for(mbid, cand)
-        tracklist, cover = await asyncio.gather(
-            _quiet(self._tracklist(release), []) if release else asyncio.sleep(0, []),
-            _quiet(art.resolve_cover(self.services.http, caa_id=caa_id, caa_release_mbid=caa_release,
-                                     release_group_mbid=mbid), None),
-        )
+        # MB's release list is only needed without a token: start it now (it waits for MB's 1 req/s slot)
+        browse: asyncio.Future[list[MBRelease] | None] | None = None if token else asyncio.ensure_future(
+            _quiet(mb.release_group_releases(mbid), None))
+        try:
+            metas, listeners, lib, recs = await asyncio.gather(
+                _quiet(lb.release_group_metadata([mbid], recordings=True), {}),
+                _quiet(lb.release_group_listeners(mbid), None),
+                self.library(username, "release_groups"),
+                self.library(username, "recordings"),
+            )
+            meta = metas.get(mbid)
+            if meta is None and mbrg is None:
+                mbrg = await mb.release_group(mbid, inc="artist-credits+releases+genres")
+            tracklist: list[AlbumTrack] = []
+            if meta is not None:
+                tag = meta.raw.get("tag") or {}
+                credits, title = meta.artist.artists, meta.name
+                artist = meta.artist.name or credit_text(credits)
+                types = tuple(t for t in (meta.type, *(mbrg.secondary_types if mbrg else ())) if t)
+                released = meta.date
+                tags = genres(tag.get("release_group")) or genres(tag.get("artist"))
+                caa_id, caa_release = meta.caa_id, meta.caa_release_mbid
+                tracklist = lb_tracklist(meta.raw.get("recording"))
+                lb_release = (meta.raw.get("recording") or {}).get("release_mbid")
+            else:
+                assert mbrg is not None
+                credits, title, artist = mb_credits(mbrg.raw), mbrg.title, mbrg.artist_credit
+                types = tuple(t for t in (mbrg.primary_type, *mbrg.secondary_types) if t)
+                released, tags = mbrg.first_release_date, mbrg.tags[:TAGS_N]
+                caa_id = listeners.caa_id if listeners else None
+                caa_release = listeners.caa_release_mbid if listeners else None
+                lb_release = None
+            if not tracklist:
+                release = caa_release or await self._release_for(mbid, cand)
+                tracklist = await _quiet(self._tracklist(release), []) if release else []
+
+            async def release_ids() -> list[str] | None:
+                nonlocal browse
+                if browse is None:
+                    browse = asyncio.ensure_future(_quiet(mb.release_group_releases(mbid), None))
+                found = await browse
+                if found is None:
+                    return None
+                return list(dict.fromkeys(x for x in (lb_release, caa_release, *(r.mbid for r in found)) if x))
+
+            artist_mbid = next((c.mbid for c in credits if c.mbid), None)
+            (totals, needs_token), pops, cover = await asyncio.gather(
+                self._album_totals(mbid, artist_mbid, release_ids, token),
+                _quiet(lb.recording_popularity([t.recording_mbid for t in tracklist if t.recording_mbid]), {}),
+                _quiet(art.resolve_cover(self.services.http, caa_id=caa_id, caa_release_mbid=caa_release,
+                                         release_group_mbid=mbid), None),
+            )
+        finally:
+            if browse is not None:
+                browse.cancel()
         top: tuple[TopTrack, ...] = ()
-        top_global = needs_token = False
+        top_global = False
         if recs is not None and tracklist:
-            ids = {t.recording_mbid for t in tracklist if t.recording_mbid}
-            titles = {norm(t.title) for t in tracklist}
-            album_name = norm(title)
-            mine = [r for r in recs.items
-                    if (r.recording_mbid and r.recording_mbid in ids)
-                    or (norm(r.title) in titles and norm(r.release_name) == album_name)]
-            top = tuple(TopTrack(r.artists, r.artist_name, r.title, r.recording_mbid, r.listen_count,
-                                 r.artist_mbids) for r in mine[:TOP_N])
+            top = tuple(album_user_tracks(recs, tracklist, title)[:TOP_N])
         if not top and tracklist:
-            ids_ = [t.recording_mbid for t in tracklist if t.recording_mbid]
-            pops, needs_token = await _gated(lb.recording_popularity(ids_, token=token), {})
-
-            def listens(t: TopTrack) -> int:
-                return (pops.get(t.recording_mbid or "") or _NOPOP).total_listen_count or 0
-
-            ranked = sorted((t for t in tracklist if listens(t)), key=lambda t: -listens(t))
-            top = tuple(replace(t, listens=listens(t)) for t in ranked[:TOP_N])
+            top = tuple(album_global_tracks(tracklist, pops)[:TOP_N])
             top_global = bool(top)
-        lengths = [t.listens for t in tracklist]  # TopTrack.listens holds the length in a tracklist
+        lengths = [t.length_ms for t in tracklist]
         return AlbumCard(
             mbid=mbid, title=title, artist=artist, credits=credits, types=types, released=released,
             track_count=len(tracklist) or None,
-            length_ms=sum(lengths) if tracklist and all(lengths) else None, tags=tags, cover=cover,
-            listeners=listeners, user=UserCount.of(lib, mbid, artist, title) if lib else None,
+            length_ms=sum(x or 0 for x in lengths) if tracklist and all(lengths) else None, tags=tags,
+            cover=cover, popularity=totals, listeners=listeners,
+            user=UserCount.of(lib, mbid, artist, title) if lib else None,
             top_tracks=top, top_tracks_global=top_global, needs_token=needs_token,
         )
 
@@ -565,8 +863,9 @@ class Cards:
     async def artist(self, mbid: str, *, username: str | None, token: str | None,
                      cand: Candidate | None = None) -> ArtistCard:
         lb = self.services.lb
-        metas, listeners, lib, recs, image = await asyncio.gather(
+        metas, pops, listeners, lib, recs, image = await asyncio.gather(
             _quiet(lb.artist_metadata([mbid]), {}),
+            _quiet(lb.artist_popularity([mbid], token=token), {}),
             _quiet(lb.artist_listeners(mbid), None),
             self.library(username, "artists"),
             self.library(username, "recordings"),
@@ -600,13 +899,11 @@ class Cards:
             top_global = bool(top)
         return ArtistCard(
             mbid=mbid, name=name, type=type_, area=area, begin_year=begin, end_year=end,
-            disambiguation=mba.disambiguation if mba else None, tags=tags, image=image, listeners=listeners,
+            disambiguation=mba.disambiguation if mba else None, tags=tags, image=image, popularity=pops.get(mbid),
+            listeners=listeners,
             user=UserCount.of(lib, mbid, None, name) if lib else None,
             top_tracks=top, top_tracks_global=top_global, needs_token=needs_token,
         )
-
-
-_NOPOP = Popularity("", None, None)
 
 
 # --- current / last listen -----------------------------------------------------------------------
@@ -754,12 +1051,16 @@ def top_tracks_field(embed: discord.Embed, tracks: Sequence[TopTrack], global_: 
                     value=_fit_lines(lines, embeds.FIELD_VALUE_MAX, numbered=True), inline=False)
 
 
+# The listener list is LB's own users; the totals (LB popularity) also count the MLHD listening histories
+TOP_LISTENERS = "Top listeners on ListenBrainz"
+
+
 def top_listeners_field(embed: discord.Embed, listeners: EntityListeners | None) -> None:
     if listeners is None or not listeners.listeners:
         return
     lines = [f"{embeds.link(x.user_name, links.lb_user(x.user_name))} - *{embeds.plural(x.listen_count, 'listen')}*"
              for x in listeners.listeners[:TOP_N]]
-    embed.add_field(name="Top listeners", value=_fit_lines(lines, embeds.FIELD_VALUE_MAX, numbered=True),
+    embed.add_field(name=TOP_LISTENERS, value=_fit_lines(lines, embeds.FIELD_VALUE_MAX, numbered=True),
                     inline=False)
 
 
@@ -818,7 +1119,7 @@ def build_album_embed(card: AlbumCard, *, avatar_url: str | None = None) -> disc
     if facts:
         head.append(facts)
     stats = [line for line in (
-        global_line(card.listeners.total_listen_count, card.listeners.total_user_count) if card.listeners else None,
+        global_line(card.popularity.total_listen_count, card.popularity.total_user_count) if card.popularity else None,
         user_line(card.user) if card.user else None,
     ) if line]
     blocks = ["\n".join(head), "\n".join(stats), embeds.sanitize(embeds.SEP.join(card.tags))]
@@ -845,7 +1146,7 @@ def build_artist_embed(card: ArtistCard, *, avatar_url: str | None = None) -> di
     facts = embeds.footer_text(card.type, card.area, active_years(card.type, card.begin_year, card.end_year),
                                card.disambiguation)
     stats = [line for line in (
-        global_line(card.listeners.total_listen_count, card.listeners.total_user_count) if card.listeners else None,
+        global_line(card.popularity.total_listen_count, card.popularity.total_user_count) if card.popularity else None,
         user_line(card.user) if card.user else None,
     ) if line]
     blocks = [embeds.sanitize(facts), "\n".join(stats), embeds.sanitize(embeds.SEP.join(card.tags))]
@@ -960,9 +1261,9 @@ async def render(cards: Cards, kind: CardKind, query: str | None, *, username: s
         candidates = [Candidate(kind, ref, "", "", resolved=True)]
     else:
         lib, found = await asyncio.gather(cards.library(username, LIBRARY_KIND[kind]),
-                                          search(services, kind, query))
+                                          search(cards, kind, query))
         if lib is not None:  # re-rank with the user's library (no new request: search results are cached)
-            found = await search(services, kind, query, lib)
+            found = await search(cards, kind, query, lib)
         if not found:
             raise UserError(f'No {kind} found for "{embeds.sanitize(embeds.truncate(query, 200))}".')
         candidates = found

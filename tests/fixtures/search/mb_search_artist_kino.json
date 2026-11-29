@@ -1,0 +1,614 @@
+{
+ "created": "2026-11-29T12:05:00.290Z",
+ "count": 824,
+ "offset": 0,
+ "artists": [
+  {
+   "id": "064db6e8-fdfb-4acb-a327-fc2de75b37de",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 100,
+   "name": "Кино",
+   "sort-name": "Kino",
+   "country": "RU",
+   "area": {
+    "id": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Russia",
+    "sort-name": "Russia",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "begin-area": {
+    "id": "808e1ef8-5390-4300-a615-c4df977cc349",
+    "type": "City",
+    "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+    "name": "Sankt-Peterburg",
+    "sort-name": "Sankt-Peterburg",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "Soviet rock band active in 1980s",
+   "life-span": {
+    "begin": "1981",
+    "ended": null
+   },
+   "aliases": [
+    {
+     "name": "Абсолютное кино",
+     "sort-name": "Абсолютное кино"
+    },
+    {
+     "name": "Kino",
+     "sort-name": "Kino"
+    },
+    {
+     "name": "Кіно",
+     "sort-name": "Кіно"
+    },
+    {
+     "name": "Кино",
+     "sort-name": "Кино"
+    },
+    {
+     "name": "Gruppa Kino",
+     "sort-name": "Gruppa Kino"
+    },
+    {
+     "name": "Êèíî",
+     "sort-name": "Êèíî"
+    }
+   ]
+  },
+  {
+   "id": "396a5e36-177c-41a3-8c10-bd460c1f8da3",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 93,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "FKF",
+   "sort-name": "FKF",
+   "gender": "male",
+   "country": "US",
+   "area": {
+    "id": "489ce91b-6658-3307-9877-795b68554c98",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "United States",
+    "sort-name": "United States",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "field recordings",
+   "isnis": [
+    "000000050695251X"
+   ],
+   "life-span": {
+    "ended": null
+   },
+   "aliases": [
+    {
+     "name": "FKF",
+     "sort-name": "FKF"
+    },
+    {
+     "name": "Kino",
+     "sort-name": "Kino"
+    }
+   ]
+  },
+  {
+   "id": "39568c43-87a3-4711-92dd-7a33bd4e92ef",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 91,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "country": "GB",
+   "area": {
+    "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "United Kingdom",
+    "sort-name": "United Kingdom",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "British prog supergroup",
+   "isnis": [
+    "0000000470935688"
+   ],
+   "life-span": {
+    "begin": "2004",
+    "ended": null
+   },
+   "aliases": [
+    {
+     "name": "Kino (UK)",
+     "sort-name": "Kino (UK)"
+    }
+   ]
+  },
+  {
+   "id": "c8fe3e3c-f54b-44b5-be41-ebdcda5de82e",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 90,
+   "name": "Kino Kino",
+   "sort-name": "Kino Kino",
+   "country": "CH",
+   "area": {
+    "id": "1333ff06-8e3d-3c8e-9f3a-13a2a38b41df",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Switzerland",
+    "sort-name": "Switzerland",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "146f3d2d-b61b-446d-b3e1-9415d7599837",
+   "score": 86,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "disambiguation": "French rap",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "32d82427-5d14-4e45-8fca-840da9938a16",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 85,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "K.I.N.O",
+   "sort-name": "K.I.N.O",
+   "gender": "male",
+   "area": {
+    "id": "dc10c22b-e510-4006-8b7f-fecb4f36436e",
+    "type": "City",
+    "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+    "name": "Paris",
+    "sort-name": "Paris",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "Kino Is Not Original",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "a4588f85-3cbd-46fe-87f0-28a2ffdf305a",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 85,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "Kino",
+   "sort-name": "Kino",
+   "gender": "male",
+   "disambiguation": "ambient",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "bdcb8241-1da9-4faf-904a-e02d8ae53bd2",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 85,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "disambiguation": "rapper",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "3183219a-8ba4-4ab2-9b34-717541d1a7a9",
+   "score": 85,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "disambiguation": "psytrance",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "ed614ba2-3c52-4d16-9707-6955caec44dc",
+   "score": 85,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "disambiguation": "Kino Kawamoto",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "7f4d4de9-d0c6-4207-aa12-9844876c2f0d",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 85,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "country": "DE",
+   "area": {
+    "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Germany",
+    "sort-name": "Germany",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "German offshoot of the band Propaganda",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "ba28fe51-16de-405f-97c8-74919f5a184d",
+   "score": 85,
+   "name": "K.I.N.O",
+   "sort-name": "K.I.N.O",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "de31f61e-4c2a-47e4-b3be-3cf95221e1d5",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 85,
+   "name": "Kant Kino",
+   "sort-name": "Kant Kino",
+   "country": "NO",
+   "area": {
+    "id": "6743d351-6f37-3049-9724-5041161fff4d",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Norway",
+    "sort-name": "Norway",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "6e1fe9b2-6477-4ece-ad0b-f83261f29790",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 85,
+   "name": "KINO",
+   "sort-name": "KINO",
+   "disambiguation": "DJ, Asahi Collective",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "e2f225f4-a005-441c-8fc9-c8851992330a",
+   "score": 85,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "disambiguation": "has track “Blah Blah Blah”",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "f1581a7d-fb9e-4366-a61f-5eb1daebbed8",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 85,
+   "name": "Kino",
+   "sort-name": "Kino",
+   "area": {
+    "id": "af59135f-38b5-4ea4-b4e2-dd28c5f0bad7",
+    "type": "Subdivision",
+    "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+    "name": "Washington, D.C.",
+    "sort-name": "Washington, D.C.",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "production alias of Airospace",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "3c84a3ef-fffc-4265-8d1a-bc105373be4d",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 80,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "Kino Oko",
+   "sort-name": "Kino Oko",
+   "gender": "male",
+   "country": "PL",
+   "area": {
+    "id": "dd7f80c8-f017-3d01-8608-2a8c9c32b954",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Poland",
+    "sort-name": "Poland",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "385f5e2e-afa9-4e89-b32f-4fb7663aa2dd",
+   "score": 80,
+   "name": "Kiño",
+   "sort-name": "Kiño",
+   "disambiguation": "Gusfraba",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "1186a8a1-55e7-4d50-b90e-71e6ebb4a6b8",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 80,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "Kinö",
+   "sort-name": "Kinö",
+   "gender": "male",
+   "country": "JP",
+   "area": {
+    "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Japan",
+    "sort-name": "Japan",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "begin-area": {
+    "id": "b897dfb0-80a0-4600-a211-5e60054e231e",
+    "type": "Subdivision",
+    "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+    "name": "Hiroshima",
+    "sort-name": "Hiroshima",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "Japanese artist; aka HIBANA Kinö",
+   "life-span": {
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "070962e0-b227-4507-b0f1-c58e387313e5",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 78,
+   "name": "Señor Kino",
+   "sort-name": "Señor Kino",
+   "area": {
+    "id": "afa5f14e-f6a2-440e-8147-e76eff0818e8",
+    "type": "City",
+    "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+    "name": "Hermosillo",
+    "sort-name": "Hermosillo",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "life-span": {
+    "begin": "2014",
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "15f08af7-470d-498b-a1cf-4fe4378e7596",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 78,
+   "name": "Jef Kino",
+   "sort-name": "Kino, Jef",
+   "country": "FR",
+   "area": {
+    "id": "08310658-51eb-3801-80de-5a0739207115",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "France",
+    "sort-name": "France",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "life-span": {
+    "ended": null
+   },
+   "aliases": [
+    {
+     "name": "Jean‐François Kino",
+     "sort-name": "Kino, Jean‐François"
+    }
+   ]
+  },
+  {
+   "id": "9a051388-eca6-457c-91b6-0198325d3ef0",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 77,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "키노",
+   "sort-name": "KINO",
+   "gender": "male",
+   "country": "KR",
+   "area": {
+    "id": "b9f7d640-46e8-313e-b158-ded6d18593b3",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "South Korea",
+    "sort-name": "South Korea",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "begin-area": {
+    "id": "a9b9326b-e826-4f3a-93c4-cede2c24f5bf",
+    "type": "City",
+    "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+    "name": "Seongnam",
+    "sort-name": "Seongnam",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "PENTAGON",
+   "ipis": [
+    "01120160825"
+   ],
+   "isnis": [
+    "0000000466060698"
+   ],
+   "life-span": {
+    "begin": "1998-01-27",
+    "ended": null
+   },
+   "aliases": [
+    {
+     "name": "강형구",
+     "sort-name": "강, 형구"
+    },
+    {
+     "name": "Kino",
+     "sort-name": "Kino"
+    }
+   ]
+  },
+  {
+   "id": "7cca752c-a3e6-438f-bdbb-280dc54d9f44",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 77,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "Kino Doscun",
+   "sort-name": "Kino Doscun",
+   "gender": "male",
+   "country": "FR",
+   "area": {
+    "id": "08310658-51eb-3801-80de-5a0739207115",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "France",
+    "sort-name": "France",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "Producer, instrumentist and sound engineer",
+   "isnis": [
+    "0000000506780746"
+   ],
+   "life-span": {
+    "ended": null
+   },
+   "aliases": [
+    {
+     "name": "Dino Coskun",
+     "sort-name": "Coskun, Dino"
+    }
+   ]
+  },
+  {
+   "id": "4231ea39-1f01-4aa6-a336-89af2b78f87f",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 76,
+   "name": "Kino Kimino",
+   "sort-name": "Kino Kimino",
+   "begin-area": {
+    "id": "a71b0d32-7752-49e9-8594-2247ad6ac12c",
+    "type": "District",
+    "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+    "name": "Brooklyn",
+    "sort-name": "Brooklyn",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "disambiguation": "Second solo project of Kim Talon (of Eagle and Talon)",
+   "life-span": {
+    "begin": "2015-11-18",
+    "ended": null
+   },
+   "aliases": []
+  },
+  {
+   "id": "a2aa58d8-7d4b-4c49-8725-74f73fa323e0",
+   "type": "Person",
+   "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+   "score": 76,
+   "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+   "name": "Kino Rankins",
+   "sort-name": "Rankins, Kino",
+   "gender": "male",
+   "country": "PR",
+   "area": {
+    "id": "3906cf32-00a7-32df-93cc-4710c5f5a542",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Puerto Rico",
+    "sort-name": "Puerto Rico",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "life-span": {
+    "ended": null
+   },
+   "aliases": [
+    {
+     "name": "Kino Ranking",
+     "sort-name": "Kino Ranking"
+    }
+   ]
+  }
+ ]
+}

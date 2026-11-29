@@ -1,12 +1,17 @@
-"""Re-record the /track /album /artist fixtures: `uv run python tests/fixtures/search/record.py`.
+"""Re-record the /track /album /artist fixtures: `uv run python tests/fixtures/search/record.py [group ...]`.
 
-Raw JSON bodies from the live APIs, trimmed (long lists cut) to keep the files small. Serial and slow on
-purpose (MusicBrainz allows 1 request/s). Radiohead / OK Computer / Let Down for the user Dilucas.
+Groups: `base` (Radiohead / OK Computer / Let Down for the user Dilucas), `album` (OK Computer's LB
+tracklist, releases and popularity), `ranking` (searches the ranking tests use, with their popularity and
+LB's sitewide top lists). No argument records every group.
+
+Raw JSON bodies from the live APIs, trimmed (long lists cut, unused fields dropped) to keep the files small.
+Serial and slow on purpose (MusicBrainz allows 1 request/s).
 """
 
 from __future__ import annotations
 
 import json
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -59,7 +64,7 @@ def trim_stats(body: dict[str, Any], key: str) -> dict[str, Any]:
     return body
 
 
-def main() -> None:
+def base() -> None:
     for kind, key in (("recordings", "recordings"), ("release-groups", "release_groups"), ("artists", "artists")):
         body = fetch(f"{LB}/stats/user/{USER}/{kind}?" + q({"range": "all_time", "count": 1000}))
         save(f"lb_stats_{key}_{USER.lower()}", trim_stats(body, key))
@@ -105,5 +110,96 @@ def main() -> None:
          "iiurlwidth": 250, "format": "json", "formatversion": 2})))
 
 
+def mb(path: str, params: dict[str, Any]) -> Any:
+    time.sleep(1.5)
+    return fetch(f"{MB}/{path}?" + q({**params, "fmt": "json"}))
+
+
+def slim_credits(item: dict[str, Any]) -> None:
+    for credit in item.get("artist-credit") or []:
+        artist = credit.get("artist") or {}
+        credit["artist"] = {k: artist[k] for k in ("id", "name") if k in artist}
+
+
+def slim_recording(rec: dict[str, Any]) -> dict[str, Any]:
+    out = {k: rec[k] for k in ("id", "title", "artist-credit", "disambiguation", "first-release-date", "video",
+                               "length", "score") if k in rec}
+    slim_credits(out)
+    out["releases"] = [{"id": r["id"], "title": r.get("title"), "status": r.get("status"),
+                        "release-group": {k: (r.get("release-group") or {}).get(k)
+                                          for k in ("id", "primary-type")}}
+                       for r in (rec.get("releases") or [])[:4]]
+    return out
+
+
+def slim_release_group(rg: dict[str, Any]) -> dict[str, Any]:
+    out = {k: rg[k] for k in ("id", "title", "artist-credit", "primary-type", "secondary-types",
+                              "first-release-date", "score") if k in rg}
+    slim_credits(out)
+    out["releases"] = [{"id": r["id"], "title": r.get("title"), "status": r.get("status")}
+                       for r in (rg.get("releases") or [])[:6]]
+    return out
+
+
+def album() -> None:
+    meta = fetch(f"{LB}/metadata/release_group/?" + q(
+        {"release_group_mbids": OK_COMPUTER, "inc": "artist tag release recording"}))
+    save("lb_metadata_release_group_tracks", meta)
+    rec = meta[OK_COMPUTER]["recording"]
+    track_ids = [t["recording_mbid"] for m in rec["mediums"] for t in m["tracks"]]
+    save("lb_popularity_ok_computer_tracks", fetch(f"{LB}/popularity/recording", {"recording_mbids": track_ids}))
+    releases = mb("release", {"release-group": OK_COMPUTER, "limit": 100})
+    releases["releases"] = [{k: r.get(k) for k in ("id", "title", "status", "date", "country")}
+                            for r in releases["releases"]]
+    save("mb_browse_releases_ok_computer", releases)
+    ids = list(dict.fromkeys([rec["release_mbid"], OK_COMPUTER_RELEASE, *(r["id"] for r in releases["releases"])]))
+    save("lb_popularity_release_ok_computer", fetch(f"{LB}/popularity/release", {"release_mbids": ids}))
+    save("lb_popularity_artist_radiohead", fetch(f"{LB}/popularity/artist", {"artist_mbids": [RADIOHEAD]}))
+
+
+def words_in(query: str, *texts: str) -> bool:
+    have = " ".join(texts).casefold()
+    return all(w in have for w in query.split())
+
+
+def ranking() -> None:
+    sitewide = {}
+    for kind, key, name_key in (("recordings", "recordings", "track_name"),
+                                ("release-groups", "release_groups", "release_group_name")):
+        body = fetch(f"{LB}/stats/sitewide/{kind}?" + q({"range": "all_time", "count": 1000}))
+        items = body["payload"][key]
+        queries = ("get lucky", "karma police") if kind == "recordings" else ("ok computer", "blackstar")
+        body["payload"][key] = [x for i, x in enumerate(items) if i < 10 or any(
+            words_in(qq, x.get("artist_name") or "", x.get(name_key) or "") for qq in queries)]
+        save(f"lb_sitewide_{key}", body)
+        sitewide[key] = body
+    for name, query in (("get_lucky", '(recording:"get" OR artist:"get") AND (recording:"lucky" OR artist:"lucky")'),
+                        ("karma_police", '(recording:"karma" OR artist:"karma") AND '
+                                         '(recording:"police" OR artist:"police")')):
+        body = mb("recording", {"query": query, "limit": 100})
+        body["recordings"] = [slim_recording(r) for r in body["recordings"]]
+        save(f"mb_search_recording_{name}", body)
+        ids = [r["id"] for r in body["recordings"]]
+        ids += [x["recording_mbid"] for x in sitewide["recordings"]["payload"]["recordings"] if x.get("recording_mbid")]
+        save(f"lb_popularity_recording_{name}", fetch(f"{LB}/popularity/recording",
+                                                      {"recording_mbids": list(dict.fromkeys(ids))}))
+    body = mb("release-group", {"query": '(releasegroup:"blackstar" OR alias:"blackstar" OR release:"blackstar" '
+                                         'OR artist:"blackstar")', "limit": 100})
+    body["release-groups"] = [slim_release_group(r) for r in body["release-groups"]]
+    save("mb_search_release_group_blackstar", body)
+    save("lb_popularity_release_group_blackstar", fetch(f"{LB}/popularity/release-group", {
+        "release_group_mbids": [r["id"] for r in body["release-groups"]]}))
+    body = mb("artist", {"query": "kino", "limit": 25})
+    for a in body["artists"]:
+        a["aliases"] = [{k: x.get(k) for k in ("name", "sort-name")} for x in a.get("aliases") or []][:10]
+        a.pop("tags", None)
+    save("mb_search_artist_kino", body)
+    save("lb_popularity_artist_kino", fetch(f"{LB}/popularity/artist", {
+        "artist_mbids": [a["id"] for a in body["artists"]]}))
+
+
+GROUPS = {"base": base, "album": album, "ranking": ranking}
+
 if __name__ == "__main__":
-    main()
+    for group in sys.argv[1:] or GROUPS:
+        GROUPS[group]()
