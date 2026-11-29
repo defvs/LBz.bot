@@ -445,9 +445,10 @@ class RecentList:
         if playing is not None:
             mapped = await _quiet(map_track(self.services, playing.track, token=invoker_token, hint=hint), None)
             self.playing = replace(playing, track=mapped.track) if mapped else playing
-        top = self.playing or newest
-        if top is not None:
-            self.cover = await _quiet(art.resolve_cover_of(self.services.http, top.track), None)
+        # cover of the top entry; an unmapped playing-now track falls back to the newest submitted listen
+        for listen in (self.playing, newest):
+            if listen is not None and self.cover is None:
+                self.cover = await _quiet(art.resolve_cover_of(self.services.http, listen.track), None)
 
     async def entries(self, index: int) -> list[Listen]:
         lo, hi = index * RECENT_PAGE_SIZE, (index + 1) * RECENT_PAGE_SIZE

@@ -371,6 +371,9 @@ async def test_recent_with_playing_now_from_fixtures() -> None:
     recent = await stats.render_recent(svc, "maladju")
     # 14 recorded listens (trimmed fixture, so the history ends there) + the playing-now track
     assert recent.exhausted and recent.available == 15 and recent.page_count == 3
+    # the playing-now track has no MBIDs: the thumbnail is the newest submitted listen's cover
+    vla = fixture("maladju_listens")["body"]["payload"]["listens"][0]["track_metadata"]["mbid_mapping"]
+    assert recent.cover is not None and vla["caa_release_mbid"] in recent.cover.thumb_url
     embed = await recent.render(0)
     blocks = embed.description.split("\n")
     # playing-now track has no MBIDs: every part links to an LB search
