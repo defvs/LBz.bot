@@ -6,6 +6,9 @@ import os
 from dataclasses import dataclass, field
 
 
+LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
+
+
 class ConfigError(Exception):
     """Raised when required configuration is missing or invalid."""
 
@@ -38,12 +41,15 @@ class Config:
             guild = int(guild_raw) if guild_raw else None
         except ValueError:
             raise ConfigError(f"STYLUS_DEV_GUILD_ID must be a numeric guild id, got {guild_raw!r}") from None
+        level = (env.get("STYLUS_LOG_LEVEL", "").strip() or "INFO").upper()
+        if level not in LOG_LEVELS:
+            raise ConfigError(f"STYLUS_LOG_LEVEL must be one of {', '.join(LOG_LEVELS)}, got {level!r}")
         return cls(
             discord_token=env["DISCORD_TOKEN"].strip(),
             secret_key=secret,
             db_path=env.get("STYLUS_DB_PATH", "").strip() or "./stylus.db",
             dev_guild_id=guild,
-            log_level=(env.get("STYLUS_LOG_LEVEL", "").strip() or "INFO").upper(),
+            log_level=level,
             contact=env.get("STYLUS_CONTACT", "").strip() or None,
             force_ipv4=env.get("STYLUS_FORCE_IPV4", "").strip().lower() in ("1", "true", "yes"),
         )

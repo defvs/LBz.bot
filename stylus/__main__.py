@@ -8,6 +8,19 @@ import sys
 from stylus.config import Config, ConfigError
 
 
+# discord.py logs every gateway event and HTTP payload at DEBUG, /login's modal (the LB token) included:
+# these loggers never go below INFO, whatever STYLUS_LOG_LEVEL says.
+QUIET_LOGGERS = ("discord",)
+
+
+def configure_logging(level: str) -> None:
+    logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger().setLevel(level)
+    floor = max(logging.INFO, logging.getLevelNamesMapping()[level])
+    for name in QUIET_LOGGERS:
+        logging.getLogger(name).setLevel(floor)
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "genkey":
@@ -21,10 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"stylus: {exc}", file=sys.stderr)
         return 2
 
-    logging.basicConfig(
-        level=config.log_level,
-        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-    )
+    configure_logging(config.log_level)
     from stylus.bot import run
 
     run(config)
