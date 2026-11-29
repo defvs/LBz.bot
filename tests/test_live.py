@@ -21,7 +21,7 @@ async def live():
 async def test_lb_rob(live):
     data = await fetch_now_playing(live, "rob")
     e = build_now_playing_embed(data)
-    assert e.title and " - " in e.title and e.author.url == "https://listenbrainz.org/user/rob/"
+    assert e.title is None and e.description.startswith("**[") and e.author.url == "https://listenbrainz.org/user/rob/"
     assert data.total_listens and data.total_listens > 100_000
 
 
