@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-import hashlib
-import json
+import asyncio
 import logging
 import pkgutil
+import signal
+from collections.abc import Iterable
+from typing import Any
 
 import discord
 from discord import app_commands
@@ -50,6 +52,43 @@ def _command_name(interaction: discord.Interaction) -> str:
     return interaction.command.qualified_name if interaction.command else "?"
 
 
+DEV_GUILD_KEY = "dev_guild_id"  # the guild the commands were last copied to
+
+
+def _option_signature(o: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "name": o.get("name"), "type": o.get("type"), "description": o.get("description") or "",
+        "required": bool(o.get("required")), "autocomplete": bool(o.get("autocomplete")),
+        "choices": [(c.get("name"), c.get("value")) for c in o.get("choices") or []],
+        "channel_types": sorted(o.get("channel_types") or []),
+        **{k: o.get(k) for k in ("min_value", "max_value", "min_length", "max_length")},
+        "name_localizations": o.get("name_localizations") or {},
+        "description_localizations": o.get("description_localizations") or {},
+        "options": [_option_signature(x) for x in o.get("options") or []],
+    }
+
+
+def command_signature(d: dict[str, Any]) -> dict[str, Any]:
+    """The parts of a command payload Discord stores, with its defaults filled in, comparable between
+    our tree's payload and a command fetched from Discord."""
+    perms = d.get("default_member_permissions")
+    return {
+        **_option_signature(d),
+        "type": d.get("type") or 1,
+        "nsfw": bool(d.get("nsfw")),
+        "default_member_permissions": str(perms) if perms is not None else None,
+        "contexts": sorted(d.get("contexts") or []),
+        "integration_types": sorted(d.get("integration_types") or []),
+    }
+
+
+def same_commands(local: Iterable[Any], remote: Iterable[dict[str, Any]], tree: app_commands.CommandTree) -> bool:
+    """Our tree's commands against the raw payloads Discord has registered."""
+    want = sorted((command_signature(c.to_dict(tree)) for c in local), key=lambda x: (x["type"], x["name"]))
+    have = sorted((command_signature(c) for c in remote), key=lambda x: (x["type"], x["name"]))
+    return want == have
+
+
 def cog_modules() -> list[str]:
     return sorted(f"stylus.cogs.{m.name}" for m in pkgutil.iter_modules(stylus.cogs.__path__) if not m.name.startswith("_"))
 
@@ -88,23 +127,42 @@ class StylusBot(commands.Bot):
             log.info("loaded %s", module)
         await self.sync_commands()
 
+    async def registered_commands(self, guild: discord.abc.Snowflake | None = None) -> list[dict[str, Any]]:
+        """The commands Discord has for us, as raw payloads (what `tree.fetch_commands` parses: its parsed
+        `contexts` lose the private-channel value, so the raw form is compared)."""
+        assert self.application_id is not None
+        if guild is None:
+            return list(await self.http.get_global_commands(self.application_id))
+        return list(await self.http.get_guild_commands(self.application_id, guild.id))
+
     async def sync_commands(self, *, force: bool = False) -> None:
-        """Sync only when the command definitions changed (Discord limits command creates per day)."""
-        payload = [c.to_dict(self.tree) for c in self.tree.get_commands()]
-        digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        """Sync only when Discord's registered commands differ from ours (Discord limits command creates per
+        day). Compares against what Discord has, not a local note, so a failed or foreign sync is repaired."""
+        if force or not same_commands(self.tree.get_commands(), await self.registered_commands(), self.tree):
+            synced = await self.tree.sync()
+            log.info("synced %d global commands", len(synced))
+        else:
+            log.info("global commands unchanged, not syncing")
         guild_id = self.config.dev_guild_id
-        key = f"commands_hash:{guild_id or 'global'}"
-        if not force and await self.db.get_meta(key) == digest:
-            log.info("commands unchanged, not syncing")
-            return
-        synced = await self.tree.sync()
-        log.info("synced %d global commands", len(synced))
+        previous = await self.db.get_meta(DEV_GUILD_KEY)
+        if previous and previous != str(guild_id or ""):
+            # the dev guild was unset or changed: remove the copies left in the old one
+            old = discord.Object(id=int(previous))
+            self.tree.clear_commands(guild=old)
+            try:
+                await self.tree.sync(guild=old)
+                log.info("cleared commands from former dev guild %s", previous)
+            except discord.HTTPException as exc:
+                log.warning("could not clear commands from former dev guild %s: %s", previous, exc)
+            await self.db.set_meta(DEV_GUILD_KEY, "")
         if guild_id:
             guild = discord.Object(id=guild_id)
             self.tree.copy_global_to(guild=guild)
-            synced = await self.tree.sync(guild=guild)
-            log.info("synced %d commands to dev guild %s", len(synced), guild_id)
-        await self.db.set_meta(key, digest)
+            remote = await self.registered_commands(guild)
+            if force or not same_commands(self.tree.get_commands(guild=guild), remote, self.tree):
+                synced = await self.tree.sync(guild=guild)
+                log.info("synced %d commands to dev guild %s", len(synced), guild_id)
+            await self.db.set_meta(DEV_GUILD_KEY, str(guild_id))
 
     async def on_ready(self) -> None:
         log.info("ready as %s (%s)", self.user, self.user.id if self.user else "?")
@@ -116,5 +174,29 @@ class StylusBot(commands.Bot):
 
 
 def run(config: Config) -> None:
+    asyncio.run(serve(config))
+
+
+async def serve(config: Config) -> None:
+    """Run until the gateway closes; SIGTERM / SIGINT close the bot cleanly (sessions, database)."""
     bot = StylusBot(config)
-    bot.run(config.discord_token, log_handler=None)
+    install_stop_signals(bot)
+    async with bot:
+        await bot.start(config.discord_token)
+
+
+def install_stop_signals(bot: commands.Bot, signals: tuple[int, ...] = (signal.SIGTERM, signal.SIGINT)) -> None:
+    loop = asyncio.get_running_loop()
+    closing: list[asyncio.Task[None]] = []  # keep a reference so the task is not collected
+
+    def stop(signum: int) -> None:
+        if closing:
+            return
+        log.info("received %s, shutting down", signal.Signals(signum).name)
+        closing.append(loop.create_task(bot.close()))
+
+    for sig in signals:
+        try:
+            loop.add_signal_handler(sig, stop, sig)
+        except (NotImplementedError, RuntimeError):  # not on this platform / not the main thread
+            log.debug("cannot handle signal %s", sig)
