@@ -9,6 +9,7 @@ import sys
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
+from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, Literal
 
 import discord
@@ -35,6 +36,7 @@ log = logging.getLogger(__name__)
 
 CardKind = Literal["track", "album", "artist"]
 SEARCH_LIMIT = 25  # MB results fetched per search (one request)
+TRACK_SEARCH_LIMIT = 50  # recordings: covers, remixes and DJ edits crowd out the original otherwise
 MENU_SIZE = 10  # matches offered in the select menu
 TOP_N = 5  # top tracks / top listeners per card
 TAGS_N = 5
@@ -199,7 +201,10 @@ def group_recordings(recs: Sequence[MBRecording], query: str, lib: Library | Non
     def key(item: tuple[tuple[str, str], Candidate]) -> tuple[Any, ...]:
         k, cand = item
         entry = lib.find(cand.mbid, cand.artist, cand.title) if lib else None
-        return (*match_rank(qw, cand.artist, cand.title), -(entry.listen_count if entry else 0), order[k])
+        # releases the track is on: the well-known song is on many, a mis-credited cover on one
+        releases = sum(len(m.raw.get("releases") or ()) for m in cand.members)
+        return (*match_rank(qw, cand.artist, cand.title), -(entry.listen_count if entry else 0), -releases,
+                order[k])
 
     return [c for _, c in sorted(groups.items(), key=key)]
 
@@ -246,11 +251,12 @@ async def search(services: Services, kind: CardKind, query: str, lib: Library | 
         return rank_artists(found, lib)
 
     entity, field_ = ("recording", "recording") if kind == "track" else ("release-group", "releasegroup")
+    limit = TRACK_SEARCH_LIMIT if kind == "track" else SEARCH_LIMIT
     artist, title = split_query(query)
     found: list[Any] = []
     if artist:
         found = await mb.search_raw(
-            entity, f'{field_}:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"', limit=SEARCH_LIMIT)
+            entity, f'{field_}:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"', limit=limit)
         if not found and kind == "track":
             hit = await _quiet(services.lb.labs_lookup(artist, title), None)
             if hit is not None and hit.recording_mbid:
@@ -258,7 +264,7 @@ async def search(services: Services, kind: CardKind, query: str, lib: Library | 
                                   resolved=True)]
     if not found:
         q = cross_field_query((field_, "artist"), query)
-        found = await mb.search_raw(entity, q, limit=SEARCH_LIMIT) if q else []
+        found = await mb.search_raw(entity, q, limit=limit) if q else []
     if kind == "track":
         return group_recordings(found, query, lib)
     return rank_release_groups(found, query, lib)
@@ -301,11 +307,14 @@ class UserCount:
 
 @dataclass(frozen=True, slots=True)
 class TopTrack:
-    credits: tuple[ArtistCredit, ...]
-    artist: str
+    """One line of a top-tracks list (field names are the ones `embeds.linked_track` reads)."""
+
+    artists: tuple[ArtistCredit, ...]
+    artist_name: str
     title: str
-    mbid: str | None
+    recording_mbid: str | None
     listens: int
+    artist_mbids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -465,7 +474,8 @@ class Cards:
                 rec = t.get("recording") or {}
                 credits = mb_credits(rec) or mb_credits(t)
                 out.append(TopTrack(credits, credit_text(credits), rec.get("title") or t.get("title") or "",
-                                    rec.get("id"), int(t.get("length") or rec.get("length") or 0)))
+                                    rec.get("id"), int(t.get("length") or rec.get("length") or 0),
+                                    tuple(c.mbid for c in credits if c.mbid)))
         return out
 
     async def _release_for(self, rg_mbid: str, cand: Candidate | None) -> str | None:
@@ -515,20 +525,24 @@ class Cards:
         top: tuple[TopTrack, ...] = ()
         top_global = needs_token = False
         if recs is not None and tracklist:
-            ids = {t.mbid for t in tracklist if t.mbid}
+            ids = {t.recording_mbid for t in tracklist if t.recording_mbid}
             titles = {norm(t.title) for t in tracklist}
             album_name = norm(title)
             mine = [r for r in recs.items
                     if (r.recording_mbid and r.recording_mbid in ids)
                     or (norm(r.title) in titles and norm(r.release_name) == album_name)]
-            top = tuple(TopTrack(r.artists, r.artist_name, r.title, r.recording_mbid, r.listen_count)
-                        for r in mine[:TOP_N])
+            top = tuple(TopTrack(r.artists, r.artist_name, r.title, r.recording_mbid, r.listen_count,
+                                 r.artist_mbids) for r in mine[:TOP_N])
         if not top and tracklist:
             if token:
-                pops = await _quiet(lb.recording_popularity([t.mbid for t in tracklist if t.mbid], token=token), {})
-                ranked = sorted((t for t in tracklist if t.mbid and (pops.get(t.mbid) or _NOPOP).total_listen_count),
-                                key=lambda t: -(pops[t.mbid or ""].total_listen_count or 0))
-                top = tuple(replace(t, listens=pops[t.mbid or ""].total_listen_count or 0) for t in ranked[:TOP_N])
+                ids_ = [t.recording_mbid for t in tracklist if t.recording_mbid]
+                pops = await _quiet(lb.recording_popularity(ids_, token=token), {})
+
+                def listens(t: TopTrack) -> int:
+                    return (pops.get(t.recording_mbid or "") or _NOPOP).total_listen_count or 0
+
+                ranked = sorted((t for t in tracklist if listens(t)), key=lambda t: -listens(t))
+                top = tuple(replace(t, listens=listens(t)) for t in ranked[:TOP_N])
                 top_global = True
             else:
                 needs_token = True
@@ -572,13 +586,13 @@ class Cards:
         if recs is not None:
             mine = [r for r in recs.items if mbid in r.artist_mbids
                     or (not r.artist_mbids and norm(r.artist_name) == norm(name))]
-            top = tuple(TopTrack(r.artists, r.artist_name, r.title, r.recording_mbid, r.listen_count)
-                        for r in mine[:TOP_N])
+            top = tuple(TopTrack(r.artists, r.artist_name, r.title, r.recording_mbid, r.listen_count,
+                                 r.artist_mbids) for r in mine[:TOP_N])
         if not top:
             if token:
                 popular = await _quiet(lb.top_recordings_for_artist(mbid, token=token), [])
-                top = tuple(TopTrack((), p.artist_name, p.title, p.recording_mbid, p.total_listen_count)
-                            for p in popular[:TOP_N])
+                top = tuple(TopTrack((), p.artist_name, p.title, p.recording_mbid, p.total_listen_count,
+                                     p.artist_mbids) for p in popular[:TOP_N])
                 top_global = bool(top)
             else:
                 needs_token = True
@@ -627,7 +641,7 @@ async def candidate_for_listen(services: Services, kind: CardKind, track: Track)
         if track.recording_mbid:
             return Candidate("track", track.recording_mbid, track.artist_name, track.title, resolved=True)
         found = group_recordings(await mb.search_recordings(track.title, artist=track.artist_name,
-                                                            limit=SEARCH_LIMIT), label, None)
+                                                            limit=TRACK_SEARCH_LIMIT), label, None)
         if found:
             return found[0]
         raise UserError(f"No MusicBrainz match for {embeds.sanitize(label)}.")
@@ -677,16 +691,34 @@ def _date(ts: int | None) -> str | None:
     return datetime.fromtimestamp(ts, UTC).strftime("%Y-%m-%d") if ts else None
 
 
+def _ref(artist: str, credits: tuple[ArtistCredit, ...], **fields: Any) -> SimpleNamespace:
+    """An object for the `embeds.linked_*` helpers (they read these attribute names)."""
+    return SimpleNamespace(artist_name=artist, artists=credits, artist_mbids=tuple(c.mbid for c in credits if c.mbid),
+                           **fields)
+
+
 def track_heading(card: TrackCard) -> str:
-    return "**" + embeds.link(embeds.artist_title(card.artist, card.title), links.lb_track(card.mbid)) + "**"
+    """`**[Artist](artist) - [Title](track)**`."""
+    return embeds.linked_track(_ref(card.artist, card.credits, title=card.title, recording_mbid=card.mbid), bold=True)
 
 
-def album_line(artist: str, album: str, rg: str | None, release: str | None) -> str:
-    return embeds.link(embeds.artist_title(artist, album), links.album_url(artist, album, rg, release))
+def track_album_line(card: TrackCard) -> str:
+    """`[Album artist](artist) - [Album](album)`, linking the track's credited artists named in the album artist."""
+    album_artist = card.album_artist or card.artist
+    within = f" {norm(album_artist)} "
+    credits = tuple(c for c in card.credits if norm(c.name) and f" {norm(c.name)} " in within)
+    return embeds.linked_album(_ref(album_artist, credits,
+                                    release_name=card.album, release_group_mbid=card.release_group_mbid,
+                                    release_mbid=card.release_mbid))
+
+
+def album_heading(card: AlbumCard) -> str:
+    return embeds.linked_album(_ref(card.artist, card.credits, release_name=card.title,
+                                    release_group_mbid=card.mbid, release_mbid=None), bold=True)
 
 
 def track_line(t: TopTrack) -> str:
-    return embeds.link(embeds.artist_title(t.artist, t.title), links.track_url(t.artist, t.title, t.mbid))
+    return embeds.linked_track(t)
 
 
 def global_line(listens: int | None, users: int | None) -> str | None:
@@ -759,8 +791,7 @@ FEEDBACK_LABEL = {Feedback.LOVE: "Loved", Feedback.HATE: "Hated"}
 def build_track_embed(card: TrackCard, *, avatar_url: str | None = None) -> discord.Embed:
     head = [track_heading(card)]
     if card.album:
-        head.append(album_line(card.album_artist or card.artist, card.album, card.release_group_mbid,
-                               card.release_mbid))
+        head.append(track_album_line(card))
     facts = embeds.footer_text(duration(card.length_ms), f"Released {card.released}" if card.released else None)
     if facts:
         head.append(facts)
@@ -777,7 +808,7 @@ def build_track_embed(card: TrackCard, *, avatar_url: str | None = None) -> disc
 
 
 def build_album_embed(card: AlbumCard, *, avatar_url: str | None = None) -> discord.Embed:
-    head = ["**" + album_line(card.artist, card.title, card.mbid, None) + "**"]
+    head = [album_heading(card)]
     tracks = embeds.plural(card.track_count, "track") if card.track_count else None
     facts = embeds.footer_text(" + ".join(card.types) or None,
                                f"Released {card.released}" if card.released else None, tracks,
