@@ -181,6 +181,15 @@ class MusicBrainzClient:
         data = await self._get("/recording", {"query": q, "limit": limit}, TTL_SEARCH)
         return [MBRecording.parse(r) for r in (data or {}).get("recordings") or []]
 
+    async def search_raw(self, entity: str, query: str, *, limit: int = 25) -> list[Any]:
+        """Search with a ready-made Lucene `query`; `entity` is artist, release-group or recording."""
+        parsers: dict[str, tuple[str, Any]] = {"artist": ("artists", MBArtist.parse),
+                                               "release-group": ("release-groups", MBReleaseGroup.parse),
+                                               "recording": ("recordings", MBRecording.parse)}
+        key, parse = parsers[entity]
+        data = await self._get(f"/{entity}", {"query": query, "limit": limit}, TTL_SEARCH)
+        return [parse(x) for x in (data or {}).get(key) or [] if x.get("id")]
+
     # --- lookups ---
 
     async def artist(self, mbid: str, *, inc: str = "genres") -> MBArtist:

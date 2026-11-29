@@ -154,6 +154,9 @@ DEFAULT_HOST_POLICIES: dict[str, HostPolicy] = {
     "musicbrainz.org": HostPolicy(min_interval=1.0, concurrency=2),
     "listenbrainz.org": HostPolicy(window_max=24, window_secs=10.0, concurrency=4),
     "coverartarchive.org": HostPolicy(window_max=20, window_secs=10.0, concurrency=4),
+    # Wikimedia asks API clients to keep requests serial-ish (artist images: Wikidata P18 -> Commons)
+    "wikidata.org": HostPolicy(concurrency=2),
+    "wikimedia.org": HostPolicy(concurrency=2),
 }
 CONNECTION_BACKOFF = (2.0, 5.0)  # seconds to pause a host after a connection error / reset
 CONNECTION_COOLDOWN = 15.0  # pause after the last retry failed
