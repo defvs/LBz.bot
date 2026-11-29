@@ -50,16 +50,19 @@ class OwnerView(discord.ui.View):
 
 
 PageRenderer = Callable[[int], Awaitable[discord.Embed] | discord.Embed]
+PageCount = int | Callable[[], int]  # a callable is re-read after each render (lists that learn their length)
 
 
 class Paginator(OwnerView):
     """First / previous / counter / next / last buttons. `render(index)` returns the embed of a page
-    (sync or async; may fetch lazily). Buttons are left out when there is one page."""
+    (sync or async; may fetch lazily). Buttons are left out when there is one page. `page_count` may be a
+    callable, read again after every render."""
 
-    def __init__(self, owner_id: int, page_count: int, render: PageRenderer, *, start: int = 0,
+    def __init__(self, owner_id: int, page_count: PageCount, render: PageRenderer, *, start: int = 0,
                  timeout: float = 180.0, extra_items: Sequence[discord.ui.Item[Any]] = ()) -> None:
         super().__init__(owner_id, timeout=timeout)
-        self.page_count = max(1, page_count)
+        self._count = page_count
+        self.page_count = self._read_count()
         self.index = min(max(0, start), self.page_count - 1)
         self._render = render
         if self.page_count <= 1:
@@ -69,9 +72,13 @@ class Paginator(OwnerView):
             self.add_item(item)
         self._sync_buttons()
 
+    def _read_count(self) -> int:
+        return max(1, self._count() if callable(self._count) else self._count)
+
     async def render(self, index: int) -> discord.Embed:
         result = self._render(index)
         embed = await result if isinstance(result, Awaitable) else result
+        self.page_count = self._read_count()
         return embeds.fit(embed)
 
     def _sync_buttons(self) -> None:
@@ -87,6 +94,7 @@ class Paginator(OwnerView):
     async def send(self, interaction: discord.Interaction, *, ephemeral: bool = False) -> None:
         """Send page `index` as the response to a (possibly deferred) command interaction."""
         embed = await self.render(self.index)
+        self._sync_buttons()
         view: discord.ui.View | None = self if self.children else None
         self.interaction = interaction
         if interaction.response.is_done():
@@ -97,10 +105,15 @@ class Paginator(OwnerView):
             self.stop()
 
     async def _go(self, interaction: discord.Interaction, index: int) -> None:
-        self.index = min(max(0, index), self.page_count - 1)
-        self._sync_buttons()
+        """Render the page first: if that fails, the shown page, counter and buttons stay as they were."""
         await interaction.response.defer()
-        embed = await self.render(self.index)
+        index = min(max(0, index), self.page_count - 1)
+        embed = await self.render(index)
+        if index > self.page_count - 1:  # the list turned out shorter than counted: show its last page
+            index = self.page_count - 1
+            embed = await self.render(index)
+        self.index = index
+        self._sync_buttons()
         await interaction.edit_original_response(embed=embed, view=self)
 
     @discord.ui.button(label="≪", style=discord.ButtonStyle.secondary)

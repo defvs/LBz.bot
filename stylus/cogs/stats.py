@@ -527,7 +527,8 @@ class Stats(commands.Cog):
         target = await accounts.resolve_target(self.bot.db, interaction.user, user, username)
         recent = await render_recent(self.bot.services, target.username, avatar_url=target.avatar_url,
                                      invoker_token=target.invoker_token)
-        await views.Paginator(interaction.user.id, recent.page_count, recent.render).send(interaction)
+        # the page count grows or shrinks as older listens are fetched: the paginator re-reads it
+        await views.Paginator(interaction.user.id, lambda: recent.page_count, recent.render).send(interaction)
 
 
 async def setup(bot: StylusBot) -> None:
@@ -558,7 +559,7 @@ def register_renders(register: Any) -> None:
     async def run_recent(services: Services, args: Namespace) -> tuple[discord.Embed, discord.ui.View | None]:
         recent = await render_recent(services, args.username, invoker_token=args.invoker_token)
         index = min(max(0, args.page - 1), recent.page_count - 1)
-        view = views.Paginator(0, recent.page_count, recent.render, start=index)
+        view = views.Paginator(0, lambda: recent.page_count, recent.render, start=index)
         return await view.render(index), view if view.has_pages else None
 
     register("topartists", "Top artists (/topartists)", top_args, top_runner("artists"))
