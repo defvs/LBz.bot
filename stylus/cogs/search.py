@@ -972,8 +972,14 @@ def suggestions(lib: Library | None, current: str, limit: int = 25) -> list[app_
 class SearchCog(commands.Cog):
     def __init__(self, bot: StylusBot) -> None:
         self.bot = bot
-        self.cards = Cards(bot.services)
+        self._cards: Cards | None = None
         self._warming: dict[str, asyncio.Task[Any]] = {}
+
+    @property
+    def cards(self) -> Cards:
+        if self._cards is None:  # created on first use (the cog also loads into bare bots for /help)
+            self._cards = Cards(self.bot.services)
+        return self._cards
 
     async def _run(self, interaction: discord.Interaction, kind: CardKind, query: str | None,
                    user: discord.User | None, username: str | None) -> None:
