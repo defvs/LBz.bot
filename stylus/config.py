@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 class ConfigError(Exception):
@@ -12,12 +12,16 @@ class ConfigError(Exception):
 
 @dataclass(frozen=True, slots=True)
 class Config:
-    discord_token: str
-    secret_key: str
+    """Secrets are excluded from repr so a logged Config never leaks them."""
+
+    discord_token: str = field(repr=False)
+    secret_key: str = field(repr=False)
     db_path: str = "./stylus.db"
     dev_guild_id: int | None = None
     log_level: str = "INFO"
     contact: str | None = None
+    lb_token: str | None = field(default=None, repr=False)  # optional bot-level LB token for endpoints LB serves only with auth
+    force_ipv4: bool = False
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> Config:
@@ -42,6 +46,8 @@ class Config:
             dev_guild_id=guild,
             log_level=(env.get("STYLUS_LOG_LEVEL", "").strip() or "INFO").upper(),
             contact=env.get("STYLUS_CONTACT", "").strip() or None,
+            lb_token=env.get("STYLUS_LB_TOKEN", "").strip() or None,
+            force_ipv4=env.get("STYLUS_FORCE_IPV4", "").strip().lower() in ("1", "true", "yes"),
         )
 
 
