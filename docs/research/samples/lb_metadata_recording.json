@@ -1,0 +1,99 @@
+{
+  "6f789fb3-80cd-4871-9d0b-622f03c9bf73": {
+    "artist": {
+      "artist_credit_id": 140149,
+      "artists": [
+        {
+          "area": "Sweden",
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "begin_year": 1996,
+          "join_phrase": "",
+          "name": "Carbon Based Lifeforms",
+          "rels": {
+            "free streaming": "https://www.deezer.com/artist/431316",
+            "official homepage": "http://www.carbonbasedlifeforms.net/",
+            "purchase for download": "https://www.beatport.com/artist/carbon-based-lifeforms/13695",
+            "social network": "https://www.instagram.com/cblofficial/",
+            "streaming": "https://tidal.com/artist/3853899",
+            "wikidata": "https://www.wikidata.org/wiki/Q2556934",
+            "youtube": "https://www.youtube.com/channel/UCu8ii0rMmMqxUse8pxMMKJg"
+          },
+          "type": "Group"
+        }
+      ],
+      "name": "Carbon Based Lifeforms"
+    },
+    "recording": {
+      "first_release_date": "2011-07-23",
+      "isrcs": [
+        "SEYOK1605767"
+      ],
+      "length": 3601000,
+      "name": "VLA",
+      "rels": [],
+      "url_rels": [
+        {
+          "type": "free streaming",
+          "url": "https://www.deezer.com/track/858566232"
+        },
+        {
+          "type": "free streaming",
+          "url": "https://carbonbasedlifeforms.bandcamp.com/track/vla-2"
+        },
+        {
+          "type": "purchase for download",
+          "url": "https://carbonbasedlifeforms.bandcamp.com/track/vla-2"
+        }
+      ]
+    },
+    "release": {
+      "album_artist_name": "Carbon Based Lifeforms",
+      "caa_id": 36298832043,
+      "caa_release_mbid": "aba3c66f-713a-4415-93b1-69522dac16b3",
+      "mbid": "e8f2ee71-9be7-4ef1-a411-e11d83bd7ee3",
+      "name": "VLA",
+      "release_group_mbid": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+      "year": 2011
+    },
+    "tag": {
+      "artist": [
+        {
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "count": 1,
+          "genre_mbid": "2afc2320-384f-43a4-a71e-1b763c485045",
+          "tag": "trance"
+        },
+        {
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "count": 1,
+          "genre_mbid": "b3cccf71-e843-4546-87fa-728055ba3147",
+          "tag": "psytrance"
+        },
+        {
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "count": 10,
+          "genre_mbid": "608b0471-7531-4854-a348-e698c69cb699",
+          "tag": "ambient"
+        }
+      ],
+      "recording": [],
+      "release_group": [
+        {
+          "count": 1,
+          "genre_mbid": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "tag": "electronic"
+        },
+        {
+          "count": 2,
+          "genre_mbid": "608b0471-7531-4854-a348-e698c69cb699",
+          "tag": "ambient"
+        },
+        {
+          "count": 2,
+          "genre_mbid": "75c5866f-0212-4c02-9650-de475dda157e",
+          "tag": "drone"
+        }
+      ]
+    }
+  }
+}

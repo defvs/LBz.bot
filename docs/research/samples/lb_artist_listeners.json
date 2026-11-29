@@ -1,0 +1,26 @@
+{
+  "payload": {
+    "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+    "artist_name": "Carbon Based Lifeforms",
+    "from_ts": 1009843200,
+    "last_updated": 1792921629,
+    "listeners": [
+      {
+        "listen_count": 8849,
+        "user_name": "macned"
+      },
+      {
+        "listen_count": 8521,
+        "user_name": "liDEL"
+      },
+      {
+        "listen_count": 7066,
+        "user_name": "KryptoN"
+      }
+    ],
+    "range": "all_time",
+    "to_ts": 1792889532,
+    "total_listen_count": 354385,
+    "total_user_count": 4633
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "created": "2026-11-29T10:48:13.733Z",
+  "count": 1,
+  "offset": 0,
+  "release-groups": [
+    {
+      "id": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "score": 100,
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "artist-credit-id": "a3c50e3a-591c-3c46-834b-7de88e71ffa6",
+      "count": 3,
+      "title": "VLA",
+      "first-release-date": "2011-07-23",
+      "primary-type": "Album",
+      "artist-credit": [
+        {
+          "name": "Carbon Based Lifeforms",
+          "artist": {
+            "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+            "name": "Carbon Based Lifeforms",
+            "sort-name": "Carbon Based Lifeforms",
+            "disambiguation": "Swedish ambient duo",
+            "aliases": [
+              {
+                "sort-name": "CBL",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                "name": "CBL",
+                "locale": null,
+                "type": "Artist name",
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Carbon Based Lifeform",
+                "name": "Carbon Based Lifeform",
+                "locale": null,
+                "type": null,
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              }
+            ]
+          }
+        }
+      ],
+      "releases": [
+        {
+          "id": "aba3c66f-713a-4415-93b1-69522dac16b3",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "VLA",
+          "status": "Official"
+        },
+        {
+          "id": "76f50b7a-abf5-4125-afc7-65bb813e7144",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "VLA",
+          "status": "Official"
+        },
+        {
+          "id": "e8f2ee71-9be7-4ef1-a411-e11d83bd7ee3",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "title": "VLA",
+          "status": "Official"
+        }
+      ],
+      "tags": [
+        {
+          "count": 1,
+          "name": "electronic"
+        },
+        {
+          "count": 2,
+          "name": "ambient"
+        },
+        {
+          "count": 2,
+          "name": "drone"
+        }
+      ]
+    }
+  ]
+}

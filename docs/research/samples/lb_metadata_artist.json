@@ -1,0 +1,19 @@
+[
+  {
+    "area": "Sweden",
+    "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+    "begin_year": 1996,
+    "mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+    "name": "Carbon Based Lifeforms",
+    "rels": {
+      "free streaming": "https://www.deezer.com/artist/431316",
+      "official homepage": "http://www.carbonbasedlifeforms.net/",
+      "purchase for download": "https://www.beatport.com/artist/carbon-based-lifeforms/13695",
+      "social network": "https://www.instagram.com/cblofficial/",
+      "streaming": "https://tidal.com/artist/3853899",
+      "wikidata": "https://www.wikidata.org/wiki/Q2556934",
+      "youtube": "https://www.youtube.com/channel/UCu8ii0rMmMqxUse8pxMMKJg"
+    },
+    "type": "Group"
+  }
+]

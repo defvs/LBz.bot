@@ -1,0 +1,68 @@
+{
+  "payload": {
+    "count": 3,
+    "from_ts": 1793491200,
+    "last_updated": 1795887212,
+    "offset": 0,
+    "range": "this_month",
+    "releases": [
+      {
+        "artist_mbids": [
+          "42689657-cbec-4f66-a9ed-80f939ea23ed"
+        ],
+        "artist_name": "Morphine",
+        "artists": [
+          {
+            "artist_credit_name": "Morphine",
+            "artist_mbid": "42689657-cbec-4f66-a9ed-80f939ea23ed",
+            "join_phrase": ""
+          }
+        ],
+        "caa_id": 14670890955,
+        "caa_release_mbid": "c6f2297e-4083-439e-b141-f947de988576",
+        "listen_count": 18,
+        "release_mbid": "c6f2297e-4083-439e-b141-f947de988576",
+        "release_name": "Cure for Pain"
+      },
+      {
+        "artist_mbids": [
+          "bdff5a3e-09e8-43b7-98bd-1cb9dcf44e23"
+        ],
+        "artist_name": "NaraBara",
+        "artists": [
+          {
+            "artist_credit_name": "NaraBara",
+            "artist_mbid": "bdff5a3e-09e8-43b7-98bd-1cb9dcf44e23",
+            "join_phrase": ""
+          }
+        ],
+        "caa_id": 38058206396,
+        "caa_release_mbid": "9786f272-08aa-4721-a486-974ec76ec6bf",
+        "listen_count": 13,
+        "release_mbid": "9786f272-08aa-4721-a486-974ec76ec6bf",
+        "release_name": "Hamt Zamin Hümüs"
+      },
+      {
+        "artist_mbids": [
+          "5209d9e0-7368-4939-aaca-ddff451c5860"
+        ],
+        "artist_name": "Sons of Arrakis",
+        "artists": [
+          {
+            "artist_credit_name": "Sons of Arrakis",
+            "artist_mbid": "5209d9e0-7368-4939-aaca-ddff451c5860",
+            "join_phrase": ""
+          }
+        ],
+        "caa_id": 33054345078,
+        "caa_release_mbid": "9dce8437-a7bd-4789-b2ea-cc83106ae398",
+        "listen_count": 12,
+        "release_mbid": "6303b3c2-4c6a-47e9-a432-6346543ecae1",
+        "release_name": "Volume I"
+      }
+    ],
+    "to_ts": 1796083200,
+    "total_release_count": 152,
+    "user_id": "mr_monkey"
+  }
+}

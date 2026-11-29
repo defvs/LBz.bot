@@ -1,0 +1,35 @@
+{
+  "lb_404_unknown_user": {
+    "code": 404,
+    "error": "Cannot find user: nonexistent_user_xyz123"
+  },
+  "lb_400_bad_range": {
+    "code": 400,
+    "error": "Invalid range: bogus"
+  },
+  "lb_401_lookup_no_token": {
+    "code": 401,
+    "error": "You need to provide an Authorization header."
+  },
+  "lb_401_lookup_bad_token": {
+    "code": 401,
+    "error": "Invalid authorization token."
+  },
+  "lb_validate_token_invalid_HTTP200": {
+    "code": 200,
+    "message": "Token invalid.",
+    "valid": false
+  },
+  "lb_429": {
+    "code": 429,
+    "error": "You have exceeded your rate limit. See the X-RateLimit-* response headers for more information on your current rate limit."
+  },
+  "lb_400_bad_mbid": {
+    "code": 400,
+    "error": "not-a-uuid mbid format invalid."
+  },
+  "mb_503": {
+    "error": "The MusicBrainz web server is currently busy. Please try again later."
+  },
+  "lb_204_note": "HTTP 204 with EMPTY body is returned by /1/stats/artist/<unknown mbid>/listeners (and by user stats not yet computed)"
+}

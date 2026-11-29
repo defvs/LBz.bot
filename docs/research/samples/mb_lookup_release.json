@@ -1,0 +1,81 @@
+{
+  "country": "XW",
+  "quality": "normal",
+  "disambiguation": "",
+  "text-representation": {
+    "language": "eng",
+    "script": "Latn"
+  },
+  "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+  "cover-art-archive": {
+    "front": true,
+    "artwork": true,
+    "back": false,
+    "darkened": false,
+    "count": 1
+  },
+  "id": "e8f2ee71-9be7-4ef1-a411-e11d83bd7ee3",
+  "release-events": [
+    {
+      "date": "2011-07-23",
+      "area": {
+        "type": null,
+        "iso-3166-1-codes": [
+          "XW"
+        ],
+        "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+        "sort-name": "[Worldwide]",
+        "disambiguation": "",
+        "type-id": null,
+        "name": "[Worldwide]"
+      }
+    }
+  ],
+  "date": "2011-07-23",
+  "asin": null,
+  "packaging": "None",
+  "release-group": {
+    "title": "VLA",
+    "artist-credit": [
+      {
+        "joinphrase": "",
+        "name": "Carbon Based Lifeforms",
+        "artist": {
+          "type": "Group",
+          "disambiguation": "Swedish ambient duo",
+          "sort-name": "Carbon Based Lifeforms",
+          "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "country": "SE",
+          "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+          "name": "Carbon Based Lifeforms"
+        }
+      }
+    ],
+    "first-release-date": "2011-07-23",
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+    "secondary-types": [],
+    "disambiguation": "",
+    "id": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+    "primary-type": "Album",
+    "secondary-type-ids": []
+  },
+  "barcode": null,
+  "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+  "status": "Official",
+  "artist-credit": [
+    {
+      "artist": {
+        "type": "Group",
+        "name": "Carbon Based Lifeforms",
+        "sort-name": "Carbon Based Lifeforms",
+        "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+        "disambiguation": "Swedish ambient duo",
+        "country": "SE",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+      },
+      "name": "Carbon Based Lifeforms",
+      "joinphrase": ""
+    }
+  ],
+  "title": "VLA"
+}

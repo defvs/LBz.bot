@@ -1,0 +1,68 @@
+{
+  "payload": {
+    "count": 3,
+    "from_ts": 1793491200,
+    "last_updated": 1795890016,
+    "offset": 0,
+    "range": "this_month",
+    "release_groups": [
+      {
+        "artist_mbids": [
+          "42689657-cbec-4f66-a9ed-80f939ea23ed"
+        ],
+        "artist_name": "Morphine",
+        "artists": [
+          {
+            "artist_credit_name": "Morphine",
+            "artist_mbid": "42689657-cbec-4f66-a9ed-80f939ea23ed",
+            "join_phrase": ""
+          }
+        ],
+        "caa_id": 14670890955,
+        "caa_release_mbid": "c6f2297e-4083-439e-b141-f947de988576",
+        "listen_count": 18,
+        "release_group_mbid": "c27c4bc3-98da-33ea-ad7a-5a765ccf9580",
+        "release_group_name": "Cure for Pain"
+      },
+      {
+        "artist_mbids": [
+          "bdff5a3e-09e8-43b7-98bd-1cb9dcf44e23"
+        ],
+        "artist_name": "NaraBara",
+        "artists": [
+          {
+            "artist_credit_name": "NaraBara",
+            "artist_mbid": "bdff5a3e-09e8-43b7-98bd-1cb9dcf44e23",
+            "join_phrase": ""
+          }
+        ],
+        "caa_id": 38058206396,
+        "caa_release_mbid": "9786f272-08aa-4721-a486-974ec76ec6bf",
+        "listen_count": 13,
+        "release_group_mbid": "a7b796e3-e63f-4a39-a77d-291ec412fcad",
+        "release_group_name": "Hamt Zamin Hümüs"
+      },
+      {
+        "artist_mbids": [
+          "5209d9e0-7368-4939-aaca-ddff451c5860"
+        ],
+        "artist_name": "Sons of Arrakis",
+        "artists": [
+          {
+            "artist_credit_name": "Sons of Arrakis",
+            "artist_mbid": "5209d9e0-7368-4939-aaca-ddff451c5860",
+            "join_phrase": ""
+          }
+        ],
+        "caa_id": 33054345078,
+        "caa_release_mbid": "9dce8437-a7bd-4789-b2ea-cc83106ae398",
+        "listen_count": 12,
+        "release_group_mbid": "32828716-7755-40e2-a7f7-b4cc49722147",
+        "release_group_name": "Volume I"
+      }
+    ],
+    "to_ts": 1796083200,
+    "total_release_group_count": 155,
+    "user_id": "mr_monkey"
+  }
+}

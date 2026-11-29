@@ -1,0 +1,33 @@
+{
+  "payload": {
+    "count": 1,
+    "listens": [
+      {
+        "playing_now": true,
+        "track_metadata": {
+          "additional_info": {
+            "artist_names": [
+              "Weval"
+            ],
+            "duration": 279,
+            "music_service_name": "Plex",
+            "release_artist_name": "Various Artists",
+            "release_artist_names": [
+              "Various Artists"
+            ],
+            "release_mbid": "6c914864-df55-47c6-b9cc-27cd23c3da64",
+            "submission_client": "multi-scrobbler",
+            "submission_client_version": "0.16.4",
+            "track_mbid": "f096ad48-135a-4e08-b139-dddc87a7bb4d"
+          },
+          "artist_name": "Weval",
+          "release_name": "Afterhours 8",
+          "track_name": "Gimme Some"
+        },
+        "user_name": "mbunique"
+      }
+    ],
+    "playing_now": true,
+    "user_id": "mbunique"
+  }
+}

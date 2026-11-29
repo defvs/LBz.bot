@@ -1,0 +1,348 @@
+{
+  "created": "2026-11-29T10:48:15.138Z",
+  "count": 3,
+  "offset": 0,
+  "recordings": [
+    {
+      "id": "6f789fb3-80cd-4871-9d0b-622f03c9bf73",
+      "score": 100,
+      "artist-credit-id": "a3c50e3a-591c-3c46-834b-7de88e71ffa6",
+      "title": "VLA",
+      "length": 3601000,
+      "video": null,
+      "artist-credit": [
+        {
+          "name": "Carbon Based Lifeforms",
+          "artist": {
+            "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+            "name": "Carbon Based Lifeforms",
+            "sort-name": "Carbon Based Lifeforms",
+            "disambiguation": "Swedish ambient duo",
+            "aliases": [
+              {
+                "sort-name": "CBL",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                "name": "CBL",
+                "locale": null,
+                "type": "Artist name",
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Carbon Based Lifeform",
+                "name": "Carbon Based Lifeform",
+                "locale": null,
+                "type": null,
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              }
+            ]
+          }
+        }
+      ],
+      "first-release-date": "2011-07-23",
+      "releases": [
+        {
+          "id": "76f50b7a-abf5-4125-afc7-65bb813e7144",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "artist-credit-id": "a3c50e3a-591c-3c46-834b-7de88e71ffa6",
+          "count": 1,
+          "title": "VLA",
+          "status": "Official",
+          "artist-credit": [
+            {
+              "name": "Carbon Based Lifeforms",
+              "artist": {
+                "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+                "name": "Carbon Based Lifeforms",
+                "sort-name": "Carbon Based Lifeforms",
+                "disambiguation": "Swedish ambient duo"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+            "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "title": "VLA",
+            "primary-type": "Album"
+          },
+          "date": "2016-02-09",
+          "country": "XW",
+          "release-events": [
+            {
+              "date": "2016-02-09",
+              "area": {
+                "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                "name": "[Worldwide]",
+                "sort-name": "[Worldwide]",
+                "iso-3166-1-codes": [
+                  "XW"
+                ]
+              }
+            }
+          ],
+          "track-count": 1,
+          "media": [
+            {
+              "id": "a2ba2857-37ac-414e-b8c4-b93e3fe2b1aa",
+              "position": 1,
+              "format": "Digital Media",
+              "track": [
+                {
+                  "id": "1850074f-e036-42d3-8862-a1b0de060874",
+                  "number": "1",
+                  "title": "VLA",
+                  "length": 3601000
+                }
+              ],
+              "track-count": 1,
+              "track-offset": 0
+            }
+          ]
+        },
+        {
+          "id": "aba3c66f-713a-4415-93b1-69522dac16b3",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "artist-credit-id": "a3c50e3a-591c-3c46-834b-7de88e71ffa6",
+          "count": 1,
+          "title": "VLA",
+          "status": "Official",
+          "artist-credit": [
+            {
+              "name": "Carbon Based Lifeforms",
+              "artist": {
+                "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+                "name": "Carbon Based Lifeforms",
+                "sort-name": "Carbon Based Lifeforms",
+                "disambiguation": "Swedish ambient duo"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+            "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "title": "VLA",
+            "primary-type": "Album"
+          },
+          "date": "2011-07-23",
+          "country": "XW",
+          "release-events": [
+            {
+              "date": "2011-07-23",
+              "area": {
+                "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                "name": "[Worldwide]",
+                "sort-name": "[Worldwide]",
+                "iso-3166-1-codes": [
+                  "XW"
+                ]
+              }
+            }
+          ],
+          "track-count": 1,
+          "media": [
+            {
+              "id": "6940ed97-3de1-3569-9031-884fd8f34a96",
+              "position": 1,
+              "format": "Digital Media",
+              "track": [
+                {
+                  "id": "39a1e9f1-9286-4904-b55d-40f417037fe9",
+                  "number": "1",
+                  "title": "VLA",
+                  "length": 3601000
+                }
+              ],
+              "track-count": 1,
+              "track-offset": 0
+            }
+          ]
+        }
+      ],
+      "isrcs": [
+        "SEYOK1605767"
+      ]
+    },
+    {
+      "id": "e689061f-4f64-4274-a7ce-13f2ed80c950",
+      "score": 94,
+      "artist-credit-id": "a3c50e3a-591c-3c46-834b-7de88e71ffa6",
+      "title": "VLA (edit)",
+      "length": 601044,
+      "disambiguation": "24bit original master",
+      "video": null,
+      "artist-credit": [
+        {
+          "name": "Carbon Based Lifeforms",
+          "artist": {
+            "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+            "name": "Carbon Based Lifeforms",
+            "sort-name": "Carbon Based Lifeforms",
+            "disambiguation": "Swedish ambient duo",
+            "aliases": [
+              {
+                "sort-name": "CBL",
+                "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                "name": "CBL",
+                "locale": null,
+                "type": "Artist name",
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              },
+              {
+                "sort-name": "Carbon Based Lifeform",
+                "name": "Carbon Based Lifeform",
+                "locale": null,
+                "type": null,
+                "primary": null,
+                "begin-date": null,
+                "end-date": null
+              }
+            ]
+          }
+        }
+      ],
+      "first-release-date": "2011-07-23",
+      "releases": [
+        {
+          "id": "1cb13a75-342c-4e18-803b-a8fcc31509d6",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "artist-credit-id": "a3c50e3a-591c-3c46-834b-7de88e71ffa6",
+          "count": 1,
+          "title": "Twentythree",
+          "status": "Official",
+          "disambiguation": "white font cover",
+          "artist-credit": [
+            {
+              "name": "Carbon Based Lifeforms",
+              "artist": {
+                "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+                "name": "Carbon Based Lifeforms",
+                "sort-name": "Carbon Based Lifeforms",
+                "disambiguation": "Swedish ambient duo"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "05970089-c171-447c-959c-03b291daaa23",
+            "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "title": "Twentythree",
+            "primary-type": "Album"
+          },
+          "date": "2011-07-23",
+          "country": "XW",
+          "release-events": [
+            {
+              "date": "2011-07-23",
+              "area": {
+                "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                "name": "[Worldwide]",
+                "sort-name": "[Worldwide]",
+                "iso-3166-1-codes": [
+                  "XW"
+                ]
+              }
+            }
+          ],
+          "track-count": 8,
+          "media": [
+            {
+              "id": "4addbdd1-b1fa-41ba-91a9-82b5541f65d6",
+              "position": 1,
+              "format": "Digital Media",
+              "track": [
+                {
+                  "id": "38a19dad-8d0f-4502-b906-53ad64e4e666",
+                  "number": "6",
+                  "title": "VLA (edit)",
+                  "length": 601044
+                }
+              ],
+              "track-count": 8,
+              "track-offset": 5
+            }
+          ]
+        },
+        {
+          "id": "990b5e7b-91c5-499f-b0c5-db3ab5f02e02",
+          "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+          "artist-credit-id": "a3c50e3a-591c-3c46-834b-7de88e71ffa6",
+          "count": 1,
+          "title": "Twentythree",
+          "status": "Official",
+          "disambiguation": "black font cover",
+          "artist-credit": [
+            {
+              "name": "Carbon Based Lifeforms",
+              "artist": {
+                "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+                "name": "Carbon Based Lifeforms",
+                "sort-name": "Carbon Based Lifeforms",
+                "disambiguation": "Swedish ambient duo"
+              }
+            }
+          ],
+          "release-group": {
+            "id": "05970089-c171-447c-959c-03b291daaa23",
+            "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+            "title": "Twentythree",
+            "primary-type": "Album"
+          },
+          "date": "2015-06-16",
+          "country": "XW",
+          "release-events": [
+            {
+              "date": "2015-06-16",
+              "area": {
+                "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                "name": "[Worldwide]",
+                "sort-name": "[Worldwide]",
+                "iso-3166-1-codes": [
+                  "XW"
+                ]
+              }
+            }
+          ],
+          "track-count": 8,
+          "media": [
+            {
+              "id": "ca7e6945-f79a-3a5e-83e8-c29e4784d471",
+              "position": 1,
+              "format": "Digital Media",
+              "track": [
+                {
+                  "id": "b6536cf5-5e17-4060-b165-156a4c80cbfb",
+                  "number": "6",
+                  "title": "VLA (edit)",
+                  "length": 601044
+                }
+              ],
+              "track-count": 8,
+              "track-offset": 5
+            }
+          ]
+        }
+      ],
+      "isrcs": [
+        "SEYOK1518459"
+      ],
+      "tags": [
+        {
+          "count": 1,
+          "name": "drone"
+        },
+        {
+          "count": 1,
+          "name": "dark ambient"
+        }
+      ]
+    }
+  ]
+}

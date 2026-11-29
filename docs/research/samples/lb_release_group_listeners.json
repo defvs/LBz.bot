@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+    ],
+    "artist_name": "Carbon Based Lifeforms",
+    "caa_id": 2699401619,
+    "caa_release_mbid": "e8f2ee71-9be7-4ef1-a411-e11d83bd7ee3",
+    "from_ts": 1009843200,
+    "last_updated": 1792676011,
+    "listeners": [
+      {
+        "listen_count": 253,
+        "user_name": "Rokkyu"
+      },
+      {
+        "listen_count": 182,
+        "user_name": "carbonokabe"
+      },
+      {
+        "listen_count": 121,
+        "user_name": "stamina777"
+      }
+    ],
+    "range": "all_time",
+    "release_group_mbid": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+    "release_group_name": "VLA",
+    "to_ts": 1792627304,
+    "total_listen_count": 2006,
+    "total_user_count": 277
+  }
+}

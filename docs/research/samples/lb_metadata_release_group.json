@@ -1,0 +1,82 @@
+{
+  "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a": {
+    "artist": {
+      "artist_credit_id": 140149,
+      "artists": [
+        {
+          "area": "Sweden",
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "begin_year": 1996,
+          "join_phrase": "",
+          "name": "Carbon Based Lifeforms",
+          "rels": {
+            "free streaming": "https://www.deezer.com/artist/431316",
+            "official homepage": "http://www.carbonbasedlifeforms.net/",
+            "purchase for download": "https://www.beatport.com/artist/carbon-based-lifeforms/13695",
+            "social network": "https://www.instagram.com/cblofficial/",
+            "streaming": "https://tidal.com/artist/3853899",
+            "wikidata": "https://www.wikidata.org/wiki/Q2556934",
+            "youtube": "https://www.youtube.com/channel/UCu8ii0rMmMqxUse8pxMMKJg"
+          },
+          "type": "Group"
+        }
+      ],
+      "name": "Carbon Based Lifeforms"
+    },
+    "release": {
+      "caa_id": 36298832043,
+      "caa_release_mbid": "aba3c66f-713a-4415-93b1-69522dac16b3",
+      "date": "2011-07-23",
+      "name": "VLA",
+      "rels": [],
+      "type": "Album"
+    },
+    "release_group": {
+      "caa_id": 36298832043,
+      "caa_release_mbid": "aba3c66f-713a-4415-93b1-69522dac16b3",
+      "date": "2011-07-23",
+      "name": "VLA",
+      "rels": [],
+      "type": "Album"
+    },
+    "tag": {
+      "artist": [
+        {
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "count": 6,
+          "genre_mbid": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "tag": "electronic"
+        },
+        {
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "count": 3,
+          "genre_mbid": "cc38aba3-48ed-439a-83b9-f81a34a66598",
+          "tag": "downtempo"
+        },
+        {
+          "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+          "count": 10,
+          "genre_mbid": "608b0471-7531-4854-a348-e698c69cb699",
+          "tag": "ambient"
+        }
+      ],
+      "release_group": [
+        {
+          "count": 1,
+          "genre_mbid": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+          "tag": "electronic"
+        },
+        {
+          "count": 2,
+          "genre_mbid": "608b0471-7531-4854-a348-e698c69cb699",
+          "tag": "ambient"
+        },
+        {
+          "count": 2,
+          "genre_mbid": "75c5866f-0212-4c02-9650-de475dda157e",
+          "tag": "drone"
+        }
+      ]
+    }
+  }
+}

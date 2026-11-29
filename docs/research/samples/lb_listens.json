@@ -1,0 +1,108 @@
+{
+    "payload": {
+        "count": 2,
+        "latest_listen_ts": 1795947856,
+        "listens": [
+            {
+                "inserted_at": 1795948218,
+                "listened_at": 1795947856,
+                "recording_msid": "c3115155-f3d6-4018-99d6-353ef3d3070d",
+                "track_metadata": {
+                    "additional_info": {
+                        "duration_ms": 2700000,
+                        "submission_client": "Pano Scrobbler",
+                        "submission_client_version": "4.47"
+                    },
+                    "artist_name": "Carbon Based Lifeforms",
+                    "mbid_mapping": {
+                        "artist_mbids": [
+                            "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+                        ],
+                        "artists": [
+                            {
+                                "artist_credit_name": "Carbon Based Lifeforms",
+                                "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+                                "join_phrase": ""
+                            }
+                        ],
+                        "caa_id": 36298832043,
+                        "caa_release_mbid": "aba3c66f-713a-4415-93b1-69522dac16b3",
+                        "recording_mbid": "6f789fb3-80cd-4871-9d0b-622f03c9bf73",
+                        "recording_name": "VLA",
+                        "release_group_mbid": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+                        "release_mbid": "e8f2ee71-9be7-4ef1-a411-e11d83bd7ee3",
+                        "url_rels": [
+                            {
+                                "type": "free streaming",
+                                "url": "https://www.deezer.com/track/858566232"
+                            },
+                            {
+                                "type": "free streaming",
+                                "url": "https://carbonbasedlifeforms.bandcamp.com/track/vla-2"
+                            },
+                            {
+                                "type": "purchase for download",
+                                "url": "https://carbonbasedlifeforms.bandcamp.com/track/vla-2"
+                            },
+                            {
+                                "type": "free streaming",
+                                "url": "https://open.spotify.com/track/57jbW1sj9kmPq6IMTogJWu"
+                            },
+                            {
+                                "type": "purchase for download",
+                                "url": "https://music.apple.com/se/song/1496005526"
+                            },
+                            {
+                                "type": "streaming",
+                                "url": "https://music.apple.com/se/song/1496005526"
+                            },
+                            {
+                                "type": "streaming",
+                                "url": "https://tidal.com/track/128937823"
+                            }
+                        ]
+                    },
+                    "release_name": "Vla",
+                    "track_name": "Vla"
+                },
+                "user_name": "maladju"
+            },
+            {
+                "inserted_at": 1795756279,
+                "listened_at": 1795755961,
+                "recording_msid": "aed79369-583b-430d-97da-cda6260d7a60",
+                "track_metadata": {
+                    "additional_info": {
+                        "duration_ms": 422000,
+                        "submission_client": "Pano Scrobbler",
+                        "submission_client_version": "4.47"
+                    },
+                    "artist_name": "Mitch Murder",
+                    "mbid_mapping": {
+                        "artist_mbids": [
+                            "5a2b9dd6-b605-4f90-9b08-fa4f54e40330"
+                        ],
+                        "artists": [
+                            {
+                                "artist_credit_name": "Mitch Murder",
+                                "artist_mbid": "5a2b9dd6-b605-4f90-9b08-fa4f54e40330",
+                                "join_phrase": ""
+                            }
+                        ],
+                        "caa_id": 42031706028,
+                        "caa_release_mbid": "59b259fe-ffa7-44ba-9bf8-32168dc1c321",
+                        "recording_mbid": "72127245-21e8-4c9a-be6a-85b95c44552d",
+                        "recording_name": "Hurricane",
+                        "release_group_mbid": "7672fab8-341d-4b07-b9bb-7977aeb8fd1e",
+                        "release_mbid": "59b259fe-ffa7-44ba-9bf8-32168dc1c321"
+                    },
+                    "release_name": "Hurricane",
+                    "track_name": "Hurricane"
+                },
+                "user_name": "maladju"
+            }
+        ],
+        "oldest_listen_ts": 1164083079,
+        "user_id": "maladju"
+    }
+}

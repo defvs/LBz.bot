@@ -1,0 +1,115 @@
+{
+  "created": "2026-11-29T10:48:12.403Z",
+  "count": 16595,
+  "offset": 0,
+  "artists": [
+    {
+      "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+      "type": "Group",
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+      "score": 100,
+      "name": "Carbon Based Lifeforms",
+      "sort-name": "Carbon Based Lifeforms",
+      "country": "SE",
+      "area": {
+        "id": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+        "name": "Sweden",
+        "sort-name": "Sweden",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "begin-area": {
+        "id": "8f6c316e-9924-48ea-967b-16757dd82399",
+        "type": "City",
+        "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+        "name": "Gothenburg",
+        "sort-name": "Gothenburg",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "disambiguation": "Swedish ambient duo",
+      "isnis": [
+        "0000000092327246"
+      ],
+      "life-span": {
+        "begin": "1996",
+        "ended": null
+      },
+      "aliases": [
+        {
+          "sort-name": "CBL",
+          "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+          "name": "CBL",
+          "locale": null,
+          "type": "Artist name",
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        },
+        {
+          "sort-name": "Carbon Based Lifeform",
+          "name": "Carbon Based Lifeform",
+          "locale": null,
+          "type": null,
+          "primary": null,
+          "begin-date": null,
+          "end-date": null
+        }
+      ],
+      "tags": [
+        {
+          "count": 1,
+          "name": "trance"
+        },
+        {
+          "count": 6,
+          "name": "electronic"
+        },
+        {
+          "count": 3,
+          "name": "downtempo"
+        }
+      ]
+    },
+    {
+      "id": "50387e08-00de-44b1-862b-c924763f34f7",
+      "type": "Group",
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+      "score": 44,
+      "name": "Carbon Based",
+      "sort-name": "Carbon Based",
+      "country": "FI",
+      "area": {
+        "id": "6a264f94-6ff1-30b1-9a81-41f7bfabd616",
+        "type": "Country",
+        "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+        "name": "Finland",
+        "sort-name": "Finland",
+        "life-span": {
+          "ended": null
+        }
+      },
+      "disambiguation": "FINRG",
+      "life-span": {
+        "begin": "1996",
+        "ended": null
+      }
+    },
+    {
+      "id": "68f5d4fd-a3ea-4ef0-8b5e-b31220da764e",
+      "type": "Group",
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+      "score": 43,
+      "name": "Carbon Based",
+      "sort-name": "Carbon Based",
+      "disambiguation": "Team composed of Roc Chaliand and Christophe Clément.",
+      "life-span": {
+        "ended": null
+      }
+    }
+  ]
+}

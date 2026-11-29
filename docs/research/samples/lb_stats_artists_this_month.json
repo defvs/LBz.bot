@@ -1,0 +1,29 @@
+{
+  "payload": {
+    "artists": [
+      {
+        "artist_mbid": "42689657-cbec-4f66-a9ed-80f939ea23ed",
+        "artist_name": "Morphine",
+        "listen_count": 19
+      },
+      {
+        "artist_mbid": "1cb10d35-d809-4b3d-94b2-e9baaa8a8908",
+        "artist_name": "Massive Hassle",
+        "listen_count": 18
+      },
+      {
+        "artist_mbid": "8ed78ccf-7a3f-4717-b84c-1606627124bd",
+        "artist_name": "Hey Colossus",
+        "listen_count": 17
+      }
+    ],
+    "count": 3,
+    "from_ts": 1793491200,
+    "last_updated": 1795886417,
+    "offset": 0,
+    "range": "this_month",
+    "to_ts": 1796083200,
+    "total_artist_count": 129,
+    "user_id": "mr_monkey"
+  }
+}

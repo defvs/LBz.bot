@@ -1,0 +1,102 @@
+{
+  "ipis": [],
+  "begin-area": {
+    "id": "8f6c316e-9924-48ea-967b-16757dd82399",
+    "sort-name": "Gothenburg",
+    "type": null,
+    "disambiguation": "",
+    "name": "Gothenburg",
+    "type-id": null
+  },
+  "relations": [
+    {
+      "url": {
+        "resource": "https://www.allmusic.com/artist/mn0001551411",
+        "id": "1761b994-909b-4b35-8018-5f9b89ec585a"
+      },
+      "target-credit": "",
+      "begin": null,
+      "attributes": [],
+      "ended": false,
+      "attribute-ids": {},
+      "type": "allmusic",
+      "attribute-values": {},
+      "source-credit": "",
+      "type-id": "6b3e3c85-0002-4f34-aca6-80ace0d7e846",
+      "target-type": "url",
+      "direction": "forward",
+      "end": null
+    },
+    {
+      "end": null,
+      "direction": "forward",
+      "target-type": "url",
+      "type-id": "c550166e-0548-4a18-b1d4-e2ae423a3e88",
+      "source-credit": "",
+      "attribute-values": {},
+      "type": "bandcamp",
+      "attribute-ids": {},
+      "ended": false,
+      "attributes": [],
+      "begin": null,
+      "target-credit": "",
+      "url": {
+        "resource": "https://carbonbasedlifeforms.bandcamp.com/",
+        "id": "10e92581-e3fe-472c-a5eb-615eb8a106bf"
+      }
+    }
+  ],
+  "genres": [
+    {
+      "name": "ambient",
+      "disambiguation": "",
+      "id": "608b0471-7531-4854-a348-e698c69cb699",
+      "count": 10
+    },
+    {
+      "disambiguation": "",
+      "name": "downtempo",
+      "count": 3,
+      "id": "cc38aba3-48ed-439a-83b9-f81a34a66598"
+    }
+  ],
+  "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+  "life-span": {
+    "ended": false,
+    "begin": "1996",
+    "end": null
+  },
+  "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+  "disambiguation": "Swedish ambient duo",
+  "type": "Group",
+  "isnis": [
+    "0000000092327246"
+  ],
+  "country": "SE",
+  "end-area": null,
+  "tags": [
+    {
+      "count": 10,
+      "name": "ambient"
+    },
+    {
+      "name": "downtempo",
+      "count": 3
+    }
+  ],
+  "gender-id": null,
+  "sort-name": "Carbon Based Lifeforms",
+  "area": {
+    "disambiguation": "",
+    "name": "Sweden",
+    "type-id": null,
+    "id": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+    "sort-name": "Sweden",
+    "iso-3166-1-codes": [
+      "SE"
+    ],
+    "type": null
+  },
+  "gender": null,
+  "name": "Carbon Based Lifeforms"
+}

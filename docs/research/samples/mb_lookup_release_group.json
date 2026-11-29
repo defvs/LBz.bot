@@ -1,0 +1,245 @@
+{
+  "tags": [
+    {
+      "count": 2,
+      "name": "ambient"
+    },
+    {
+      "count": 2,
+      "name": "drone"
+    }
+  ],
+  "secondary-type-ids": [],
+  "disambiguation": "",
+  "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+  "genres": [
+    {
+      "name": "ambient",
+      "count": 2,
+      "id": "608b0471-7531-4854-a348-e698c69cb699",
+      "disambiguation": ""
+    },
+    {
+      "disambiguation": "",
+      "id": "75c5866f-0212-4c02-9650-de475dda157e",
+      "count": 2,
+      "name": "drone"
+    }
+  ],
+  "first-release-date": "2011-07-23",
+  "primary-type": "Album",
+  "id": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+  "secondary-types": [],
+  "releases": [
+    {
+      "artist-credit": [
+        {
+          "name": "Carbon Based Lifeforms",
+          "joinphrase": "",
+          "artist": {
+            "genres": [
+              {
+                "name": "ambient",
+                "disambiguation": "",
+                "id": "608b0471-7531-4854-a348-e698c69cb699",
+                "count": 10
+              },
+              {
+                "id": "cc38aba3-48ed-439a-83b9-f81a34a66598",
+                "disambiguation": "",
+                "count": 3,
+                "name": "downtempo"
+              }
+            ],
+            "type": "Group",
+            "name": "Carbon Based Lifeforms",
+            "country": "SE",
+            "disambiguation": "Swedish ambient duo",
+            "sort-name": "Carbon Based Lifeforms",
+            "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+            "tags": [
+              {
+                "name": "ambient",
+                "count": 10
+              },
+              {
+                "name": "downtempo",
+                "count": 3
+              }
+            ],
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+          }
+        }
+      ],
+      "title": "VLA",
+      "status": "Official",
+      "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+      "barcode": "859736191939",
+      "packaging": "None",
+      "release-events": [
+        {
+          "area": {
+            "iso-3166-1-codes": [
+              "XW"
+            ],
+            "type": null,
+            "name": "[Worldwide]",
+            "type-id": null,
+            "sort-name": "[Worldwide]",
+            "disambiguation": "",
+            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f"
+          },
+          "date": "2011-07-23"
+        }
+      ],
+      "date": "2011-07-23",
+      "id": "aba3c66f-713a-4415-93b1-69522dac16b3",
+      "genres": [
+        {
+          "name": "ambient",
+          "id": "608b0471-7531-4854-a348-e698c69cb699",
+          "disambiguation": "",
+          "count": 2
+        },
+        {
+          "name": "chillout",
+          "count": 2,
+          "id": "7232e5df-8466-421f-ad5a-ce2048e5522d",
+          "disambiguation": ""
+        }
+      ],
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "text-representation": {
+        "script": "Latn",
+        "language": "eng"
+      },
+      "tags": [
+        {
+          "count": 2,
+          "name": "ambient"
+        },
+        {
+          "name": "chillout",
+          "count": 2
+        }
+      ],
+      "disambiguation": "",
+      "quality": "normal",
+      "country": "XW"
+    },
+    {
+      "text-representation": {
+        "script": "Latn",
+        "language": "eng"
+      },
+      "tags": [],
+      "quality": "normal",
+      "country": "XW",
+      "disambiguation": "",
+      "genres": [],
+      "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+      "packaging": "None",
+      "release-events": [
+        {
+          "date": "2011-07-23",
+          "area": {
+            "type-id": null,
+            "disambiguation": "",
+            "sort-name": "[Worldwide]",
+            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+            "name": "[Worldwide]",
+            "type": null,
+            "iso-3166-1-codes": [
+              "XW"
+            ]
+          }
+        }
+      ],
+      "date": "2011-07-23",
+      "id": "e8f2ee71-9be7-4ef1-a411-e11d83bd7ee3",
+      "title": "VLA",
+      "artist-credit": [
+        {
+          "artist": {
+            "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+            "tags": [
+              {
+                "name": "ambient",
+                "count": 10
+              },
+              {
+                "name": "downtempo",
+                "count": 3
+              }
+            ],
+            "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+            "disambiguation": "Swedish ambient duo",
+            "country": "SE",
+            "sort-name": "Carbon Based Lifeforms",
+            "name": "Carbon Based Lifeforms",
+            "type": "Group",
+            "genres": [
+              {
+                "count": 10,
+                "id": "608b0471-7531-4854-a348-e698c69cb699",
+                "disambiguation": "",
+                "name": "ambient"
+              },
+              {
+                "name": "downtempo",
+                "count": 3,
+                "id": "cc38aba3-48ed-439a-83b9-f81a34a66598",
+                "disambiguation": ""
+              }
+            ]
+          },
+          "joinphrase": "",
+          "name": "Carbon Based Lifeforms"
+        }
+      ],
+      "status": "Official",
+      "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+      "barcode": null
+    }
+  ],
+  "artist-credit": [
+    {
+      "artist": {
+        "type": "Group",
+        "genres": [
+          {
+            "id": "608b0471-7531-4854-a348-e698c69cb699",
+            "disambiguation": "",
+            "count": 10,
+            "name": "ambient"
+          },
+          {
+            "name": "downtempo",
+            "id": "cc38aba3-48ed-439a-83b9-f81a34a66598",
+            "disambiguation": "",
+            "count": 3
+          }
+        ],
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+        "tags": [
+          {
+            "name": "ambient",
+            "count": 10
+          },
+          {
+            "count": 3,
+            "name": "downtempo"
+          }
+        ],
+        "disambiguation": "Swedish ambient duo",
+        "country": "SE",
+        "sort-name": "Carbon Based Lifeforms",
+        "id": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+        "name": "Carbon Based Lifeforms"
+      },
+      "name": "Carbon Based Lifeforms",
+      "joinphrase": ""
+    }
+  ],
+  "title": "VLA"
+}

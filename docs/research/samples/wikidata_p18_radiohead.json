@@ -1,0 +1,80 @@
+{
+  "claims": {
+    "P18": [
+      {
+        "mainsnak": {
+          "snaktype": "value",
+          "property": "P18",
+          "hash": "f4a39e35c46abd6959686f8c6434768127e5ec37",
+          "datavalue": {
+            "value": "RadioheadO2211125 composite.jpg",
+            "type": "string"
+          },
+          "datatype": "commonsMedia"
+        },
+        "type": "statement",
+        "qualifiers": {
+          "P2096": [
+            {
+              "snaktype": "value",
+              "property": "P2096",
+              "hash": "066af206817974b95555cba0dc8f304e1a6fd54f",
+              "datavalue": {
+                "value": {
+                  "text": "Radiohead in 2025. From left: Ed O'Brien, Thom Yorke, Colin Greenwood, Philip Selway, Jonny Greenwood",
+                  "language": "en"
+                },
+                "type": "monolingualtext"
+              },
+              "datatype": "monolingualtext"
+            }
+          ]
+        },
+        "qualifiers-order": [
+          "P2096"
+        ],
+        "id": "Q44190$7E6BC4CF-10A5-4CE7-84B6-05F24A96233D",
+        "rank": "normal",
+        "references": [
+          {
+            "hash": "4501134f4f620d882779bdae7537b6dda8c737f0",
+            "snaks": {
+              "P143": [
+                {
+                  "snaktype": "value",
+                  "property": "P143",
+                  "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 328,
+                      "id": "Q328"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P4656": [
+                {
+                  "snaktype": "value",
+                  "property": "P4656",
+                  "hash": "059ff2a7df422f033d7559b8d9fe1cb0130c1a8b",
+                  "datavalue": {
+                    "value": "https://en.wikipedia.org/?oldid=1381799984",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143",
+              "P4656"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

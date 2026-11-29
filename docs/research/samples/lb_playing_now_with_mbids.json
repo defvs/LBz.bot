@@ -1,0 +1,33 @@
+{
+  "payload": {
+    "count": 1,
+    "listens": [
+      {
+        "playing_now": true,
+        "track_metadata": {
+          "additional_info": {
+            "artist_mbids": [
+              "2968722f-03d8-4e2f-88bc-f9975f147503"
+            ],
+            "artist_names": [
+              "Yusef Lateef"
+            ],
+            "duration_ms": 340840,
+            "recording_mbid": "a3c5307c-7c34-4ab3-a945-02bbbdd19258",
+            "release_group_mbid": "90059646-f8d5-3f1a-8315-0e511cae7f7f",
+            "release_mbid": "e834c33a-45de-440c-8577-01cee9e82f40",
+            "submission_client": "navidrome",
+            "submission_client_version": "0.64.2 (10114574)",
+            "tracknumber": 2
+          },
+          "artist_name": "Yusef Lateef",
+          "release_name": "Eastern Sounds",
+          "track_name": "Blues for the Orient"
+        },
+        "user_name": "herzzolf"
+      }
+    ],
+    "playing_now": true,
+    "user_id": "herzzolf"
+  }
+}
