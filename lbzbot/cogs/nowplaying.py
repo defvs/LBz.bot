@@ -18,7 +18,7 @@ from lbzbot.accounts import TokenSource
 from lbzbot.art import CoverArt
 from lbzbot.errors import UserError
 from lbzbot.http import HttpError, NotFound
-from lbzbot.lb.models import Feedback, Listen, Track
+from lbzbot.lb.models import Feedback, Listen, RecordingMetadata, Track
 from lbzbot.services import Services
 from lbzbot.views import OwnerView
 
@@ -40,6 +40,7 @@ class NowPlaying:
     total_listens: int | None = None
     feedback: int = Feedback.NEUTRAL
     cover: CoverArt | None = None
+    genres: tuple[str, ...] = ()
     needs_token: bool = False  # the current track could only be mapped with the invoker's LB token
 
     @property
@@ -111,6 +112,27 @@ async def map_track(services: Services, track: Track, *, token: str | None = Non
     return Mapped(track, needs_token)
 
 
+GENRES_N = 3
+
+
+def _genre_names(items: Any) -> list[str]:
+    """MusicBrainz genres (tags with a genre MBID; free tags such as "seen live" are left out), most votes first."""
+    votes: dict[str, int] = {}
+    for t in items or []:
+        if isinstance(t, dict) and t.get("tag") and t.get("genre_mbid"):
+            votes[t["tag"]] = max(votes.get(t["tag"], 0), int(t.get("count") or 0))
+    return sorted(votes, key=lambda n: -votes[n])
+
+
+def track_genres(meta: RecordingMetadata | None, limit: int = GENRES_N) -> tuple[str, ...]:
+    """The recording's genres, then its album's; the artist's when neither has any."""
+    if meta is None:
+        return ()
+    tag = meta.raw.get("tag") or {}
+    names = dict.fromkeys(_genre_names(tag.get("recording")) + _genre_names(tag.get("release_group")))
+    return tuple(names or _genre_names(tag.get("artist")))[:limit]
+
+
 def _is_current_play(playing: Listen, listen: Listen, now: datetime) -> bool:
     """True when `listen` is the submitted listen of the track still playing (scrobblers submit mid-track)."""
     if not same_track(playing.track, listen.track) or listen.listened_at is None:
@@ -153,9 +175,11 @@ async def fetch_now_playing(services: Services, username: str, *, token: str | N
     cur_track = cur.track
     feedback_ids = {"mbids": [cur_track.recording_mbid] if cur_track.recording_mbid else [],
                     "msids": [cur_track.recording_msid] if cur_track.recording_msid else []}
-    scores, cover = await asyncio.gather(
+    rec_mbid = cur_track.recording_mbid
+    scores, cover, metas = await asyncio.gather(
         _quiet(lb.feedback_for_recordings(username, **feedback_ids), {}),
         _quiet(art.resolve_cover_of(services.http, cur_track), None),
+        _quiet(lb.recording_metadata([rec_mbid]), {}) if rec_mbid else asyncio.sleep(0, {}),
     )
     score = scores.get(cur_track.recording_mbid or "") or scores.get(cur_track.recording_msid or "") or 0
     return NowPlaying(
@@ -165,6 +189,7 @@ async def fetch_now_playing(services: Services, username: str, *, token: str | N
         total_listens=total,
         feedback=score,
         cover=cover,
+        genres=track_genres(metas.get(rec_mbid or "")),
         needs_token=cur.needs_token,
     )
 
@@ -191,6 +216,8 @@ def build_now_playing_embed(data: NowPlaying, *, avatar_url: str | None = None) 
     album = album_link(track)
     if album:
         lines.append(album)
+    if data.genres:
+        lines.append(embeds.sanitize(embeds.SEP.join(data.genres)))
     if data.previous is not None:
         lines += ["", f"Previous: {track_link(data.previous.track)}"]
     embed.description = "\n".join(lines) or None

@@ -3,9 +3,10 @@ import time
 
 import pytest
 
-from lbzbot.cogs.nowplaying import FeedbackView, build_now_playing_embed, fetch_now_playing, render_lb
+from lbzbot.cogs.nowplaying import FeedbackView, build_now_playing_embed, fetch_now_playing, render_lb, track_genres
 from lbzbot.errors import UserError
 from lbzbot.lb.client import API_ROOT as LB
+from lbzbot.lb.models import RecordingMetadata
 from tests.conftest import load
 
 SOME_RESOLVE = "30d08f4c-d825-4ae1-b79c-44242cddd7c0"
@@ -21,13 +22,15 @@ def playing_now(artist: str, title: str, release: str | None, user: str = "rob")
     return data
 
 
-def mock_user(mocked, *, playing: dict | None = None, listens: dict | None = None, score: int = 0, user="rob"):
+def mock_user(mocked, *, playing: dict | None = None, listens: dict | None = None, score: int = 0, user="rob",
+              metadata_status: int = 200):
     mocked.get(f"{LB}/user/{user}/playing-now", payload=playing or load("lb_playing_now_idle"))
     mocked.get(f"{LB}/user/{user}/listens", payload=listens or load("lb_listens_rob"))
     mocked.get(f"{LB}/user/{user}/listen-count", payload=load("lb_listen_count_rob"))
     fb = copy.deepcopy(load("lb_feedback_for_recordings"))
     fb["feedback"][0]["score"] = score
     mocked.get(f"{LB}/feedback/user/{user}/get-feedback-for-recordings", payload=fb)
+    mocked.get(f"{LB}/metadata/recording/", status=metadata_status, payload=load("lb_metadata_recording"))
 
 
 ROY = "[Röyksopp](https://listenbrainz.org/artist/1c70a3fc-fa3c-4be1-8b55-c3192db8a884/)"
@@ -41,14 +44,37 @@ async def test_last_listen_mapped(services, mocked):
     lines = e["description"].split("\n")
     assert lines[0] == f"**{ROY} - [Some Resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)**"
     assert lines[1] == "[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc-5832-49d2-a93e-463032631a2f/)"
-    assert lines[2] == ""
-    assert lines[3].startswith(f"Previous: {ROY} feat. [Susanne Sundfør](https://listenbrainz.org/artist/")
-    assert lines[3].endswith(" - [Tell Him](https://listenbrainz.org/track/46f0b53f-6731-457c-93e7-57cff0e5b0c2/)")
+    assert lines[2] == "trip hop · electronic · downtempo"
+    assert lines[3] == ""
+    assert lines[4].startswith(f"Previous: {ROY} feat. [Susanne Sundfør](https://listenbrainz.org/artist/")
+    assert lines[4].endswith(" - [Tell Him](https://listenbrainz.org/track/46f0b53f-6731-457c-93e7-57cff0e5b0c2/)")
     assert e["author"] == {"name": "rob", "url": "https://listenbrainz.org/user/rob/", "icon_url": "https://cdn/a.png"}
     assert e["footer"]["text"] == "Last listen · 220,287 listens"
     assert e["timestamp"].startswith("2026-02-18")
     assert e["thumbnail"]["url"] == "https://coverartarchive.org/release/f1418001-7f1e-46af-bfdb-95faeded8841/32916450708"
     assert not data.needs_token
+
+
+async def test_no_genre_line_without_metadata(services, mocked):
+    mock_user(mocked, metadata_status=500)  # the metadata request fails: only the genres are dropped
+    lines = build_now_playing_embed(await fetch_now_playing(services, "rob")).description.split("\n")
+    assert lines[1].startswith("[Profound Mysteries II]") and lines[2] == ""
+
+
+def _meta(**tags) -> RecordingMetadata:
+    return RecordingMetadata.parse("x", {"tag": {k: [{"tag": n, "count": c, **({"genre_mbid": "g"} if g else {})}
+                                                      for n, c, g in v] for k, v in tags.items()}})
+
+
+def test_track_genres():
+    assert track_genres(None) == ()
+    meta = _meta(recording=[("trip hop", 1, True), ("seen live", 9, False)],
+                 release_group=[("electronic", 4, True), ("trip hop", 2, True), ("ph_2_stars", 5, False),
+                                ("downtempo", 1, True), ("ambient", 1, True)],
+                 artist=[("pop", 9, True)])
+    assert track_genres(meta) == ("trip hop", "electronic", "downtempo")
+    assert track_genres(_meta(recording=[("english", 3, False)], artist=[("house", 1, True), ("edm", 2, True)])) \
+        == ("edm", "house")
 
 
 async def test_loved_in_footer(services, mocked):
