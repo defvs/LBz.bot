@@ -8,7 +8,7 @@ from typing import Any
 
 import discord
 
-from stylus import embeds, replies
+from lbzbot import embeds, replies
 
 log = logging.getLogger(__name__)
 

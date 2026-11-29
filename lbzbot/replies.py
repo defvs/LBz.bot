@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import discord
 
-SENT = "stylus_sent"
+SENT = "lbzbot_sent"
 
 
 async def send(interaction: discord.Interaction, *, embed: discord.Embed, view: discord.ui.View | None = None,

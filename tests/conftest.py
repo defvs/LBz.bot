@@ -9,11 +9,11 @@ from typing import Any
 import pytest
 from multidict import CIMultiDict
 
-from stylus.http import HttpClient
+from lbzbot.http import HttpClient
 from cryptography.fernet import Fernet
 
-from stylus.db import Database
-from stylus.services import Services
+from lbzbot.db import Database
+from lbzbot.services import Services
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -119,7 +119,7 @@ def secret_key() -> str:
 
 @pytest.fixture
 async def db(tmp_path, secret_key):
-    d = await Database(tmp_path / "stylus.db", secret_key).connect()
+    d = await Database(tmp_path / "lbzbot.db", secret_key).connect()
     yield d
     await d.close()
 

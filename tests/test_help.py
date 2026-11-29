@@ -7,8 +7,8 @@ import re
 import discord
 from discord import app_commands
 
-from stylus import embeds
-from stylus.cogs import help as help_cog
+from lbzbot import embeds
+from lbzbot.cogs import help as help_cog
 
 
 async def test_help_lists_every_tree_command() -> None:
@@ -18,7 +18,7 @@ async def test_help_lists_every_tree_command() -> None:
     assert {c.name for c in cmds} <= set(names)
     assert names[:5] == ["lb", "recent", "topartists", "topalbums", "toptracks"]
     embed = help_cog.build_help_embed(infos)
-    assert embed.title == "Stylus commands"
+    assert embed.title == "LBz.bot commands"
     for c in cmds:
         assert f"**/{c.name}** - " in embed.description
     assert "/login" in embed.description and "listenbrainz.org/settings" in embed.description

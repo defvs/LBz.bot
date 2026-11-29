@@ -3,7 +3,7 @@ import time
 
 import pytest
 
-from stylus.http import HostPolicy, HttpClient, NotFound, RateLimited, ServiceUnavailable
+from lbzbot.http import HostPolicy, HttpClient, NotFound, RateLimited, ServiceUnavailable
 from tests.conftest import url
 
 U = "https://api.listenbrainz.org/1/x"
@@ -17,7 +17,7 @@ async def http():
 
 
 def test_user_agent():
-    assert HttpClient(contact="me@x").user_agent.startswith("Stylus/") and "me@x" in HttpClient(contact="me@x").user_agent
+    assert HttpClient(contact="me@x").user_agent.startswith("LBz.bot/") and "me@x" in HttpClient(contact="me@x").user_agent
 
 
 async def test_retry_on_429_with_retry_after(http, mocked):
@@ -127,7 +127,7 @@ async def test_client_without_retries_ignores_host_retries(mocked):
 
 
 def test_ttl_cache_purges_expired_entries_on_set():
-    from stylus.http import TTLCache
+    from lbzbot.http import TTLCache
 
     c = TTLCache(max_size=100)
     for i in range(10):
@@ -137,7 +137,7 @@ def test_ttl_cache_purges_expired_entries_on_set():
 
 
 def test_ttl_cache_bounded_by_size():
-    from stylus.http import TTLCache
+    from lbzbot.http import TTLCache
 
     c = TTLCache(max_size=100, max_bytes=1000)
     for i in range(5):

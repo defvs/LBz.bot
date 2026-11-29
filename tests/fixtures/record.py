@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 LB = "https://api.listenbrainz.org/1"
 MB = "https://musicbrainz.org/ws/2"
-UA = "Stylus-tests/0.1 ( fixture recorder )"
+UA = "LBz.bot-tests/0.1 ( fixture recorder )"
 
 ROYKSOPP = "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
 SOME_RESOLVE = "30d08f4c-d825-4ae1-b79c-44242cddd7c0"
@@ -25,7 +25,7 @@ GETS = {
     "lb_playing_now_idle": f"{LB}/user/rob/playing-now",
     "lb_listens_rob": f"{LB}/user/rob/listens?count=3",
     "lb_listen_count_rob": f"{LB}/user/rob/listen-count",
-    "lb_user_not_found": f"{LB}/user/nonexistent-stylus-user-xyz/playing-now",
+    "lb_user_not_found": f"{LB}/user/nonexistent-lbzbot-user-xyz/playing-now",
     "lb_stats_artists": f"{LB}/stats/user/rob/artists?range=all_time&count=5",
     "lb_stats_release_groups": f"{LB}/stats/user/rob/release-groups?range=all_time&count=5",
     "lb_stats_recordings": f"{LB}/stats/user/rob/recordings?range=all_time&count=5",

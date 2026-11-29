@@ -1,15 +1,15 @@
-"""Entry point: `python -m stylus` runs the bot; `python -m stylus genkey` prints a new secret key."""
+"""Entry point: `python -m lbzbot` runs the bot; `python -m lbzbot genkey` prints a new secret key."""
 
 from __future__ import annotations
 
 import logging
 import sys
 
-from stylus.config import Config, ConfigError
+from lbzbot.config import Config, ConfigError
 
 
 # discord.py logs every gateway event and HTTP payload at DEBUG, /login's modal (the LB token) included:
-# these loggers never go below INFO, whatever STYLUS_LOG_LEVEL says.
+# these loggers never go below INFO, whatever LBZBOT_LOG_LEVEL says.
 QUIET_LOGGERS = ("discord",)
 
 
@@ -31,11 +31,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         config = Config.from_env()
     except ConfigError as exc:
-        print(f"stylus: {exc}", file=sys.stderr)
+        print(f"lbzbot: {exc}", file=sys.stderr)
         return 2
 
     configure_logging(config.log_level)
-    from stylus.bot import run
+    from lbzbot.bot import run
 
     run(config)
     return 0

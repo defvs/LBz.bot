@@ -13,19 +13,19 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from stylus import accounts, art, embeds, replies
-from stylus.accounts import TokenSource
-from stylus.art import CoverArt
-from stylus.errors import UserError
-from stylus.http import HttpError, NotFound
-from stylus.lb.models import Feedback, Listen, Track
-from stylus.services import Services
-from stylus.views import OwnerView
+from lbzbot import accounts, art, embeds, replies
+from lbzbot.accounts import TokenSource
+from lbzbot.art import CoverArt
+from lbzbot.errors import UserError
+from lbzbot.http import HttpError, NotFound
+from lbzbot.lb.models import Feedback, Listen, Track
+from lbzbot.services import Services
+from lbzbot.views import OwnerView
 
 if TYPE_CHECKING:
     from argparse import ArgumentParser, Namespace
 
-    from stylus.bot import StylusBot
+    from lbzbot.bot import LBzBot
 
 log = logging.getLogger(__name__)
 
@@ -277,7 +277,7 @@ MAPPING_NEEDS_LOGIN = "Connect your ListenBrainz account with /login to link thi
 
 
 class NowPlayingCog(commands.Cog):
-    def __init__(self, bot: StylusBot) -> None:
+    def __init__(self, bot: LBzBot) -> None:
         self.bot = bot
 
     @app_commands.command(name="lb", description="Show what a ListenBrainz user is playing now")
@@ -298,7 +298,7 @@ class NowPlayingCog(commands.Cog):
             await interaction.followup.send(embed=embeds.error(MAPPING_NEEDS_LOGIN), ephemeral=True)
 
 
-async def setup(bot: StylusBot) -> None:
+async def setup(bot: LBzBot) -> None:
     await bot.add_cog(NowPlayingCog(bot))
 
 

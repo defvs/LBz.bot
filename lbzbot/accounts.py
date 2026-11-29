@@ -10,9 +10,9 @@ from dataclasses import dataclass
 
 import discord
 
-from stylus import embeds
-from stylus.db import Database, LinkedUser
-from stylus.errors import UserError
+from lbzbot import embeds
+from lbzbot.db import Database, LinkedUser
+from lbzbot.errors import UserError
 
 NOT_LINKED = "No ListenBrainz account is linked. Use /login, or pass the username option."
 

@@ -14,17 +14,17 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from stylus import accounts, embeds, links, views
-from stylus.cogs.nowplaying import _is_current_play, map_track
-from stylus.errors import UserError
-from stylus.http import HttpError, NotFound
-from stylus.lb.models import Listen, StatArtist, StatRecording, StatReleaseGroup, StatsPage, StatsRange
+from lbzbot import accounts, embeds, links, views
+from lbzbot.cogs.nowplaying import _is_current_play, map_track
+from lbzbot.errors import UserError
+from lbzbot.http import HttpError, NotFound
+from lbzbot.lb.models import Listen, StatArtist, StatRecording, StatReleaseGroup, StatsPage, StatsRange
 
 if TYPE_CHECKING:
     from argparse import ArgumentParser, Namespace
 
-    from stylus.bot import StylusBot
-    from stylus.services import Services
+    from lbzbot.bot import LBzBot
+    from lbzbot.services import Services
 
 log = logging.getLogger(__name__)
 
@@ -469,7 +469,7 @@ RANGE_HELP = f"Time range (default: {DEFAULT_RANGE.label})"
 
 
 class Stats(commands.Cog):
-    def __init__(self, bot: StylusBot) -> None:
+    def __init__(self, bot: LBzBot) -> None:
         self.bot = bot
 
     async def _top(self, interaction: discord.Interaction, kind: Kind, range_: app_commands.Choice[str] | None,
@@ -513,7 +513,7 @@ class Stats(commands.Cog):
         await views.Paginator(interaction.user.id, lambda: recent.page_count, recent.render).send(interaction)
 
 
-async def setup(bot: StylusBot) -> None:
+async def setup(bot: LBzBot) -> None:
     await bot.add_cog(Stats(bot))
 
 

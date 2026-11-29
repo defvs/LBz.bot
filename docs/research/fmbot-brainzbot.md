@@ -1,4 +1,4 @@
-# fmbot and BrainzBot: UX reference for Stylus
+# fmbot and BrainzBot: UX reference for LBz.bot
 
 Sources read (shallow clones in `docs/research/_src/`, git-ignored):
 
@@ -16,8 +16,8 @@ Paths below are relative to `_src/fmbot/src/FMBot.Bot/` unless noted. Every stri
    - `-# small text` TextDisplay at the bottom = embed footer
    - `Section` with thumbnail = embed thumbnail
    - Separator = blank line / divider
-2. Stylus requirement 4 says "every output is a Discord embed". Recommendation: use classic embeds (`discord.Embed`) with the mapping above. They work with a `content`-less message plus buttons, have a real footer and timestamp, and render the same everywhere. discord.py LayoutView (CV2) is an option, but CV2 messages cannot carry `content` or `embeds`, so do not mix. Section 3 is written as classic embeds.
-3. fmbot writes tracks as `**Track** by **Artist**` (or `**Artist** - **Track**` in top lists). Stylus must write `Artist - Title` / `Artist - Album` everywhere, so do not copy the "by" wording.
+2. LBz.bot requirement 4 says "every output is a Discord embed". Recommendation: use classic embeds (`discord.Embed`) with the mapping above. They work with a `content`-less message plus buttons, have a real footer and timestamp, and render the same everywhere. discord.py LayoutView (CV2) is an option, but CV2 messages cannot carry `content` or `embeds`, so do not mix. Section 3 is written as classic embeds.
+3. fmbot writes tracks as `**Track** by **Artist**` (or `**Artist** - **Track**` in top lists). LBz.bot must write `Artist - Title` / `Artist - Album` everywhere, so do not copy the "by" wording.
 4. Last.fm-only features (love, WhoKnows, crowns, Spotify/Apple data, supporter tiers, billboard) are out of scope; they are listed only where they shape layout.
 
 ### 0.1 fmbot visual vocabulary
@@ -341,7 +341,7 @@ Discovered <t:..:D> — Last <t:..:D>
 [Preview] [Lyrics] [...]
 ```
 
-Take-aways for Stylus: header = `## linked name`, subtitle = linked artist, 1 stats block global, 1 stats block personal, small-text tags line, buttons at the bottom, thumbnail top right. Plays use bold numbers (`**421** plays by **user**`), Last.fm-global line is `{{plays}} Last.fm plays by {{listeners}}`.
+Take-aways for LBz.bot: header = `## linked name`, subtitle = linked artist, 1 stats block global, 1 stats block personal, small-text tags line, buttons at the bottom, thumbnail top right. Plays use bold numbers (`**421** plays by **user**`), Last.fm-global line is `{{plays}} Last.fm plays by {{listeners}}`.
 
 ---
 
@@ -376,7 +376,7 @@ Pattern worth copying: a single "empty state" card per command with a link to th
 
 ---
 
-### 1f. Other fmbot behaviour that matters for Stylus
+### 1f. Other fmbot behaviour that matters for LBz.bot
 
 - **Target user** (`SettingService.GetUser`): `user` option accepts an @mention, Discord id, or `lfm:username`; default self. "Requested by" wording whenever it is not self.
 - **Defer early** (`DeferInBackground`) for anything calling the network; `private` flag -> ephemeral.
@@ -458,7 +458,7 @@ Time ranges offered (the LB stats ranges; ranges are the one thing BrainzBot get
 
 - `/login` with no arg: embed `**[Click here to get your ListenBrainz User token](https://listenbrainz.org/profile/)**\n\nOnce you have copied your token, press the button below`, footer `Press the ? button to learn more!`, buttons `[Continue]` (opens a modal "ListenBrainz User Token", one 36-char short text input) and `[?]` (two embeds: "Creating an account" and `"Do I need to give my token?"` explaining token vs username-only).
 - Token is validated at `GET /1/validate-token`; the response gives `user_name`. Success: `✅ You have been logged in to BrainzBot with the username [{name}](https://listenbrainz.org/user/{name}/)!` (green, ephemeral). Failure: `❌ Invalid token. Please try again.` (red, ephemeral).
-- Storage: MongoDB `{userID, ListenBrainzToken, ListenBrainzUsername}`, **token in plaintext**. Stylus encrypts (Fernet), good.
+- Storage: MongoDB `{userID, ListenBrainzToken, ListenBrainzUsername}`, **token in plaintext**. LBz.bot encrypts (Fernet), good.
 - **Username-only mode**: `/settings user username:NAME` stores just a name; the bot then calls the public LB API with the bot's own token. All read-only stats work without the user's token. Only love/hate and heavy bulk commands need it.
 - Target user resolution: a `user` option overrides the linked account; it is checked with `/1/search/users/` ( `❌ User {x} doesn't exist.` ). No account and no option: `❌ You must link your ListenBrainz account to use this command without specifying a username!\nUse the </login:ID> command to link your ListenBrainz account.` (ephemeral, red, clickable command mention).
 
@@ -480,11 +480,11 @@ Time ranges offered (the LB stats ranges; ranges are the one thing BrainzBot get
 - Rate limiting/UA: hard-coded UA `DiscordBrainzBot/1.0.0 (email)`, `http://` URLs, a shared bot token used for reads.
 - Tokens: plaintext in Mongo; `/login token:` slash option puts the token in the command line (use a modal only).
 - Fuzzy matching with `includes()` on artist/track names to decide if metadata matches.
-- `/help` footer `boop`, "Enjoy!", "Woah!" style copy (Stylus rule: no filler).
+- `/help` footer `boop`, "Enjoy!", "Woah!" style copy (LBz.bot rule: no filler).
 
 ### 2.6 Worth copying
 
-- **Username-only linking** plus optional token (write features such as love need the token; reads do not). Stylus: link by username with token optional. Requirement 7 says token login; keep the modal, but allow `username` without a token for read-only use.
+- **Username-only linking** plus optional token (write features such as love need the token; reads do not). LBz.bot: link by username with token optional. Requirement 7 says token login; keep the modal, but allow `username` without a token for read-only use.
 - **Modal for token entry**, validated against `/1/validate-token`, ephemeral reply.
 - **LB-native extras**: `/1/stats/{artist|release-group}/{mbid}/listeners` (top listeners), `/1/user/{u}/similar-users`, `/1/art/grid-stats/...` (album grids rendered by LB itself), `/1/art/year-in-music/{year}/{user}`.
 - **Love / hate buttons** on the NP card (`/1/feedback/recording-feedback`, scores 1, -1, 0), highlighted in green when active, restricted to the invoker, auto-disabled. Optional later feature.
@@ -493,7 +493,7 @@ Time ranges offered (the LB stats ranges; ranges are the one thing BrainzBot get
 
 ---
 
-## 3. Recommended Stylus command set and template sheet
+## 3. Recommended LBz.bot command set and template sheet
 
 ### 3.1 Commands
 
@@ -664,7 +664,7 @@ footer: `{tag1} - {tag2} - {tag3}` (fmbot's genre line), truncated to 100 chars.
 
 ### 3.7 Cover art in the embed
 
-fmbot: Section thumbnail (cover on the right) for `/fm`, artist image for `/artist`; no full-res link. Stylus choices (all in `embeds.apply_cover`):
+fmbot: Section thumbnail (cover on the right) for `/fm`, artist image for `/artist`; no full-res link. LBz.bot choices (all in `embeds.apply_cover`):
 
 - thumbnail = `thumb_url` (CAA `front-250` or 500) on `/lb`, `/album`, `/track`.
 - full-res: either `Cover` link button (`full_url`) or make the **title** link to the cover; recommended: a `Cover` link button, since the title link is needed for the LB page.

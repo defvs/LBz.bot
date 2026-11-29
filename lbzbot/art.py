@@ -15,7 +15,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
-from stylus.http import _MISS, HttpClient, HttpError, NotFound, TTLCache
+from lbzbot.http import _MISS, HttpClient, HttpError, NotFound, TTLCache
 
 CAA_ROOT = "https://coverartarchive.org"
 TTL_EXISTS = 24 * 3600

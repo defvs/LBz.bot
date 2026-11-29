@@ -1,4 +1,4 @@
-# Stylus
+# LBz.bot
 
 A Discord bot for ListenBrainz: what you are playing, your top artists, albums and tracks, and info on any
 artist, album or track. Add it to a server, or to your account to use it anywhere.
@@ -25,6 +25,15 @@ Most commands take `user` (another Discord user who has connected) or `username`
 Commands then show your own listens. With a token, `/lb` also links tracks your player sends without
 MusicBrainz IDs and shows their cover art, and you can love or hate the track from the buttons.
 
+## Run with Docker
+
+1. Create a bot at [discord.com/developers/applications](https://discord.com/developers/applications) and copy its token.
+2. `cp .env.example .env`, then set `DISCORD_TOKEN`, and `LBZBOT_SECRET_KEY` from
+   `docker compose run --rm lbzbot python -m lbzbot genkey`.
+3. `docker compose up -d`
+
+Invite the bot with the `bot` and `applications.commands` scopes. The database lives in the `lbzbot-data` volume.
+
 ## Development
 
 Needs [uv](https://docs.astral.sh/uv/).
@@ -32,12 +41,12 @@ Needs [uv](https://docs.astral.sh/uv/).
 ```sh
 uv sync
 export DISCORD_TOKEN=...                                  # bot token
-export STYLUS_SECRET_KEY=$(uv run python -m stylus genkey)  # encrypts stored tokens; keep it
-uv run python -m stylus
+export LBZBOT_SECRET_KEY=$(uv run python -m lbzbot genkey)  # encrypts stored tokens; keep it
+uv run python -m lbzbot
 ```
 
-Optional settings: `STYLUS_DB_PATH` (default `./stylus.db`), `STYLUS_DEV_GUILD_ID` (also sync commands to this
-server, instantly), `STYLUS_CONTACT` (added to the User-Agent), `STYLUS_LOG_LEVEL`, `STYLUS_FORCE_IPV4=1`.
+Optional settings: `LBZBOT_DB_PATH` (default `./lbzbot.db`), `LBZBOT_DEV_GUILD_ID` (also sync commands to this
+server, instantly), `LBZBOT_CONTACT` (added to the User-Agent), `LBZBOT_LOG_LEVEL`, `LBZBOT_FORCE_IPV4=1`.
 
 Tests:
 
@@ -49,10 +58,10 @@ uv run pytest -m live    # against the real APIs
 Render a command's embed against the live APIs without Discord, printed as JSON:
 
 ```sh
-uv run python -m stylus.devtools.render lb --username rob
-uv run python -m stylus.devtools.render lb --username rob --check            # fetch every link and image
-uv run python -m stylus.devtools.render lb --username rob --as-logged-in     # with the LB token in ~/.config/stylus/lb_token
-uv run python -m stylus.devtools.render lb --username rob --post CHANNEL_ID  # post it to a channel
+uv run python -m lbzbot.devtools.render lb --username rob
+uv run python -m lbzbot.devtools.render lb --username rob --check            # fetch every link and image
+uv run python -m lbzbot.devtools.render lb --username rob --as-logged-in     # with the LB token in ~/.config/lbzbot/lb_token
+uv run python -m lbzbot.devtools.render lb --username rob --post CHANNEL_ID  # post it to a channel
 ```
 
-`--post` uses the bot token in `~/.config/stylus/discord_token`. Run `render --help` for every command.
+`--post` uses the bot token in `~/.config/lbzbot/discord_token`. Run `render --help` for every command.

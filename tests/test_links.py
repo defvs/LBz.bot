@@ -1,4 +1,4 @@
-from stylus import links
+from lbzbot import links
 
 
 def test_lb_pages():

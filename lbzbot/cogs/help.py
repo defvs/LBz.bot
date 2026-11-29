@@ -11,13 +11,13 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from stylus import embeds, links, replies
+from lbzbot import embeds, links, replies
 
 if TYPE_CHECKING:
     from argparse import ArgumentParser, Namespace
 
-    from stylus.bot import StylusBot
-    from stylus.services import Services
+    from lbzbot.bot import LBzBot
+    from lbzbot.services import Services
 
 log = logging.getLogger(__name__)
 
@@ -69,11 +69,11 @@ def build_help_embed(commands_: Sequence[CommandInfo]) -> discord.Embed:
         f"[listenbrainz.org/settings]({links.LB_SETTINGS}). Commands about a user take `user` (a Discord user "
         f"with a linked account) or `username` (a ListenBrainz name); without them they use your account.",
     ]
-    return embeds.fit(embeds.base("Stylus commands", description="\n".join(lines)))
+    return embeds.fit(embeds.base("LBz.bot commands", description="\n".join(lines)))
 
 
 class Help(commands.Cog):
-    def __init__(self, bot: StylusBot) -> None:
+    def __init__(self, bot: LBzBot) -> None:
         self.bot = bot
         self._ids: dict[str, int] | None = None
 
@@ -87,14 +87,14 @@ class Help(commands.Cog):
                 return {}
         return self._ids
 
-    @app_commands.command(name="help", description="List the Stylus commands")
+    @app_commands.command(name="help", description="List the LBz.bot commands")
     async def help(self, interaction: discord.Interaction) -> None:
         await interaction.response.defer(ephemeral=True, thinking=True)
         infos = walk(self.bot.tree.get_commands(), await self._command_ids())
         await replies.send(interaction, embed=build_help_embed(infos), ephemeral=True)
 
 
-async def setup(bot: StylusBot) -> None:
+async def setup(bot: LBzBot) -> None:
     await bot.add_cog(Help(bot))
 
 
@@ -103,7 +103,7 @@ async def setup(bot: StylusBot) -> None:
 
 async def load_tree() -> app_commands.CommandTree:
     """Load every cog into a bare bot (no login) and return its command tree."""
-    from stylus.bot import cog_modules
+    from lbzbot.bot import cog_modules
 
     bot = commands.Bot(command_prefix=commands.when_mentioned, intents=discord.Intents(guilds=True),
                        help_command=None)

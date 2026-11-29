@@ -2,7 +2,7 @@
 !pyproject.toml
 !uv.lock
 !README.md
-!stylus/
+!lbzbot/
 **/__pycache__
 **/*.py[cod]
 **/*.db

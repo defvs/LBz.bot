@@ -12,3 +12,6 @@ dist/
 build/
 *.egg-info/
 docs/research/_src/
+
+# machine-specific deployment, not published
+local/

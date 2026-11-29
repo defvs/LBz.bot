@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from stylus.http import HttpClient
-from stylus.lb.client import ListenBrainzClient
-from stylus.mb.client import MusicBrainzClient
+from lbzbot.http import HttpClient
+from lbzbot.lb.client import ListenBrainzClient
+from lbzbot.mb.client import MusicBrainzClient
 
 
 @dataclass(slots=True)

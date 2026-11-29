@@ -2,10 +2,10 @@ from datetime import UTC, datetime
 
 import discord
 
-from stylus import embeds
-from stylus.art import CoverArt
-from stylus.errors import TokenRequired, UserError
-from stylus.http import HttpError, NotFound, RateLimited, ServiceUnavailable
+from lbzbot import embeds
+from lbzbot.art import CoverArt
+from lbzbot.errors import TokenRequired, UserError
+from lbzbot.http import HttpError, NotFound, RateLimited, ServiceUnavailable
 
 
 def test_artist_title():
@@ -80,9 +80,9 @@ def test_error_for():
 
 # --- linked names --------------------------------------------------------------------------------
 
-from stylus.lb.models import (ArtistCredit, ArtistCreditMeta, RecordingMetadata, StatArtist,  # noqa: E402
+from lbzbot.lb.models import (ArtistCredit, ArtistCreditMeta, RecordingMetadata, StatArtist,  # noqa: E402
                               StatRecording, StatReleaseGroup, Track)
-from stylus.mb.client import MBRecording, MBReleaseGroup  # noqa: E402
+from lbzbot.mb.client import MBRecording, MBReleaseGroup  # noqa: E402
 
 LB = "https://listenbrainz.org"
 DUO = (ArtistCredit("Röyksopp", "a1", " feat. "), ArtistCredit("Susanne Sundfør", "a2"))

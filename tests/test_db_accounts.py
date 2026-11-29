@@ -2,9 +2,9 @@ import aiosqlite
 import pytest
 from cryptography.fernet import Fernet
 
-from stylus import accounts
-from stylus.db import Database
-from stylus.errors import UserError
+from lbzbot import accounts
+from lbzbot.db import Database
+from lbzbot.errors import UserError
 from tests.conftest import fake_user
 
 TOKEN = "11111111-2222-3333-4444-555555555555"
@@ -15,7 +15,7 @@ async def test_round_trip_encrypts_token(db, tmp_path):
     user = await db.get_user(1)
     assert user.lb_username == "rob" and user.token == TOKEN and user.has_token
     assert TOKEN not in repr(user)
-    async with aiosqlite.connect(tmp_path / "stylus.db") as raw:
+    async with aiosqlite.connect(tmp_path / "lbzbot.db") as raw:
         (blob,) = await (await raw.execute("SELECT token_enc FROM users")).fetchone()
     assert TOKEN not in blob
 

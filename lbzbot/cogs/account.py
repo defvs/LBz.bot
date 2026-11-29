@@ -10,11 +10,11 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from stylus import embeds, links
-from stylus.http import HttpError
+from lbzbot import embeds, links
+from lbzbot.http import HttpError
 
 if TYPE_CHECKING:
-    from stylus.bot import StylusBot
+    from lbzbot.bot import LBzBot
 
 log = logging.getLogger(__name__)
 
@@ -31,7 +31,7 @@ class TokenModal(discord.ui.Modal, title="Connect ListenBrainz"):
                                        placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
     )
 
-    def __init__(self, bot: StylusBot) -> None:
+    def __init__(self, bot: LBzBot) -> None:
         super().__init__(timeout=600)
         self.bot = bot
 
@@ -71,7 +71,7 @@ class TokenModal(discord.ui.Modal, title="Connect ListenBrainz"):
 
 
 class Account(commands.Cog):
-    def __init__(self, bot: StylusBot) -> None:
+    def __init__(self, bot: LBzBot) -> None:
         self.bot = bot
 
     @app_commands.command(name="login", description="Connect your ListenBrainz account with your user token")
@@ -88,5 +88,5 @@ class Account(commands.Cog):
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
-async def setup(bot: StylusBot) -> None:
+async def setup(bot: LBzBot) -> None:
     await bot.add_cog(Account(bot))

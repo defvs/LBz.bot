@@ -16,9 +16,9 @@ from typing import Any
 
 import pytest
 
-from stylus import art, links
-from stylus.cogs import search
-from stylus.cogs.search import (
+from lbzbot import art, links
+from lbzbot.cogs import search
+from lbzbot.cogs.search import (
     Cards,
     album_global_tracks,
     album_user_tracks,
@@ -38,11 +38,11 @@ from stylus.cogs.search import (
     split_query,
     suggestions,
 )
-from stylus.errors import UserError
-from stylus.http import TTLCache
-from stylus.lb.models import Popularity, StatRecording
-from stylus.library import Library
-from stylus.mb.client import MBArtist, MBRecording, MBReleaseGroup
+from lbzbot.errors import UserError
+from lbzbot.http import TTLCache
+from lbzbot.lb.models import Popularity, StatRecording
+from lbzbot.library import Library
+from lbzbot.mb.client import MBArtist, MBRecording, MBReleaseGroup
 
 FIXTURES = Path(__file__).parent / "fixtures" / "search"
 LB = "https://api.listenbrainz.org/1"
@@ -634,7 +634,7 @@ def test_commons_image_sizes():
 
 def test_two_links_helpers_for_card_heading():
     """Multi-artist credits: one link per artist, join phrases kept."""
-    from stylus.lb.models import ArtistCredit
+    from lbzbot.lb.models import ArtistCredit
     card = search.TrackCard(
         mbid=LET_DOWN, title="Get Lucky", artist="Daft Punk feat. Pharrell Williams",
         credits=(ArtistCredit("Daft Punk", "056e4f3e-d505-4dad-8ec1-d04f521cbb56", " feat. "),
@@ -649,7 +649,7 @@ def test_top_tracks_field_never_empty_for_long_linked_lines():
     """Search links of a long Japanese title make one linked line longer than a field (1,024)."""
     import discord
 
-    from stylus.cogs.search import TopTrack, top_tracks_field
+    from lbzbot.cogs.search import TopTrack, top_tracks_field
 
     title = "猫" * 64
     tracks = [TopTrack((), "ずっと真夜中でいいのに。", title, None, 1000 - i) for i in range(5)]

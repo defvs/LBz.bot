@@ -1,7 +1,7 @@
-# Stylus — design
+# LBz.bot — design
 
 A ListenBrainz Discord bot in the style of .fmbot. Slash commands only (no message content intent).
-Codename: Stylus. Repo: /workspace/stylus (local git, branch `main`).
+Codename: LBz.bot. Repo: /workspace/lbzbot (local git, branch `main`).
 
 ## Requirements (from the owner)
 
@@ -12,26 +12,26 @@ Codename: Stylus. Repo: /workspace/stylus (local git, branch `main`).
 5. Tracks and albums are always written `Artist - Title` / `Artist - Album`.
 6. Low-res cover art from LB / MB / CAA in the embed, full-res on click.
 7. Users connect their ListenBrainz account with their LB user token (from https://listenbrainz.org/settings/).
-8. Runs as a docker container.
+8. Runs as a docker container (compose.yaml).
 
 ## Stack
 
 - Python 3.13, discord.py 2.x (`app_commands`, cogs), aiohttp, aiosqlite, cryptography (Fernet).
 - Tests: pytest + pytest-asyncio; HTTP mocked from recorded fixtures in `tests/fixtures/`;
   live API tests marked `@pytest.mark.live` (opt-in: `pytest -m live`).
-- Entry point: `python -m stylus`.
-- Config from env: `DISCORD_TOKEN` (required), `STYLUS_DB_PATH` (default `./stylus.db`, `/data/stylus.db` in docker),
-  `STYLUS_SECRET_KEY` (Fernet key, required; encrypts LB tokens at rest), `STYLUS_DEV_GUILD_ID` (optional: also sync
-  commands to this guild for instant updates), `STYLUS_LOG_LEVEL` (default INFO), `STYLUS_CONTACT` (optional, goes in
+- Entry point: `python -m lbzbot`.
+- Config from env: `DISCORD_TOKEN` (required), `LBZBOT_DB_PATH` (default `./lbzbot.db`, `/data/lbzbot.db` in docker),
+  `LBZBOT_SECRET_KEY` (Fernet key, required; encrypts LB tokens at rest), `LBZBOT_DEV_GUILD_ID` (optional: also sync
+  commands to this guild for instant updates), `LBZBOT_LOG_LEVEL` (default INFO), `LBZBOT_CONTACT` (optional, goes in
   the MusicBrainz User-Agent).
 
 ## Layout
 
 ```
-stylus/
+lbzbot/
   __main__.py      entry: load config, run bot
   config.py        env config (dataclass)
-  bot.py           Bot subclass: shared http session + clients + db; loads every cog in stylus/cogs; syncs commands
+  bot.py           Bot subclass: shared http session + clients + db; loads every cog in lbzbot/cogs; syncs commands
   http.py          shared aiohttp session, User-Agent, per-host rate limiting (MB: 1 req/s), retries, small TTL cache
   lb/client.py     ListenBrainz API client (typed results from lb/models.py)
   lb/models.py     dataclasses: Listen, Track, Artist, ReleaseGroup, Recording, StatsPage, ...

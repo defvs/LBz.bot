@@ -1,9 +1,9 @@
-"""ListenBrainz API client. All methods return typed models from `stylus.lb.models`.
+"""ListenBrainz API client. All methods return typed models from `lbzbot.lb.models`.
 
 Token-gated endpoints (metadata lookup, popularity) take `token=`: the invoking user's own stored token.
-Without one, LB's 401 is raised as `stylus.errors.TokenRequired` (a UserError asking them to /login).
+Without one, LB's 401 is raised as `lbzbot.errors.TokenRequired` (a UserError asking them to /login).
 
-Errors come from `stylus.http`: `NotFound` (unknown user / entity), `Unauthorized` (bad token),
+Errors come from `lbzbot.http`: `NotFound` (unknown user / entity), `Unauthorized` (bad token),
 `RateLimited`, `ServiceUnavailable`, or plain `HttpError`.
 """
 
@@ -13,9 +13,9 @@ from collections.abc import Iterable
 from typing import Any
 from urllib.parse import quote
 
-from stylus.errors import TokenRequired
-from stylus.http import _MISS, HttpClient, HttpError, TTLCache, Unauthorized
-from stylus.lb.models import (
+from lbzbot.errors import TokenRequired
+from lbzbot.http import _MISS, HttpClient, HttpError, TTLCache, Unauthorized
+from lbzbot.lb.models import (
     ArtistMetadata,
     EntityListeners,
     Listen,

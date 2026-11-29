@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from stylus.http import HttpClient
-from stylus.lb.models import ArtistCredit
+from lbzbot.http import HttpClient
+from lbzbot.lb.models import ArtistCredit
 
 MB_ROOT = "https://musicbrainz.org/ws/2"
 TTL_SEARCH = 600

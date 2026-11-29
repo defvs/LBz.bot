@@ -1,0 +1,12 @@
+services:
+  lbzbot:
+    build: .
+    image: lbzbot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - lbzbot-data:/data
+    init: true
+
+volumes:
+  lbzbot-data:

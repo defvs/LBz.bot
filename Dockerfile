@@ -14,22 +14,22 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-install-project
 
 COPY README.md ./
-COPY stylus ./stylus
+COPY lbzbot ./lbzbot
 # The project itself is always rebuilt (uv would reuse a cached wheel of the same version).
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-editable --reinstall-package stylus --refresh-package stylus
+    uv sync --frozen --no-dev --no-editable --reinstall-package lbzbot --refresh-package lbzbot
 
 
 FROM python:3.13-slim
-RUN groupadd --system --gid 568 stylus \
- && useradd --system --uid 568 --gid 568 --home-dir /data --no-create-home --shell /usr/sbin/nologin stylus \
+RUN groupadd --system --gid 568 lbzbot \
+ && useradd --system --uid 568 --gid 568 --home-dir /data --no-create-home --shell /usr/sbin/nologin lbzbot \
  && install -d -o 568 -g 568 -m 750 /data
 COPY --from=build /app/.venv /app/.venv
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    STYLUS_DB_PATH=/data/stylus.db
+    LBZBOT_DB_PATH=/data/lbzbot.db
 USER 568:568
 WORKDIR /data
 VOLUME ["/data"]
-CMD ["python", "-m", "stylus"]
+CMD ["python", "-m", "lbzbot"]

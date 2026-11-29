@@ -14,10 +14,10 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from stylus import art, embeds
-from stylus.art import CoverArt
-from stylus.cogs import stats
-from stylus.cogs.stats import (
+from lbzbot import art, embeds
+from lbzbot.art import CoverArt
+from lbzbot.cogs import stats
+from lbzbot.cogs.stats import (
     KINDS,
     MAX_ITEMS,
     RANGE_CHOICES,
@@ -27,11 +27,11 @@ from stylus.cogs.stats import (
     range_bounds,
     top_page_count,
 )
-from stylus.errors import UserError
-from stylus.http import NotFound
-from stylus.lb.client import ListenBrainzClient
-from stylus.lb.models import Listen, StatArtist, StatRecording, StatReleaseGroup, StatsPage, StatsRange
-from stylus.services import Services
+from lbzbot.errors import UserError
+from lbzbot.http import NotFound
+from lbzbot.lb.client import ListenBrainzClient
+from lbzbot.lb.models import Listen, StatArtist, StatRecording, StatReleaseGroup, StatsPage, StatsRange
+from lbzbot.services import Services
 
 FIXTURES = Path(__file__).parent / "fixtures" / "stats"
 NOW = datetime(2026, 11, 29, 12, 0, tzinfo=UTC)

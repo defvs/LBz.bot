@@ -1,4 +1,4 @@
-# Stylus API research notes
+# LBz.bot API research notes
 
 Verified live on 2026-11-29 unless tagged `[docs]` (from official docs / LB source, not exercised live) or `[unverified]`.
 Trimmed real responses are in `docs/research/samples/` (referenced as `samples/<file>`).
@@ -6,7 +6,7 @@ No LB user token was available during research, so everything behind a token (me
 validate-token success) is `[docs]`. Plan on a recorded-fixture refresh once a token exists (`pytest -m live`).
 
 Base URL: `https://api.listenbrainz.org` (all `/1/...` paths). Always send a descriptive User-Agent
-(`Stylus/<ver> (<contact>)`); MusicBrainz requires one.
+(`LBz.bot/<ver> (<contact>)`); MusicBrainz requires one.
 
 ---
 
@@ -23,7 +23,7 @@ Base URL: `https://api.listenbrainz.org` (all `/1/...` paths). Always send a des
   - ALL `/1/popularity/*` (top-recordings-for-artist, top-release-groups-for-artist, POST recording/artist/release/release-group):
     `401 {"code":401,"error":"Due to bad actors and AI scrapers ... you need to provide an Auth token for this endpoint. Sorry for this mess."}`
   - Any valid user token works. For lookups on users without a linked token (`username` option) the bot needs its own
-    LB account token (env, e.g. `STYLUS_LB_TOKEN`); otherwise degrade gracefully (no popularity counts, no playing-now mapping).
+    LB account token (env, e.g. `LBZBOT_LB_TOKEN`); otherwise degrade gracefully (no popularity counts, no playing-now mapping).
 - `GET /1/validate-token` with `Authorization: Token <t>`:
   valid `{"code":200,"message":"Token valid.","valid":true,"user_name":"<MB username>"}`;
   invalid is **HTTP 200** `{"code":200,"message":"Token invalid.","valid":false}` (check `valid`, not status; verified with a bogus token);
@@ -35,7 +35,7 @@ Base URL: `https://api.listenbrainz.org` (all `/1/...` paths). Always send a des
 - **Gotcha (hit it): a burst of ~60 parallel requests got my IPv6 address silently blocked by the whole MetaBrainz edge
   (api.listenbrainz.org, musicbrainz.org, coverartarchive.org: TLS EOF / curl exit 35, not a 429) for 15+ min while IPv4 kept working.**
   The bot must throttle client-side (token bucket well under 30/10 s), keep concurrency low, and treat connection resets as
-  "blocked, back off", not retry-storm. Consider forcing IPv4 (`aiohttp.TCPConnector(family=socket.AF_INET)`) on the NAS.
+  "blocked, back off", not retry-storm. Consider forcing IPv4 (`aiohttp.TCPConnector(family=socket.AF_INET)`) on the host.
 - Error bodies are JSON `{"code": int, "error": str}` (`samples/error_bodies.json`):
   unknown user `404 "Cannot find user: <u>"` (every `/user/{u}/..` and `/stats/user/{u}/..`); bad range `400 "Invalid range: x"`;
   bad MBID `400 "<x> mbid format invalid."` / `"Release group mbid <x> is not valid."`; `max_ts`>=`min_ts` problems `400`.
@@ -224,7 +224,7 @@ URL forms (all verified; host `coverartarchive.org`):
 
 Base `https://musicbrainz.org/ws/2/`, always `fmt=json` (else XML). Samples: `samples/mb_search_*.json`, `samples/mb_lookup_*.json`.
 
-- **Rules:** custom `User-Agent: Stylus/0.1 ( contact )` required (generic UAs get blocked); **1 request/second average per IP**, serialise all MB calls through one limiter. Observed headers `x-ratelimit-limit: 400`, `x-ratelimit-zone: global` (zone-wide shedding). Under load MB returns **`503 {"error":"The MusicBrainz web server is currently busy. Please try again later."}` with `Retry-After: 1`** even at 1 req/s (hit 4 of ~35 calls in testing, query-independent) -> retry after `Retry-After` up to 3 times. Search latency 0.1-0.2 s.
+- **Rules:** custom `User-Agent: LBz.bot/0.1 ( contact )` required (generic UAs get blocked); **1 request/second average per IP**, serialise all MB calls through one limiter. Observed headers `x-ratelimit-limit: 400`, `x-ratelimit-zone: global` (zone-wide shedding). Under load MB returns **`503 {"error":"The MusicBrainz web server is currently busy. Please try again later."}` with `Retry-After: 1`** even at 1 req/s (hit 4 of ~35 calls in testing, query-independent) -> retry after `Retry-After` up to 3 times. Search latency 0.1-0.2 s.
 - Search: `GET /ws/2/{artist|release-group|recording}?query=<lucene>&fmt=json&limit=N&offset=O` (limit max 100; response `{created,count,offset,<plural>:[{...,"score":0-100}]}`).
   - Always send the query through a URL-encoder (`params={"query": q}`).
   - Quote phrases and use fields to avoid junk. Verified results:
@@ -279,13 +279,13 @@ LB, MB and CAA host no artist photos. Two keyless chains that work (verified end
 
 1. Treat `mbid_mapping` as the source of truth for listens and stats `artists[]/artist_mbids`; every MBID/caa field is optional. Model all of them `| None` and test with an unmapped entry.
 2. `/lb`: call `playing-now`; if `count==0` use `listens?count=1`. Playing-now has NO mbid_mapping and no timestamp: map via `additional_info.recording_mbid` -> `/1/metadata/recording/`, else `/1/metadata/lookup/` (needs a token) -> else MB search; cache by artist+track+release.
-3. Get a bot-owned LB token (env `STYLUS_LB_TOKEN`) for token-gated endpoints (`metadata/lookup`, `popularity/*`); use users' own tokens for their feedback writes. Never log tokens; `validate-token` returns 200 with `valid:false` on bad tokens.
+3. Get a bot-owned LB token (env `LBZBOT_LB_TOKEN`) for token-gated endpoints (`metadata/lookup`, `popularity/*`); use users' own tokens for their feedback writes. Never log tokens; `validate-token` returns 200 with `valid:false` on bad tokens.
 4. Stats `range`: expose all 9 values (this_week, this_month, this_year, week, month, quarter, half_yearly, year, all_time) with "This/Last" labels; they are calendar-aligned, there is no rolling 7/30 days. Default `all_time`? (LB default) - consider `this_week`/`month` since all_time is ~monthly stale.
 5. Handle `204` (empty body) and `count==0` for stats; show a plain "no stats yet" embed. Footer: `last_updated`. Warn nothing else.
 6. Albums = stats `release-groups` (link `/album/{release_group_mbid}/`); tracks = `recordings` (`/track/{recording_mbid}/`); artists `/artist/{artist_mbid}/`. `recordings[]` rows carry `release_mbid` only, so link the album part via `/release/{release_mbid}/`.
 7. Missing MBID -> LB search link `https://listenbrainz.org/search/?search_term=<artist title>&search_type=<artist|album|track>`; the LB site returns 200 for everything, so never "check" links by status code.
 8. Display name: join `artists[].artist_credit_name + join_phrase`, fall back to `artist_name`; title from `recording_name`/`release_group_name`/`track_name`; always `Artist - Title`.
-9. Search: MB only (no LB search API). Use fielded Lucene (`recording:"x" AND artist:"y"`, `releasegroup:"x" AND artist:"y"`, `artist:"x"`), quote/escape input, `limit=25`, filter/dedupe recordings, ranking by popularity when a token exists. One global 1 req/s limiter, retry 503 honouring `Retry-After`, send `Stylus/x ( contact )` UA.
+9. Search: MB only (no LB search API). Use fielded Lucene (`recording:"x" AND artist:"y"`, `releasegroup:"x" AND artist:"y"`, `artist:"x"`), quote/escape input, `limit=25`, filter/dedupe recordings, ranking by popularity when a token exists. One global 1 req/s limiter, retry 503 honouring `Retry-After`, send `LBz.bot/x ( contact )` UA.
 10. Throttle LB client-side (30 req/10 s unauth, read `X-RateLimit-Remaining/-Reset-In`), keep concurrency small, back off on connection resets (an IP got blocked by a burst), consider IPv4-only. Cache: stats 5-10 min, metadata/lookups hours, CAA/Wikimedia misses days.
 11. Covers: thumbnail `https://coverartarchive.org/release/{caa_release_mbid}/{caa_id}-250.jpg` (500 for the large `/lb` image), full-res link `...-1200.jpg`. NEVER use unlisted suffixes (`front-300`, `front-small`) or `{caa_id}.jpg`/`front` in an embed: they return the original (up to 17 MB). 3-hop redirect, ~1.2 s: test that Discord renders it, else resolve server-side once and cache. If no `caa_id`: `release-group/{rg}/front-250`, 404 = no art (cache).
 12. Album/track page data without MB: `/1/stats/release-group/{rg}/listeners` (global plays/listeners + caa ids, keyless), `/1/metadata/recording|release_group|artist/` (tags, year, area, links, no rate limit issue). Global recording plays need `POST /1/popularity/recording` (token).

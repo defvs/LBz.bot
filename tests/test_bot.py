@@ -10,9 +10,9 @@ from typing import Any
 
 from cryptography.fernet import Fernet
 
-from stylus import bot as bot_mod
-from stylus.bot import StylusBot, install_stop_signals, same_commands
-from stylus.config import Config
+from lbzbot import bot as bot_mod
+from lbzbot.bot import LBzBot, install_stop_signals, same_commands
+from lbzbot.config import Config
 
 
 def as_registered(payload: dict[str, Any], i: int) -> dict[str, Any]:
@@ -23,10 +23,10 @@ def as_registered(payload: dict[str, Any], i: int) -> dict[str, Any]:
             "default_permission": True, "nsfw": False}
 
 
-async def make_bot(tmp_path, dev_guild: int | None = None) -> StylusBot:
+async def make_bot(tmp_path, dev_guild: int | None = None) -> LBzBot:
     config = Config(discord_token="x", secret_key=Fernet.generate_key().decode(),
-                    db_path=str(tmp_path / "stylus.db"), dev_guild_id=dev_guild)
-    bot = StylusBot(config)
+                    db_path=str(tmp_path / "lbzbot.db"), dev_guild_id=dev_guild)
+    bot = LBzBot(config)
     await bot.db.connect()
     for module in bot_mod.cog_modules():
         await bot.load_extension(module)
@@ -36,7 +36,7 @@ async def make_bot(tmp_path, dev_guild: int | None = None) -> StylusBot:
 class FakeSync:
     """Stands in for the tree's Discord calls: what Discord has registered, and every sync made."""
 
-    def __init__(self, bot: StylusBot, registered: list[dict[str, Any]]) -> None:
+    def __init__(self, bot: LBzBot, registered: list[dict[str, Any]]) -> None:
         self.registered = {None: registered}
         self.synced: list[int | None] = []
         tree = bot.tree
@@ -55,7 +55,7 @@ class FakeSync:
         tree.sync = sync  # type: ignore[method-assign]
 
 
-def registered_now(bot: StylusBot) -> list[dict[str, Any]]:
+def registered_now(bot: LBzBot) -> list[dict[str, Any]]:
     return [as_registered(c.to_dict(bot.tree), i) for i, c in enumerate(bot.tree.get_commands())]
 
 
@@ -94,7 +94,7 @@ async def test_dev_guild_commands_cleared_when_unset(tmp_path):
     assert fake.synced == [42] and fake.registered[42]
     await bot.close()
 
-    bot = await make_bot(tmp_path, dev_guild=None)  # restarted without STYLUS_DEV_GUILD_ID
+    bot = await make_bot(tmp_path, dev_guild=None)  # restarted without LBZBOT_DEV_GUILD_ID
     fake2 = FakeSync(bot, registered=registered_now(bot))
     fake2.registered[42] = fake.registered[42]
     try:

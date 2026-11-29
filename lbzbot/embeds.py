@@ -13,13 +13,13 @@ from urllib.parse import urlsplit
 
 import discord
 
-from stylus import links
-from stylus.art import CoverArt
-from stylus.errors import UserError
-from stylus.http import HttpError, NotFound, RateLimited, Unauthorized
-from stylus.lb.models import (ArtistCredit, ArtistCreditMeta, ArtistMetadata, RecordingMetadata,
+from lbzbot import links
+from lbzbot.art import CoverArt
+from lbzbot.errors import UserError
+from lbzbot.http import HttpError, NotFound, RateLimited, Unauthorized
+from lbzbot.lb.models import (ArtistCredit, ArtistCreditMeta, ArtistMetadata, RecordingMetadata,
                               ReleaseGroupMetadata, StatArtist, StatReleaseGroup)
-from stylus.mb.client import MBArtist, MBRecording, MBReleaseGroup
+from lbzbot.mb.client import MBArtist, MBRecording, MBReleaseGroup
 
 log = logging.getLogger(__name__)
 

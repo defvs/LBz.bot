@@ -1,4 +1,4 @@
-# Discord platform notes for Stylus
+# Discord platform notes for LBz.bot
 
 Researched 2026-11-29. Sources: official docs source (github.com/discord/discord-api-docs, shallow clone in `docs/research/_src/`),
 discord.py source (`_src/discord.py`, master = 2.8.0a) and its release notes, PyPI, and a few live measurements.
@@ -170,7 +170,7 @@ from discord import app_commands
 # or @app_commands.guild_install / @app_commands.user_install / @app_commands.guild_only / dm_only / private_channel_only
 ```
 
-Tree/bot-wide defaults (best for Stylus: every command works everywhere, no per-command decorator):
+Tree/bot-wide defaults (best for LBz.bot: every command works everywhere, no per-command decorator):
 
 ```python
 bot = commands.Bot(
@@ -240,14 +240,14 @@ bot = commands.Bot(
 ### 4.1 Response timing, defer, followups **[doc + src]**
 
 - Initial response within **3 s** or the token is invalidated ("Unknown interaction", HTTP 404 / code 10062); the token then lives **15 min**.
-- `await interaction.response.defer(ephemeral=True, thinking=True)` for slash commands: shows "Stylus is thinking..."; the ephemeral flag you choose here is
+- `await interaction.response.defer(ephemeral=True, thinking=True)` for slash commands: shows "LBz.bot is thinking..."; the ephemeral flag you choose here is
   **fixed for the first followup/edit**: "the ephemeral flag will be ignored, and the value you provided in the initial defer response will be preserved"
   **[doc]**. After defer, the first `interaction.followup.send(...)` (or `edit_original_response`) fills the thinking message. Later followups can choose
   their own `ephemeral=`.
 - `defer()` is only valid for application commands, components and modal submits; **not for autocomplete**. For components, `defer()` without `thinking`
   acknowledges silently (no loading text) and you then `edit_original_response`.
 - `InteractionResponded` is raised if you respond twice; check `interaction.response.is_done()` in error handlers.
-- Policy for Stylus: defer with `thinking=True` immediately in any command that calls LB/MB/CAA (cheap, avoids the 3 s race); `ephemeral=True` for errors and
+- Policy for LBz.bot: defer with `thinking=True` immediately in any command that calls LB/MB/CAA (cheap, avoids the 3 s race); `ephemeral=True` for errors and
   account commands, public for the data commands.
 
 ### 4.2 Modal for the LB token **[src]**
@@ -313,7 +313,7 @@ async def login(self, interaction):
   one for "range" or "result picker" in search; value must be <=100 chars (store an index or MBID, not full names).
 - Limits: 5 buttons per row, 5 rows (discord.py layouts these automatically via `row=`); 25 items per View.
 - `View.on_error(interaction, error, item)` handles exceptions inside item callbacks; the tree's `on_error` does **not** see them. `Modal.on_error` likewise.
-- Components V2 (`ui.LayoutView`, since 2.6) is a different message mode that disables `content`/`embeds`; Stylus uses embeds, so use classic `View`.
+- Components V2 (`ui.LayoutView`, since 2.6) is a different message mode that disables `content`/`embeds`; LBz.bot uses embeds, so use classic `View`.
 
 ### 4.5 Command sync **[doc + src]**
 
@@ -324,8 +324,8 @@ async def login(self, interaction):
   in practice it is quick but not guaranteed, say "minutes").
 - When to sync: only when command definitions changed, not on every start. A docker restart loop that syncs every time can hit rate limits. Cheap approach: in
   `setup_hook`, build the payload with `[c.to_dict(bot.tree) for c in bot.tree.get_commands()]`, hash it, compare with a hash in the sqlite db, sync only if
-  different. Or sync from an explicit CLI flag/command (`python -m stylus --sync`); the bot has no message commands, so no `!sync`.
-- Dev guild (`STYLUS_DEV_GUILD_ID`): `bot.tree.copy_global_to(guild=g)` then `sync(guild=g)` gives instant updates but **the same commands then appear twice**
+  different. Or sync from an explicit CLI flag/command (`python -m lbzbot --sync`); the bot has no message commands, so no `!sync`.
+- Dev guild (`LBZBOT_DEV_GUILD_ID`): `bot.tree.copy_global_to(guild=g)` then `sync(guild=g)` gives instant updates but **the same commands then appear twice**
   in that guild (guild copy + global one) and the guild copy ignores `integration_types/contexts`. For a clean dev experience sync **only** to the dev guild
   while developing, or accept duplicates; do not sync guild copies in production.
 - `CommandTree.sync` raises `CommandSyncFailure` (400, bad payload: name/description/choice limits), `Forbidden` (missing `applications.commands`),
@@ -345,7 +345,7 @@ async def login(self, interaction):
 ### 4.7 Error handling **[src]**
 
 ```python
-class StylusTree(app_commands.CommandTree):
+class LBzTree(app_commands.CommandTree):
     async def on_error(self, interaction, error):  # or @bot.tree.error
         err = getattr(error, "original", error)    # CommandInvokeError wraps the real exception in .original
         embed = embeds.error(...)                   # friendly, no stack traces, no tokens
@@ -373,7 +373,7 @@ class StylusTree(app_commands.CommandTree):
   Message Content, Server Members and Presence are the privileged ones (`events/gateway.mdx`); do not enable them in the portal.
 - discord.py: `intents=discord.Intents.none()` works for a slash-only bot **[src]** (`Intents.default()` = everything except members, presences,
   message_content, which is also fine but opens more event traffic). The `guilds` intent docs say "highly advisable to leave enabled": it is what populates
-  `bot.guilds`, `interaction.guild` and the channel cache. Stylus does not read them, but `Intents(guilds=True)` is the safe minimal choice if any code ever
+  `bot.guilds`, `interaction.guild` and the channel cache. LBz.bot does not read them, but `Intents(guilds=True)` is the safe minimal choice if any code ever
   uses `interaction.guild`/`interaction.channel`. With `commands.Bot` and a non-mention prefix, discord.py logs a message-content warning; use
   `command_prefix=commands.when_mentioned` (no warning) or `discord.Client` + `CommandTree`.
 - `Intents.members` would also be needed to see `discord.Member` details of arbitrary users; we do not need it (resolved option data is in the interaction).

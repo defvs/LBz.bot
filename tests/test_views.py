@@ -7,8 +7,8 @@ from types import SimpleNamespace
 import discord
 import pytest
 
-from stylus.http import ServiceUnavailable
-from stylus.views import Paginator
+from lbzbot.http import ServiceUnavailable
+from lbzbot.views import Paginator
 
 
 def fake_interaction(edits: list[dict]) -> SimpleNamespace:

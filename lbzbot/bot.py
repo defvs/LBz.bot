@@ -1,4 +1,4 @@
-"""The Discord bot: shared services + db, loads every cog in stylus/cogs, syncs commands."""
+"""The Discord bot: shared services + db, loads every cog in lbzbot/cogs, syncs commands."""
 
 from __future__ import annotations
 
@@ -13,18 +13,18 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-import stylus.cogs
-from stylus import embeds, replies
-from stylus.config import Config
-from stylus.db import Database
-from stylus.errors import UserError
-from stylus.http import HttpError
-from stylus.services import Services
+import lbzbot.cogs
+from lbzbot import embeds, replies
+from lbzbot.config import Config
+from lbzbot.db import Database
+from lbzbot.errors import UserError
+from lbzbot.http import HttpError
+from lbzbot.services import Services
 
 log = logging.getLogger(__name__)
 
 
-class StylusTree(app_commands.CommandTree):
+class LBzTree(app_commands.CommandTree):
     async def on_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError) -> None:
         err: BaseException = getattr(error, "original", error)
         if isinstance(err, discord.NotFound) and err.code == 10062:
@@ -90,16 +90,16 @@ def same_commands(local: Iterable[Any], remote: Iterable[dict[str, Any]], tree: 
 
 
 def cog_modules() -> list[str]:
-    return sorted(f"stylus.cogs.{m.name}" for m in pkgutil.iter_modules(stylus.cogs.__path__) if not m.name.startswith("_"))
+    return sorted(f"lbzbot.cogs.{m.name}" for m in pkgutil.iter_modules(lbzbot.cogs.__path__) if not m.name.startswith("_"))
 
 
-class StylusBot(commands.Bot):
+class LBzBot(commands.Bot):
     def __init__(self, config: Config) -> None:
         super().__init__(
             command_prefix=commands.when_mentioned,
             intents=discord.Intents(guilds=True),
             help_command=None,
-            tree_cls=StylusTree,
+            tree_cls=LBzTree,
             allowed_mentions=discord.AllowedMentions.none(),
             allowed_installs=app_commands.AppInstallationType(guild=True, user=True),
             allowed_contexts=app_commands.AppCommandContext(guild=True, dm_channel=True, private_channel=True),
@@ -179,7 +179,7 @@ def run(config: Config) -> None:
 
 async def serve(config: Config) -> None:
     """Run until the gateway closes; SIGTERM / SIGINT close the bot cleanly (sessions, database)."""
-    bot = StylusBot(config)
+    bot = LBzBot(config)
     install_stop_signals(bot)
     async with bot:
         await bot.start(config.discord_token)

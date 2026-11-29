@@ -22,7 +22,7 @@ from typing import Any
 HERE = Path(__file__).parent
 LB = "https://api.listenbrainz.org/1"
 MB = "https://musicbrainz.org/ws/2"
-UA = "Stylus-tests/0.1 ( fixture recorder )"
+UA = "LBz.bot-tests/0.1 ( fixture recorder )"
 
 RADIOHEAD = "a74b1b7f-71a5-4011-9441-d0b5e4122711"
 OK_COMPUTER = "b1392450-e666-3926-a536-22c65f834433"

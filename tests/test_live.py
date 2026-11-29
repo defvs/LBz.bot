@@ -4,16 +4,16 @@ import os
 
 import pytest
 
-from stylus.cogs.nowplaying import build_now_playing_embed, fetch_now_playing
-from stylus.errors import UserError
-from stylus.services import Services
+from lbzbot.cogs.nowplaying import build_now_playing_embed, fetch_now_playing
+from lbzbot.errors import UserError
+from lbzbot.services import Services
 
 pytestmark = pytest.mark.live
 
 
 @pytest.fixture
 async def live():
-    s = Services.create(force_ipv4=os.environ.get("STYLUS_FORCE_IPV4") == "1")
+    s = Services.create(force_ipv4=os.environ.get("LBZBOT_FORCE_IPV4") == "1")
     yield s
     await s.close()
 
@@ -27,7 +27,7 @@ async def test_lb_rob(live):
 
 async def test_unknown_user(live):
     with pytest.raises(UserError, match="was not found"):
-        await fetch_now_playing(live, "nonexistent-stylus-user-xyz")
+        await fetch_now_playing(live, "nonexistent-lbzbot-user-xyz")
 
 
 async def test_stats_and_metadata(live):

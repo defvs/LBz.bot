@@ -16,13 +16,13 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from stylus import accounts, art, embeds, links, replies
-from stylus.accounts import TokenSource
-from stylus.art import CoverArt
-from stylus.cogs.nowplaying import map_track
-from stylus.errors import TokenRequired, UserError
-from stylus.http import _MISS, HttpError, NotFound, TTLCache
-from stylus.lb.models import (
+from lbzbot import accounts, art, embeds, links, replies
+from lbzbot.accounts import TokenSource
+from lbzbot.art import CoverArt
+from lbzbot.cogs.nowplaying import map_track
+from lbzbot.errors import TokenRequired, UserError
+from lbzbot.http import _MISS, HttpError, NotFound, TTLCache
+from lbzbot.lb.models import (
     ArtistCredit,
     EntityListeners,
     Feedback,
@@ -32,15 +32,15 @@ from stylus.lb.models import (
     StatReleaseGroup,
     Track,
 )
-from stylus.library import Kind, Library, LibraryCache, norm, words
-from stylus.mb.client import MBArtist, MBRecording, MBRelease, MBReleaseGroup, lucene_escape
-from stylus.services import Services
-from stylus.views import OwnerView
+from lbzbot.library import Kind, Library, LibraryCache, norm, words
+from lbzbot.mb.client import MBArtist, MBRecording, MBRelease, MBReleaseGroup, lucene_escape
+from lbzbot.services import Services
+from lbzbot.views import OwnerView
 
 if TYPE_CHECKING:
     from argparse import ArgumentParser, Namespace
 
-    from stylus.bot import StylusBot
+    from lbzbot.bot import LBzBot
 
 log = logging.getLogger(__name__)
 
@@ -1359,7 +1359,7 @@ def suggestions(lib: Library | None, current: str, limit: int = 25) -> list[app_
 
 
 class SearchCog(commands.Cog):
-    def __init__(self, bot: StylusBot) -> None:
+    def __init__(self, bot: LBzBot) -> None:
         self.bot = bot
         self._cards: Cards | None = None
         self._warming: dict[str, asyncio.Task[Any]] = {}
@@ -1443,7 +1443,7 @@ class SearchCog(commands.Cog):
         return await self._complete(interaction, current, "artists")
 
 
-async def setup(bot: StylusBot) -> None:
+async def setup(bot: LBzBot) -> None:
     await bot.add_cog(SearchCog(bot))
 
 

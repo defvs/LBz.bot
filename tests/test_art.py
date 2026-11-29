@@ -1,5 +1,5 @@
-from stylus import art
-from stylus.lb.models import Track
+from lbzbot import art
+from lbzbot.lb.models import Track
 from tests.conftest import url
 
 

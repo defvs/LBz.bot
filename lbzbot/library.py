@@ -13,9 +13,9 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-from stylus.http import _MISS, TTLCache
-from stylus.lb.client import STATS_MAX_COUNT, ListenBrainzClient
-from stylus.lb.models import StatArtist, StatRecording, StatReleaseGroup, StatsRange
+from lbzbot.http import _MISS, TTLCache
+from lbzbot.lb.client import STATS_MAX_COUNT, ListenBrainzClient
+from lbzbot.lb.models import StatArtist, StatRecording, StatReleaseGroup, StatsRange
 
 Kind = Literal["artists", "release_groups", "recordings"]
 NOUNS: dict[Kind, str] = {"artists": "artists", "release_groups": "albums", "recordings": "tracks"}

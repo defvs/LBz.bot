@@ -15,7 +15,7 @@ from urllib.parse import urlencode, urlsplit
 
 import aiohttp
 
-from stylus import __version__
+from lbzbot import __version__
 
 log = logging.getLogger(__name__)
 
@@ -50,7 +50,7 @@ class ServiceUnavailable(HttpError):
 
 
 def user_agent(contact: str | None = None) -> str:
-    base = f"Stylus/{__version__}"
+    base = f"LBz.bot/{__version__}"
     return f"{base} ( {contact} )" if contact else base
 
 
@@ -189,7 +189,7 @@ CACHE_MAX_BYTES = 24 * 1024 * 1024
 
 
 class HttpClient:
-    """Wraps one aiohttp session. All Stylus API clients go through `request()`."""
+    """Wraps one aiohttp session. All LBz.bot API clients go through `request()`."""
 
     def __init__(
         self,

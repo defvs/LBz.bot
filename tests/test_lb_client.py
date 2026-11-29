@@ -1,9 +1,9 @@
 import pytest
 
-from stylus.errors import TokenRequired
-from stylus.http import NotFound
-from stylus.lb.client import API_ROOT as LB
-from stylus.lb.models import StatsRange
+from lbzbot.errors import TokenRequired
+from lbzbot.http import NotFound
+from lbzbot.lb.client import API_ROOT as LB
+from lbzbot.lb.models import StatsRange
 from tests.conftest import load, url
 
 SOME_RESOLVE = "30d08f4c-d825-4ae1-b79c-44242cddd7c0"
@@ -139,7 +139,7 @@ async def test_feedback(services, mocked):
 
 
 async def test_mb_search(services, mocked):
-    from stylus.mb.client import MB_ROOT
+    from lbzbot.mb.client import MB_ROOT
     mocked.get(url(f"{MB_ROOT}/artist"), payload=load("mb_search_artist"))
     mocked.get(url(f"{MB_ROOT}/release-group"), payload=load("mb_search_release_group"))
     mocked.get(url(f"{MB_ROOT}/recording"), payload=load("mb_search_recording"))

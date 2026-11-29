@@ -3,9 +3,9 @@ import time
 
 import pytest
 
-from stylus.cogs.nowplaying import FeedbackView, build_now_playing_embed, fetch_now_playing, render_lb
-from stylus.errors import UserError
-from stylus.lb.client import API_ROOT as LB
+from lbzbot.cogs.nowplaying import FeedbackView, build_now_playing_embed, fetch_now_playing, render_lb
+from lbzbot.errors import UserError
+from lbzbot.lb.client import API_ROOT as LB
 from tests.conftest import load
 
 SOME_RESOLVE = "30d08f4c-d825-4ae1-b79c-44242cddd7c0"
@@ -139,7 +139,7 @@ def _token(value: str | None):
 
 async def test_feedback_reads_the_token_at_click_time(db):
     """A /lb message sent before /logout or a re-link must not keep using the old token."""
-    from stylus import accounts
+    from lbzbot import accounts
 
     await db.set_user(42, "rob", "old-token")
     source = accounts.token_source(db, await db.get_user(42))
@@ -155,7 +155,7 @@ async def test_feedback_reads_the_token_at_click_time(db):
 async def test_feedback_after_logout_disables_the_buttons(services, mocked):
     from types import SimpleNamespace
 
-    from stylus.cogs.nowplaying import RELINK
+    from lbzbot.cogs.nowplaying import RELINK
 
     mock_user(mocked, score=1)
     _, view, _ = await render_lb(services, "rob", owner_id=42, owner_token=_token(None))

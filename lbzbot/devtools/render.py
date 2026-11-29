@@ -1,16 +1,16 @@
 """Run a command's embed builder against the live APIs, without Discord, and print the embed as JSON.
 
-    python -m stylus.devtools.render lb --username rob
-    python -m stylus.devtools.render lb --username rob --check          # also fetch every link / image
-    python -m stylus.devtools.render lb --username rob --post CHANNEL   # post to a Discord channel (REST)
+    python -m lbzbot.devtools.render lb --username rob
+    python -m lbzbot.devtools.render lb --username rob --check          # also fetch every link / image
+    python -m lbzbot.devtools.render lb --username rob --post CHANNEL   # post to a Discord channel (REST)
 
 Cogs add commands by defining `register_renders(register)` and calling
 `register(name, help, add_arguments(parser), async run(services, args) -> (embed, view | None))`.
 
 Renderers get `args.invoker_token` (the simulated invoker's LB token, set with --as-logged-in, else None).
 
-Env: STYLUS_FORCE_IPV4=1, STYLUS_CONTACT, STYLUS_RENDER_LB_TOKEN_FILE (default ~/.config/stylus/lb_token),
-STYLUS_TOKEN_FILE (Discord bot token file for --post, default ~/.config/stylus/discord_token).
+Env: LBZBOT_FORCE_IPV4=1, LBZBOT_CONTACT, LBZBOT_RENDER_LB_TOKEN_FILE (default ~/.config/lbzbot/lb_token),
+LBZBOT_TOKEN_FILE (Discord bot token file for --post, default ~/.config/lbzbot/discord_token).
 """
 
 from __future__ import annotations
@@ -31,8 +31,8 @@ from typing import Any
 import aiohttp
 import discord
 
-from stylus.bot import cog_modules
-from stylus.services import Services
+from lbzbot.bot import cog_modules
+from lbzbot.services import Services
 
 RunFn = Callable[[Services, argparse.Namespace], Awaitable[tuple[discord.Embed, discord.ui.View | None]]]
 
@@ -89,7 +89,7 @@ OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]*)"')
 async def check_urls(pages: set[str], images: set[str], *, force_ipv4: bool) -> list[dict[str, Any]]:
     connector = aiohttp.TCPConnector(family=2 if force_ipv4 else 0)
     results = []
-    async with aiohttp.ClientSession(connector=connector, headers={"User-Agent": "Stylus-devtools"},
+    async with aiohttp.ClientSession(connector=connector, headers={"User-Agent": "LBz.bot-devtools"},
                                      timeout=aiohttp.ClientTimeout(total=60)) as session:
         for url in sorted(pages) + sorted(images):
             kind = "image" if url in images else "page"
@@ -119,19 +119,19 @@ def timing(trace: list[dict[str, Any]], started: float, elapsed: float) -> dict[
 
 
 def _invoker_token() -> str:
-    path = Path(os.environ.get("STYLUS_RENDER_LB_TOKEN_FILE", "~/.config/stylus/lb_token")).expanduser()
+    path = Path(os.environ.get("LBZBOT_RENDER_LB_TOKEN_FILE", "~/.config/lbzbot/lb_token")).expanduser()
     return path.read_text().strip()
 
 
 def _discord_token() -> str:
-    path = Path(os.environ.get("STYLUS_TOKEN_FILE", "~/.config/stylus/discord_token")).expanduser()
+    path = Path(os.environ.get("LBZBOT_TOKEN_FILE", "~/.config/lbzbot/discord_token")).expanduser()
     return path.read_text().strip()
 
 
 async def post_to_discord(channel_id: str, embed_dict: dict[str, Any], *, force_ipv4: bool,
                           wait: float = 20.0) -> dict[str, Any]:
     """Post the embed with the bot token (REST only), then read it back to see what Discord fetched."""
-    headers = {"Authorization": f"Bot {_discord_token()}", "User-Agent": "DiscordBot (stylus-devtools, 0.1)"}
+    headers = {"Authorization": f"Bot {_discord_token()}", "User-Agent": "DiscordBot (lbzbot-devtools, 0.1)"}
     api = "https://discord.com/api/v10"
     connector = aiohttp.TCPConnector(family=2 if force_ipv4 else 0)
     async with aiohttp.ClientSession(connector=connector, headers=headers) as session:
@@ -154,26 +154,26 @@ async def main_async(argv: list[str] | None = None) -> int:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--check", action="store_true", help="GET every link and image in the embed")
     common.add_argument("--as-logged-in", action="store_true",
-                        help="act as an invoker who ran /login (token from STYLUS_RENDER_LB_TOKEN_FILE, "
-                             "default ~/.config/stylus/lb_token)")
+                        help="act as an invoker who ran /login (token from LBZBOT_RENDER_LB_TOKEN_FILE, "
+                             "default ~/.config/lbzbot/lb_token)")
     common.add_argument("--post", metavar="CHANNEL_ID", help="post the embed to this Discord channel and read it back")
-    parser = argparse.ArgumentParser(prog="python -m stylus.devtools.render", description=__doc__.split("\n")[0])
+    parser = argparse.ArgumentParser(prog="python -m lbzbot.devtools.render", description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     for r in renderers.values():
         p = sub.add_parser(r.name, help=r.help, parents=[common])
         r.add_arguments(p)
     args = parser.parse_args(argv)
 
-    force_ipv4 = os.environ.get("STYLUS_FORCE_IPV4", "").lower() in ("1", "true", "yes")
+    force_ipv4 = os.environ.get("LBZBOT_FORCE_IPV4", "").lower() in ("1", "true", "yes")
     args.invoker_token = _invoker_token() if args.as_logged_in else None
-    services = Services.create(contact=os.environ.get("STYLUS_CONTACT") or None, force_ipv4=force_ipv4)
+    services = Services.create(contact=os.environ.get("LBZBOT_CONTACT") or None, force_ipv4=force_ipv4)
     services.http.trace = []
     started = time.monotonic()
     try:
         try:
             embed, view = await renderers[args.command].run(services, args)
         except Exception as exc:  # show what the user would see
-            from stylus import embeds
+            from lbzbot import embeds
 
             embed, view = embeds.error_for(exc), None
             print(f"# {type(exc).__name__}: {exc}", file=sys.stderr)
