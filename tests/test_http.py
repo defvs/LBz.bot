@@ -79,3 +79,58 @@ async def test_rate_limit_headers_block_host():
     await lim.acquire()
     assert time.monotonic() - start >= 0.25
     await http.close()
+
+
+async def test_read_timeout_retried_once_without_blocking_the_host(http, mocked):
+    http.max_retries = 3
+    mocked.get(url(U), raises=asyncio.TimeoutError())
+    mocked.get(url(U), payload={"ok": 1})
+    assert await http.get_json(U) == {"ok": 1}
+    assert http.limiter("api.listenbrainz.org").blocked_until < time.monotonic()  # not paused like a reset
+    for _ in range(2):
+        mocked.get(url(U), raises=asyncio.TimeoutError())
+    with pytest.raises(ServiceUnavailable):  # one retry only, not max_retries
+        await http.get_json(U)
+    assert mocked.call_count == 4
+    assert http.limiter("api.listenbrainz.org").blocked_until < time.monotonic()
+
+
+async def test_connection_reset_pauses_the_host(http, mocked):
+    import aiohttp
+
+    http.max_retries = 0
+    mocked.get(url(U), raises=aiohttp.ClientConnectionError("reset"))
+    with pytest.raises(ServiceUnavailable):
+        await http.get_json(U)
+    assert http.limiter("api.listenbrainz.org").blocked_until > time.monotonic()
+
+
+async def test_host_retries_for_busy_503_honour_retry_after(mocked):
+    mb = "https://musicbrainz.org/ws/2/artist"
+    http = HttpClient(host_policies={"musicbrainz.org": HostPolicy(min_interval=0.05, retries=3)})
+    for _ in range(3):
+        mocked.get(url(mb), status=503, headers={"Retry-After": "0.1"}, payload={"error": "busy"})
+    mocked.get(url(mb), payload={"ok": 1})
+    start = time.monotonic()
+    assert await http.get_json(mb) == {"ok": 1}  # 3 retries for this host although the client default is 2
+    assert time.monotonic() - start >= 0.3  # each Retry-After held the host
+    await http.close()
+
+
+async def test_client_without_retries_ignores_host_retries(mocked):
+    mb = "https://musicbrainz.org/ws/2/artist"
+    http = HttpClient(max_retries=0, host_policies={"musicbrainz.org": HostPolicy(retries=5)})
+    mocked.get(url(mb), status=503, headers={"Retry-After": "0"})
+    with pytest.raises(ServiceUnavailable):
+        await http.get_json(mb)
+    await http.close()
+
+
+def test_ttl_cache_purges_expired_entries_on_set():
+    from stylus.http import TTLCache
+
+    c = TTLCache(max_size=100)
+    for i in range(10):
+        c.set(f"old{i}", "x" * 1000, -1)  # already expired
+    c.set("new", 1, 60)
+    assert len(c) == 1 and c.get("new") == 1

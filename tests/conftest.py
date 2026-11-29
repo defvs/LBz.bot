@@ -51,16 +51,18 @@ class MockHTTP:
     (register a route twice for two calls). Unmatched requests fail the test."""
 
     def __init__(self) -> None:
-        self.routes: list[tuple[str, re.Pattern[str], int, str, dict[str, str]]] = []
+        self.routes: list[tuple[str, re.Pattern[str], int, str, dict[str, str], BaseException | None]] = []
         self.requests: dict[tuple[str, str], list[SimpleNamespace]] = {}
         self.closed = False
 
     def add(self, method: str, pattern: re.Pattern[str] | str, *, status: int = 200, payload: Any = None,
-            body: str | None = None, headers: dict[str, str] | None = None) -> None:
+            body: str | None = None, headers: dict[str, str] | None = None,
+            raises: BaseException | None = None) -> None:
+        """`raises`: the request fails with this exception (a timeout, a reset) instead of answering."""
         if isinstance(pattern, str):
             pattern = url(pattern)
         text = body if body is not None else ("" if payload is None else json.dumps(payload))
-        self.routes.append((method, pattern, status, text, headers or {}))
+        self.routes.append((method, pattern, status, text, headers or {}, raises))
 
     def get(self, pattern: Any, **kw: Any) -> None:
         self.add("GET", pattern, **kw)
@@ -75,9 +77,11 @@ class MockHTTP:
         params = kwargs.get("params")
         full = target + ("?" + "&".join(f"{k}={v}" for k, v in params.items()) if params else "")
         self.requests.setdefault((method, target), []).append(SimpleNamespace(kwargs=kwargs))
-        for i, (m, pattern, status, text, headers) in enumerate(self.routes):
+        for i, (m, pattern, status, text, headers, raises) in enumerate(self.routes):
             if m == method and pattern.match(full):
                 del self.routes[i]
+                if raises is not None:
+                    raise raises
                 return _FakeResponse(status, text, headers)
         raise AssertionError(f"no mock for {method} {full}")
 

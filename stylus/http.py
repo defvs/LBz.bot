@@ -62,6 +62,7 @@ class HostPolicy:
     window_max: int = 0  # 0 = no window limit
     window_secs: float = 10.0
     concurrency: int = 8
+    retries: int | None = None  # retries after a 429 / 5xx (None: the client's default; a client with 0 never retries)
 
 
 @dataclass(slots=True)
@@ -134,10 +135,18 @@ class TTLCache:
         return value
 
     def set(self, key: str, value: Any, ttl: float) -> None:
-        self._data[key] = (time.monotonic() + ttl, value)
+        now = time.monotonic()
+        self._data[key] = (now + ttl, value)
         self._data.move_to_end(key)
+        self.purge(now)
         while len(self._data) > self.max_size:
             self._data.popitem(last=False)
+
+    def purge(self, now: float | None = None) -> None:
+        """Drop expired entries (on every set, so stale bodies don't sit in memory until evicted)."""
+        now = time.monotonic() if now is None else now
+        for key in [k for k, (expires, _) in self._data.items() if expires < now]:
+            del self._data[key]
 
     def clear(self) -> None:
         self._data.clear()
@@ -151,7 +160,8 @@ _MISS = object()
 # Per-host limits (matched on the host or any subdomain). MusicBrainz asks for 1 req/s. ListenBrainz allows
 # 30 req/10 s per IP and the MetaBrainz edge drops IPs that burst, so stay well under with few in flight.
 DEFAULT_HOST_POLICIES: dict[str, HostPolicy] = {
-    "musicbrainz.org": HostPolicy(min_interval=1.0, concurrency=2),
+    # MB sheds load with `503 Retry-After: 1` (zone "global") even at 1 req/s: retry those a few more times
+    "musicbrainz.org": HostPolicy(min_interval=1.0, concurrency=2, retries=5),
     "listenbrainz.org": HostPolicy(window_max=24, window_secs=10.0, concurrency=4),
     "coverartarchive.org": HostPolicy(window_max=20, window_secs=10.0, concurrency=4),
     # Wikimedia asks API clients to keep requests serial-ish (artist images: Wikidata P18 -> Commons)
@@ -185,6 +195,7 @@ class HttpClient:
         self._limiters: dict[str, _HostLimiter] = {}
         self._policies = dict(DEFAULT_HOST_POLICIES if host_policies is None else host_policies)
         self._inflight: dict[str, asyncio.Future[Any]] = {}
+        self.trace: list[dict[str, Any]] | None = None  # set to [] to record every request sent (dev tools)
 
     @property
     def session(self) -> aiohttp.ClientSession:
@@ -220,6 +231,13 @@ class HttpClient:
             lim = self._limiters[host] = _HostLimiter(policy=policy)
         return lim
 
+    def _record(self, method: str, url: str, status: int, started: float, sent: float) -> None:
+        """Trace one request: `wait` is time spent in the host limiter, `ms` until the response headers."""
+        if self.trace is not None:
+            now = time.monotonic()
+            self.trace.append({"method": method, "url": _safe_url(url), "status": status, "at": started,
+                               "wait_ms": round((sent - started) * 1000), "ms": round((now - sent) * 1000)})
+
     async def head_status(self, url: str, *, cache_ttl: float = 0.0) -> int:
         """Status code of a HEAD request without following redirects (0 on connection errors)."""
         key = "HEAD " + url
@@ -228,13 +246,16 @@ class HttpClient:
             if hit is not _MISS:
                 return hit
         limiter = self.limiter(urlsplit(url).hostname or "")
+        started = time.monotonic()
         try:
             async with limiter.semaphore:
                 await limiter.acquire()
+                sent = time.monotonic()
                 async with self.session.head(url, allow_redirects=False) as resp:
                     status = resp.status
         except (aiohttp.ClientError, asyncio.TimeoutError):
             return 0
+        self._record("HEAD", url, status, started, sent)
         if cache_ttl > 0 and status in (200, 301, 302, 303, 307, 308, 404):
             self.cache.set(key, status, cache_ttl)
         return status
@@ -303,16 +324,22 @@ class HttpClient:
         headers = {"Accept": "application/json"}
         if token:
             headers["Authorization"] = f"Token {token}"
-        attempt = 0
+        retries = self.max_retries if limiter.policy.retries is None or not self.max_retries \
+            else limiter.policy.retries
+        attempt = timeouts = 0
         while True:
+            started = sent = time.monotonic()
+            status = 0
             try:
                 async with limiter.semaphore:
                     await limiter.acquire()
+                    sent = time.monotonic()
                     async with self.session.request(
                         method, url, params=params or None, json=json_body, headers=headers
                     ) as resp:
                         limiter.update(resp.headers)
                         status = resp.status
+                        self._record(method, url, status, started, sent)
                         if status == 204:
                             return None
                         if 200 <= status < 300:
@@ -320,8 +347,17 @@ class HttpClient:
                         body = await resp.text()
                         retry_after = _retry_after(resp.headers)
             except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as exc:
+                if not status:
+                    self._record(method, url, 0, started, sent)
+                if isinstance(exc, (asyncio.TimeoutError, json.JSONDecodeError)):
+                    # a slow or garbled answer is not the edge dropping us: retry once, leave the host open
+                    if timeouts < min(1, self.max_retries):
+                        timeouts += 1
+                        continue
+                    log.warning("%s too slow: %s", host, type(exc).__name__)
+                    raise ServiceUnavailable(0, f"{type(exc).__name__}: {exc}".strip(), _safe_url(url)) from exc
                 # a reset or TLS failure can mean the edge is dropping us: pause the host, don't storm it
-                if attempt < self.max_retries:
+                if attempt < min(retries, self.max_retries):  # extra policy retries are for 503s only
                     limiter.block_for(CONNECTION_BACKOFF[min(attempt, len(CONNECTION_BACKOFF) - 1)])
                     attempt += 1
                     continue
@@ -330,14 +366,16 @@ class HttpClient:
                 raise ServiceUnavailable(0, f"{type(exc).__name__}: {exc}".strip(), _safe_url(url)) from exc
 
             message = _error_message(body) or f"HTTP {status}"
-            if status == 429 and retry_after is not None:
+            if status in RETRY_STATUSES and retry_after is not None:
+                # the server said when to come back: hold every request to this host until then
                 limiter.block_for(min(retry_after, MAX_RETRY_WAIT))
-            if status in RETRY_STATUSES and attempt < self.max_retries:
+            if status in RETRY_STATUSES and attempt < retries:
                 wait = retry_after if retry_after is not None else 0.5 * 2**attempt
                 if wait <= MAX_RETRY_WAIT:
                     attempt += 1
                     log.debug("retrying %s %s after %s (%.1fs)", method, _safe_url(url), status, wait)
-                    await asyncio.sleep(wait)
+                    if retry_after is None:
+                        await asyncio.sleep(wait)
                     continue
             raise _error_for(status, message, _safe_url(url))
 
