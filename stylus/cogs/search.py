@@ -1042,13 +1042,21 @@ def user_line(u: UserCount, extra: str | None = None) -> str:
     return line + (f"{embeds.SEP}{extra}" if extra else "")
 
 
+def track_line_variants(t: TopTrack) -> list[str]:
+    """A top-track line from richest to plainest: both links, the title's only, none. Links to search pages
+    of a long non-Latin name can make a line longer than a whole field."""
+    plain_artist = embeds.sanitize(t.artist_name)
+    title = embeds.linked_track_title(t)
+    return [track_line(t), f"{plain_artist} - {title}" if plain_artist and title else title,
+            embeds.sanitize(embeds.artist_title(t.artist_name, t.title))]
+
+
 def top_tracks_field(embed: discord.Embed, tracks: Sequence[TopTrack], global_: bool, user: str | None) -> None:
-    if not tracks:
-        return
     name = "Top tracks" if global_ or not user else f"Top tracks for {user}"
-    lines = [f"{track_line(t)} - *{embeds.plural(t.listens, 'listen')}*" for t in tracks]
-    embed.add_field(name=embeds.truncate(name, embeds.FIELD_NAME_MAX),
-                    value=_fit_lines(lines, embeds.FIELD_VALUE_MAX, numbered=True), inline=False)
+    items = [[f"{v} - *{embeds.plural(t.listens, 'listen')}*" for v in track_line_variants(t)] for t in tracks]
+    value = _fit_lines(items, embeds.FIELD_VALUE_MAX, numbered=True)
+    if value:
+        embed.add_field(name=embeds.truncate(name, embeds.FIELD_NAME_MAX), value=value, inline=False)
 
 
 # The listener list is LB's own users; the totals (LB popularity) also count the MLHD listening histories
@@ -1056,19 +1064,27 @@ TOP_LISTENERS = "Top listeners on ListenBrainz"
 
 
 def top_listeners_field(embed: discord.Embed, listeners: EntityListeners | None) -> None:
-    if listeners is None or not listeners.listeners:
+    if listeners is None:
         return
-    lines = [f"{embeds.link(x.user_name, links.lb_user(x.user_name))} - *{embeds.plural(x.listen_count, 'listen')}*"
+    items = [[f"{name} - *{embeds.plural(x.listen_count, 'listen')}*"
+              for name in (embeds.link(x.user_name, links.lb_user(x.user_name)), embeds.sanitize(x.user_name))]
              for x in listeners.listeners[:TOP_N]]
-    embed.add_field(name=TOP_LISTENERS, value=_fit_lines(lines, embeds.FIELD_VALUE_MAX, numbered=True),
-                    inline=False)
+    value = _fit_lines(items, embeds.FIELD_VALUE_MAX, numbered=True)
+    if value:
+        embed.add_field(name=TOP_LISTENERS, value=value, inline=False)
 
 
-def _fit_lines(lines: Sequence[str], limit: int, *, numbered: bool = False) -> str:
+def _fit_lines(items: Sequence[Sequence[str]], limit: int, *, numbered: bool = False) -> str:
+    """Join one line per item, each in its richest variant that still fits under `limit`. Stops at the
+    first item that fits in no variant; a first item too long even plain is truncated (never "")."""
     out: list[str] = []
-    for i, line in enumerate(lines, 1):
-        line = f"{i}. {line}" if numbered else line
-        if len("\n".join([*out, line])) > limit:
+    for i, variants in enumerate(items, 1):
+        prefix = f"{i}. " if numbered else ""
+        used = len("\n".join(out)) + (1 if out else 0)
+        line = next((prefix + v for v in variants if v and used + len(prefix + v) <= limit), None)
+        if line is None:
+            if not out and variants:
+                out.append(embeds.truncate(prefix + variants[-1], limit))
             break
         out.append(line)
     return "\n".join(out)

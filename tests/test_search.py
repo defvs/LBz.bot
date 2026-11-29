@@ -623,3 +623,22 @@ def test_two_links_helpers_for_card_heading():
         f"**[Daft Punk]({links.lb_artist('056e4f3e-d505-4dad-8ec1-d04f521cbb56')}) feat. "
         f"[Pharrell Williams]({links.lb_artist('149f91ef-1287-46da-9a8e-87fee02f1471')}) - "
         f"[Get Lucky]({links.lb_track(LET_DOWN)})**")
+
+
+def test_top_tracks_field_never_empty_for_long_linked_lines():
+    """Search links of a long Japanese title make one linked line longer than a field (1,024)."""
+    import discord
+
+    from stylus.cogs.search import TopTrack, top_tracks_field
+
+    title = "猫" * 64
+    tracks = [TopTrack((), "ずっと真夜中でいいのに。", title, None, 1000 - i) for i in range(5)]
+    embed = discord.Embed()
+    top_tracks_field(embed, tracks, True, None)
+    (field,) = embed.fields
+    assert field.value and len(field.value) <= 1024
+    first = field.value.split("\n")[0]
+    assert first.startswith("1. ") and title in first and "*1,000 listens*" in first
+    embed = discord.Embed()
+    top_tracks_field(embed, [], True, None)
+    assert not embed.fields  # no empty field
