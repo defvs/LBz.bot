@@ -134,3 +134,17 @@ def test_ttl_cache_purges_expired_entries_on_set():
         c.set(f"old{i}", "x" * 1000, -1)  # already expired
     c.set("new", 1, 60)
     assert len(c) == 1 and c.get("new") == 1
+
+
+def test_ttl_cache_bounded_by_size():
+    from stylus.http import TTLCache
+
+    c = TTLCache(max_size=100, max_bytes=1000)
+    for i in range(5):
+        c.set(f"k{i}", i, 60, size=300)
+    assert len(c) == 3 and c.bytes == 900 and c.get("k0") is not c.get("k4")
+    assert [k for k in ("k0", "k1", "k2", "k3", "k4") if c.get(k) == int(k[1])] == ["k2", "k3", "k4"]
+    c.set("huge", 0, 60, size=5000)  # larger than the whole budget: not kept
+    assert len(c) == 3 and c.bytes == 900
+    c.set("k4", 4, 60, size=100)  # replacing an entry frees its old size
+    assert c.bytes == 700

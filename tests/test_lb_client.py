@@ -150,3 +150,13 @@ async def test_mb_search(services, mocked):
     assert rgs[0].title == "Profound Mysteries II" and rgs[0].artist_credit == "Röyksopp"
     recs = await services.mb.search_recordings("Some Resolve", artist="Röyksopp", limit=3)
     assert recs[0].title == "Some Resolve" and recs[0].artist_mbid == ROYKSOPP and recs[0].releases
+
+
+async def test_artist_top_list_kept_parsed_and_cut(services, mocked):
+    item = {"artist_mbids": [ROYKSOPP], "artist_name": "Röyksopp", "recording_mbid": SOME_RESOLVE,
+            "recording_name": "Some Resolve", "total_listen_count": 10, "total_user_count": 2}
+    mocked.get(url(f"{LB}/popularity/top-recordings-for-artist/{ROYKSOPP}"), payload=[item] * 100)
+    top = await services.lb.top_recordings_for_artist(ROYKSOPP, token="t")
+    assert len(top) == 25
+    assert await services.lb.top_recordings_for_artist(ROYKSOPP, token="t") == top  # no second request
+    assert len(services.http.cache) == 0  # the raw body is not in the HTTP cache

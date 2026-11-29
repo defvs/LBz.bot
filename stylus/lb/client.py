@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import quote
 
 from stylus.errors import TokenRequired
-from stylus.http import HttpClient, HttpError, Unauthorized
+from stylus.http import _MISS, HttpClient, HttpError, TTLCache, Unauthorized
 from stylus.lb.models import (
     ArtistMetadata,
     EntityListeners,
@@ -45,6 +45,7 @@ TTL_METADATA = 6 * 3600
 TTL_LOOKUP = 6 * 3600
 TTL_POPULARITY = 3600
 TTL_LISTENERS = 3600
+TOP_RECORDINGS_KEPT = 25
 RAW_CACHE_MAX_COUNT = 100  # larger stats pages are not kept in the HTTP cache
 
 STATS_MAX_COUNT = 1000  # LB returns at most this many stats items per call
@@ -58,6 +59,7 @@ class ListenBrainzClient:
     def __init__(self, http: HttpClient, *, root: str = API_ROOT) -> None:
         self.http = http
         self.root = root.rstrip("/")
+        self._top = TTLCache(max_size=512)  # parsed artist top lists (the raw bodies run to megabytes)
 
     async def _get(self, path: str, *, params: dict[str, Any] | None = None, token: str | None = None,
                    ttl: float = 0) -> Any:
@@ -273,17 +275,28 @@ class ListenBrainzClient:
     async def release_group_popularity(self, mbids: Iterable[str], *, token: str | None = None) -> dict[str, Popularity]:
         return await self._popularity("release-group", "release_group_mbid", mbids, token)
 
-    async def top_recordings_for_artist(self, artist_mbid: str, *, token: str | None = None) -> list[PopularRecording]:
-        """Most listened recordings of an artist (all users)."""
-        data = await self._get(f"/popularity/top-recordings-for-artist/{artist_mbid}", token=token,
-                               ttl=TTL_POPULARITY)
-        return [PopularRecording.parse(x) for x in data or [] if isinstance(x, dict)]
+    async def _top_for_artist(self, kind: str, artist_mbid: str, token: str | None, parser: Any,
+                              keep: int | None) -> list[Any]:
+        """An artist's top list (the same for every user; LB wants a token unless its edge has it cached).
+        Kept parsed and cut to `keep` items: Radiohead's recordings are 1.5 MB of JSON."""
+        key = f"{kind}:{artist_mbid}"
+        hit = self._top.get(key)
+        if hit is not _MISS:
+            return hit
+        data = await self._get(f"/popularity/top-{kind}-for-artist/{artist_mbid}", token=token)
+        items = [parser(x) for x in (data or [])[:keep] if isinstance(x, dict)]
+        self._top.set(key, items, TTL_POPULARITY)
+        return items
+
+    async def top_recordings_for_artist(self, artist_mbid: str, *, token: str | None = None,
+                                        keep: int = TOP_RECORDINGS_KEPT) -> list[PopularRecording]:
+        """Most listened recordings of an artist (all users), most listened first."""
+        return await self._top_for_artist("recordings", artist_mbid, token, PopularRecording.parse, keep)
 
     async def top_release_groups_for_artist(self, artist_mbid: str, *,
                                             token: str | None = None) -> list[PopularReleaseGroup]:
-        data = await self._get(f"/popularity/top-release-groups-for-artist/{artist_mbid}", token=token,
-                               ttl=TTL_POPULARITY)
-        return [PopularReleaseGroup.parse(x) for x in data or [] if isinstance(x, dict)]
+        """Every album of an artist with its all-time listens and listeners."""
+        return await self._top_for_artist("release-groups", artist_mbid, token, PopularReleaseGroup.parse, None)
 
     # --- feedback (love / hate) ----------------------------------------------------------------
 

@@ -117,39 +117,52 @@ def _float(value: Any) -> float | None:
 
 
 class TTLCache:
-    """Small LRU cache with per-entry expiry."""
+    """Small LRU cache with per-entry expiry, bounded by entry count and (optionally) by total size."""
 
-    def __init__(self, max_size: int = 1024) -> None:
+    def __init__(self, max_size: int = 1024, *, max_bytes: int | None = None) -> None:
         self.max_size = max_size
-        self._data: OrderedDict[str, tuple[float, Any]] = OrderedDict()
+        self.max_bytes = max_bytes
+        self.bytes = 0
+        self._data: OrderedDict[str, tuple[float, Any, int]] = OrderedDict()
 
     def get(self, key: str) -> Any:
         item = self._data.get(key)
         if item is None:
             return _MISS
-        expires, value = item
+        expires, value, _size = item
         if expires < time.monotonic():
-            del self._data[key]
+            self._drop(key)
             return _MISS
         self._data.move_to_end(key)
         return value
 
-    def set(self, key: str, value: Any, ttl: float) -> None:
+    def set(self, key: str, value: Any, ttl: float, *, size: int = 0) -> None:
+        """`size`: the entry's weight against `max_bytes` (e.g. the response body length)."""
+        if self.max_bytes is not None and size > self.max_bytes:
+            self._drop(key)
+            return
         now = time.monotonic()
-        self._data[key] = (now + ttl, value)
-        self._data.move_to_end(key)
+        self._drop(key)
+        self._data[key] = (now + ttl, value, size)
+        self.bytes += size
         self.purge(now)
-        while len(self._data) > self.max_size:
-            self._data.popitem(last=False)
+        while len(self._data) > self.max_size or (self.max_bytes is not None and self.bytes > self.max_bytes):
+            self._drop(next(iter(self._data)))
 
     def purge(self, now: float | None = None) -> None:
         """Drop expired entries (on every set, so stale bodies don't sit in memory until evicted)."""
         now = time.monotonic() if now is None else now
-        for key in [k for k, (expires, _) in self._data.items() if expires < now]:
-            del self._data[key]
+        for key in [k for k, (expires, _, _) in self._data.items() if expires < now]:
+            self._drop(key)
+
+    def _drop(self, key: str) -> None:
+        item = self._data.pop(key, None)
+        if item is not None:
+            self.bytes -= item[2]
 
     def clear(self) -> None:
         self._data.clear()
+        self.bytes = 0
 
     def __len__(self) -> int:
         return len(self._data)
@@ -170,6 +183,9 @@ DEFAULT_HOST_POLICIES: dict[str, HostPolicy] = {
 }
 CONNECTION_BACKOFF = (2.0, 5.0)  # seconds to pause a host after a connection error / reset
 CONNECTION_COOLDOWN = 15.0  # pause after the last retry failed
+# Response cache budget, counted in JSON text (parsed objects take a few times more): keeps the bot's RSS
+# bounded whatever users search for. Larger single bodies are not cached.
+CACHE_MAX_BYTES = 24 * 1024 * 1024
 
 
 class HttpClient:
@@ -191,7 +207,7 @@ class HttpClient:
         self._force_ipv4 = force_ipv4
         self._timeout = timeout
         self.max_retries = max_retries
-        self.cache = TTLCache()
+        self.cache = TTLCache(max_bytes=CACHE_MAX_BYTES)
         self._limiters: dict[str, _HostLimiter] = {}
         self._policies = dict(DEFAULT_HOST_POLICIES if host_policies is None else host_policies)
         self._inflight: dict[str, asyncio.Future[Any]] = {}
@@ -303,22 +319,23 @@ class HttpClient:
             fut: asyncio.Future[Any] = asyncio.get_running_loop().create_future()
             self._inflight[key] = fut
             try:
-                result = await self._send(method, url, params, json_body, token)
+                result, size = await self._send(method, url, params, json_body, token)
             except BaseException as exc:
                 fut.set_exception(exc)
                 fut.exception()  # mark retrieved
                 raise
             else:
                 fut.set_result(result)
-                self.cache.set(key, result, cache_ttl)
+                self.cache.set(key, result, cache_ttl, size=size)
                 return result
             finally:
                 self._inflight.pop(key, None)
-        return await self._send(method, url, params, json_body, token)
+        return (await self._send(method, url, params, json_body, token))[0]
 
     async def _send(
         self, method: str, url: str, params: dict[str, Any], json_body: Any, token: str | None
-    ) -> Any:
+    ) -> tuple[Any, int]:
+        """(parsed JSON body, body length)."""
         host = urlsplit(url).hostname or ""
         limiter = self.limiter(host)
         headers = {"Accept": "application/json"}
@@ -341,9 +358,10 @@ class HttpClient:
                         status = resp.status
                         self._record(method, url, status, started, sent)
                         if status == 204:
-                            return None
+                            return None, 0
                         if 200 <= status < 300:
-                            return await resp.json(content_type=None)
+                            text = await resp.text()
+                            return (json.loads(text) if text else None), len(text)
                         body = await resp.text()
                         retry_after = _retry_after(resp.headers)
             except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as exc:

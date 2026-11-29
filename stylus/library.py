@@ -95,7 +95,7 @@ class Library:
 class LibraryCache:
     """Per-process cache of users' all-time libraries (10 minutes)."""
 
-    def __init__(self, lb: ListenBrainzClient, *, ttl: float = TTL, max_size: int = 300) -> None:
+    def __init__(self, lb: ListenBrainzClient, *, ttl: float = TTL, max_size: int = 90) -> None:
         self.lb = lb
         self.ttl = ttl
         self._cache = TTLCache(max_size=max_size)
