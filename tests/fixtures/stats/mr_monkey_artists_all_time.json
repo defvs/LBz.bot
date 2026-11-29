@@ -1,0 +1,81 @@
+{
+ "status": 200,
+ "params": {
+  "range": "all_time",
+  "count": 100
+ },
+ "body": {
+  "payload": {
+   "artists": [
+    {
+     "artist_mbid": "84dc4f23-c0b8-4fe1-bbca-a3993ddc8fc2",
+     "artist_name": "Primus",
+     "listen_count": 1181
+    },
+    {
+     "artist_mbid": "f58384a4-2ad2-4f24-89c5-c7b74ae1cce7",
+     "artist_name": "King Gizzard & the Lizard Wizard",
+     "listen_count": 1086
+    },
+    {
+     "artist_mbid": "334bd887-9044-4c38-aebd-4baab851efb4",
+     "artist_name": "The Dead Weather",
+     "listen_count": 1023
+    },
+    {
+     "artist_mbid": "32b90c92-9978-4a07-90eb-caa4b22f4907",
+     "artist_name": "Black Rebel Motorcycle Club",
+     "listen_count": 972
+    },
+    {
+     "artist_mbid": "e795e03d-b5d5-4a5f-834d-162cfb308a2c",
+     "artist_name": "PJ Harvey",
+     "listen_count": 932
+    },
+    {
+     "artist_mbid": "42689657-cbec-4f66-a9ed-80f939ea23ed",
+     "artist_name": "Morphine",
+     "listen_count": 887
+    },
+    {
+     "artist_mbid": "5d0764c8-b14a-47fb-adc7-2ba9fb5f0d76",
+     "artist_name": "Motorpsycho",
+     "listen_count": 768
+    },
+    {
+     "artist_mbid": "231ff972-4e8e-4157-95e2-12f963cb478c",
+     "artist_name": "Seasick Steve",
+     "listen_count": 741
+    },
+    {
+     "artist_mbid": "b5179744-f217-4455-9d8b-17b8d4fdeb93",
+     "artist_name": "Buckethead",
+     "listen_count": 720
+    },
+    {
+     "artist_mbid": "858db18f-1e09-4f0d-96d3-c15d28762c15",
+     "artist_name": "Richard Cheese",
+     "listen_count": 677
+    },
+    {
+     "artist_mbid": "f0c8f75f-8736-4b1d-b312-9349fcff321d",
+     "artist_name": "Wolfmother",
+     "listen_count": 660
+    },
+    {
+     "artist_mbid": "c3aeb863-7b26-4388-94e8-5a240f2be21b",
+     "artist_name": "Tom Waits",
+     "listen_count": 654
+    }
+   ],
+   "count": 100,
+   "from_ts": 1009843200,
+   "last_updated": 1792911988,
+   "offset": 0,
+   "range": "all_time",
+   "to_ts": 1792889532,
+   "total_artist_count": 13421,
+   "user_id": "mr_monkey"
+  }
+ }
+}

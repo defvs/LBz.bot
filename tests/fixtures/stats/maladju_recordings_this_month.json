@@ -1,0 +1,489 @@
+{
+ "status": 200,
+ "params": {
+  "range": "this_month",
+  "count": 100
+ },
+ "body": {
+  "payload": {
+   "count": 100,
+   "from_ts": 1793491200,
+   "last_updated": 1795888295,
+   "offset": 0,
+   "range": "this_month",
+   "recordings": [
+    {
+     "artist_mbids": [],
+     "artist_name": "A YouTube Labs experiment",
+     "artists": null,
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 22,
+     "recording_mbid": null,
+     "release_mbid": null,
+     "release_name": null,
+     "track_name": "Beyond the Beat"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 32424584597,
+     "caa_release_mbid": "c71af01d-d75e-44ce-83b4-d3f4d2034467",
+     "listen_count": 7,
+     "recording_mbid": "1e7ccf58-3feb-42a6-ac70-2abc48c0fe9b",
+     "release_mbid": "c71af01d-d75e-44ce-83b4-d3f4d2034467",
+     "release_name": "Mirror Infinite",
+     "track_name": "Morning Mist"
+    },
+    {
+     "artist_mbids": [
+      "9c412bb1-eb42-4dd7-a434-0a84699072ef"
+     ],
+     "artist_name": "Dreaming Cooper",
+     "artists": [
+      {
+       "artist_credit_name": "Dreaming Cooper",
+       "artist_mbid": "9c412bb1-eb42-4dd7-a434-0a84699072ef",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 33086260818,
+     "caa_release_mbid": "21023300-2644-4105-81df-b76357d8c833",
+     "listen_count": 5,
+     "recording_mbid": "230f4183-0c01-40c4-afcf-f902de31c295",
+     "release_mbid": "21023300-2644-4105-81df-b76357d8c833",
+     "release_name": "Mysterious Places",
+     "track_name": "The Water Element"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 2572080981,
+     "caa_release_mbid": "4a4905ff-5b6d-4798-aace-89dd4bdd5972",
+     "listen_count": 5,
+     "recording_mbid": "1f382787-1857-4e79-8560-131ca0c9cf79",
+     "release_mbid": "4a4905ff-5b6d-4798-aace-89dd4bdd5972",
+     "release_name": "Interloper",
+     "track_name": "Supersede"
+    },
+    {
+     "artist_mbids": [
+      "8208d8f9-61b6-47f2-90c0-2680dadd56a8"
+     ],
+     "artist_name": "Stellardrone",
+     "artists": [
+      {
+       "artist_credit_name": "Stellardrone",
+       "artist_mbid": "8208d8f9-61b6-47f2-90c0-2680dadd56a8",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 17383096240,
+     "caa_release_mbid": "87c08c8d-437c-44ef-a3d3-ecbd5cccc894",
+     "listen_count": 5,
+     "recording_mbid": "0bde42e2-82fc-4433-ba2b-74e7bbbb795f",
+     "release_mbid": "87c08c8d-437c-44ef-a3d3-ecbd5cccc894",
+     "release_name": "Between the Rings",
+     "track_name": "Rendezvous With Rama"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 45737056332,
+     "caa_release_mbid": "1228ef31-51c2-4031-9ad6-b513d13a942c",
+     "listen_count": 5,
+     "recording_mbid": "10268bf3-b2f4-49fe-9a2e-fe9199e9bb5d",
+     "release_mbid": "1228ef31-51c2-4031-9ad6-b513d13a942c",
+     "release_name": "Derelicts",
+     "track_name": "Equilibrium"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 45737056332,
+     "caa_release_mbid": "1228ef31-51c2-4031-9ad6-b513d13a942c",
+     "listen_count": 5,
+     "recording_mbid": "b766fffe-d8bf-41b3-9363-62554a7c65da",
+     "release_mbid": "1228ef31-51c2-4031-9ad6-b513d13a942c",
+     "release_name": "Derelicts",
+     "track_name": "Dodecahedron"
+    },
+    {
+     "artist_mbids": [],
+     "artist_name": "State Azure",
+     "artists": null,
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 4,
+     "recording_mbid": null,
+     "release_mbid": null,
+     "release_name": "Uncharted Worlds",
+     "track_name": "Uncharted Worlds"
+    },
+    {
+     "artist_mbids": [],
+     "artist_name": "State Azure",
+     "artists": null,
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 4,
+     "recording_mbid": null,
+     "release_mbid": null,
+     "release_name": null,
+     "track_name": "Uncharted Worlds"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 42822546367,
+     "caa_release_mbid": "ded07569-6ab3-40ec-9ce0-e72a87e398ee",
+     "listen_count": 4,
+     "recording_mbid": "bc3ad74c-9d88-47b3-b67f-8c13466fdc04",
+     "release_mbid": "ded07569-6ab3-40ec-9ce0-e72a87e398ee",
+     "release_name": "Stillness",
+     "track_name": "Stillness"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 42315473983,
+     "caa_release_mbid": "1098fb51-7efe-48a2-ac95-701bbd6cb8c8",
+     "listen_count": 4,
+     "recording_mbid": "b744dc4b-77f3-418f-be52-cda57e4d67ba",
+     "release_mbid": "1098fb51-7efe-48a2-ac95-701bbd6cb8c8",
+     "release_name": "Granular Scapes Sound Demos",
+     "track_name": "Parallax Drift"
+    },
+    {
+     "artist_mbids": [
+      "69158f97-4c07-4c4e-baf8-4e4ab1ed666e"
+     ],
+     "artist_name": "Boards of Canada",
+     "artists": [
+      {
+       "artist_credit_name": "Boards of Canada",
+       "artist_mbid": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 38695169747,
+     "caa_release_mbid": "f5989ccc-19ce-46a8-b148-b0158a49d09d",
+     "listen_count": 4,
+     "recording_mbid": "a3c49027-eb58-4e16-8848-28a857f936cd",
+     "release_mbid": "f5989ccc-19ce-46a8-b148-b0158a49d09d",
+     "release_name": "The Campfire Headphase",
+     "track_name": "Oscar See Through Red Eye"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 41598687748,
+     "caa_release_mbid": "1038f3a3-f819-4be5-9f7f-7a0721a83021",
+     "listen_count": 4,
+     "recording_mbid": "05b96c3c-3f2b-460a-ba55-f2cf60be1797",
+     "release_mbid": "1038f3a3-f819-4be5-9f7f-7a0721a83021",
+     "release_name": "The Light That Remains",
+     "track_name": "Molecular Sausages"
+    },
+    {
+     "artist_mbids": [
+      "8208d8f9-61b6-47f2-90c0-2680dadd56a8"
+     ],
+     "artist_name": "Stellardrone",
+     "artists": [
+      {
+       "artist_credit_name": "Stellardrone",
+       "artist_mbid": "8208d8f9-61b6-47f2-90c0-2680dadd56a8",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 6502570583,
+     "caa_release_mbid": "b1000315-c147-47f1-b3f7-969c47ec5057",
+     "listen_count": 4,
+     "recording_mbid": "8fb0f682-a61a-4273-a9b5-d305e644f652",
+     "release_mbid": "b1000315-c147-47f1-b3f7-969c47ec5057",
+     "release_name": "Light Years",
+     "track_name": "Light Years"
+    },
+    {
+     "artist_mbids": [
+      "5a2b9dd6-b605-4f90-9b08-fa4f54e40330"
+     ],
+     "artist_name": "Mitch Murder",
+     "artists": [
+      {
+       "artist_credit_name": "Mitch Murder",
+       "artist_mbid": "5a2b9dd6-b605-4f90-9b08-fa4f54e40330",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 42031706028,
+     "caa_release_mbid": "59b259fe-ffa7-44ba-9bf8-32168dc1c321",
+     "listen_count": 4,
+     "recording_mbid": "72127245-21e8-4c9a-be6a-85b95c44552d",
+     "release_mbid": "59b259fe-ffa7-44ba-9bf8-32168dc1c321",
+     "release_name": "Hurricane",
+     "track_name": "Hurricane"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 41699484551,
+     "caa_release_mbid": "b180946c-6af5-4df6-81e7-0bcaa398b667",
+     "listen_count": 4,
+     "recording_mbid": "237dea1d-fb2c-4137-bdd7-a2a6f93936b7",
+     "release_mbid": "b180946c-6af5-4df6-81e7-0bcaa398b667",
+     "release_name": "World of Sleepers",
+     "track_name": "Gryning"
+    },
+    {
+     "artist_mbids": [
+      "a2af1f31-c9eb-4fff-990c-c4f547a11b75"
+     ],
+     "artist_name": "Solar Fields",
+     "artists": [
+      {
+       "artist_credit_name": "Solar Fields",
+       "artist_mbid": "a2af1f31-c9eb-4fff-990c-c4f547a11b75",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 42608956702,
+     "caa_release_mbid": "5864972e-e8f1-43ee-adc2-0570201ccb1c",
+     "listen_count": 4,
+     "recording_mbid": "02fbbad3-3240-4fa7-ae34-dc6ce1859143",
+     "release_mbid": "5864972e-e8f1-43ee-adc2-0570201ccb1c",
+     "release_name": "Origin # 04",
+     "track_name": "Ghost Voice (Origin 2011)"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 36023983670,
+     "caa_release_mbid": "77e9b1b4-e332-4c9b-859c-d397582dd64a",
+     "listen_count": 4,
+     "recording_mbid": "22c7fa7f-2404-4103-8267-6a98b4b1f8ee",
+     "release_mbid": "49e96b92-a34c-475f-8cc0-bfe193e14420",
+     "release_name": "Seeker",
+     "track_name": "Fauna"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 25622282041,
+     "caa_release_mbid": "821c08aa-6974-4d03-a236-a8b526551dcc",
+     "listen_count": 4,
+     "recording_mbid": "857336fa-1f52-45d9-8c6f-e39275bf6935",
+     "release_mbid": "821c08aa-6974-4d03-a236-a8b526551dcc",
+     "release_name": "ALT:02",
+     "track_name": "Dreamshore Forest (analog remake)"
+    },
+    {
+     "artist_mbids": [
+      "8208d8f9-61b6-47f2-90c0-2680dadd56a8"
+     ],
+     "artist_name": "Stellardrone",
+     "artists": [
+      {
+       "artist_credit_name": "Stellardrone",
+       "artist_mbid": "8208d8f9-61b6-47f2-90c0-2680dadd56a8",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 6502570583,
+     "caa_release_mbid": "b1000315-c147-47f1-b3f7-969c47ec5057",
+     "listen_count": 4,
+     "recording_mbid": "187fd4f3-9516-411e-9266-edeb283d533c",
+     "release_mbid": "b1000315-c147-47f1-b3f7-969c47ec5057",
+     "release_name": "Light Years",
+     "track_name": "Comet Halley"
+    },
+    {
+     "artist_mbids": [],
+     "artist_name": "Baba Gnohm",
+     "artists": null,
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 4,
+     "recording_mbid": null,
+     "release_mbid": null,
+     "release_name": "Black Lights",
+     "track_name": "Black Lights"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 2572080981,
+     "caa_release_mbid": "4a4905ff-5b6d-4798-aace-89dd4bdd5972",
+     "listen_count": 4,
+     "recording_mbid": "2b64ab90-d570-46b0-afec-4a9711a2ccd4",
+     "release_mbid": "4a4905ff-5b6d-4798-aace-89dd4bdd5972",
+     "release_name": "Interloper",
+     "track_name": "20 Minutes"
+    },
+    {
+     "artist_mbids": [
+      "23d8426c-18c7-46e6-a51d-7395bd43c641"
+     ],
+     "artist_name": "Tangerine Dream",
+     "artists": [
+      {
+       "artist_credit_name": "Tangerine Dream",
+       "artist_mbid": "23d8426c-18c7-46e6-a51d-7395bd43c641",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 31206007614,
+     "caa_release_mbid": "ec782dbe-9204-4ec3-bf50-576c7cf3dfb3",
+     "listen_count": 3,
+     "recording_mbid": "6893a628-8c8a-49a9-a097-84f2b93bcc92",
+     "release_mbid": "ec782dbe-9204-4ec3-bf50-576c7cf3dfb3",
+     "release_name": "Raum",
+     "track_name": "You’re Always on Time"
+    },
+    {
+     "artist_mbids": [
+      "9c412bb1-eb42-4dd7-a434-0a84699072ef"
+     ],
+     "artist_name": "Dreaming Cooper",
+     "artists": [
+      {
+       "artist_credit_name": "Dreaming Cooper",
+       "artist_mbid": "9c412bb1-eb42-4dd7-a434-0a84699072ef",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 37269227683,
+     "caa_release_mbid": "f48f49f6-0f9c-4861-8957-06207337f5e6",
+     "listen_count": 3,
+     "recording_mbid": "0adad0fc-77a4-4316-a560-bcf32671b4bc",
+     "release_mbid": "f48f49f6-0f9c-4861-8957-06207337f5e6",
+     "release_name": "Spacechillers Vol. 2",
+     "track_name": "Wide Spectrum"
+    },
+    {
+     "artist_mbids": [
+      "39c7759c-6cdc-441d-9871-92de930e358d"
+     ],
+     "artist_name": "stereOMantra",
+     "artists": [
+      {
+       "artist_credit_name": "stereOMantra",
+       "artist_mbid": "39c7759c-6cdc-441d-9871-92de930e358d",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 3,
+     "recording_mbid": "9d3612d0-11ad-48ff-87bf-86705eddede4",
+     "release_mbid": "c6ab9f1d-ad40-4e5f-a495-b15625b14e9c",
+     "release_name": "Wings",
+     "track_name": "Waterfall"
+    }
+   ],
+   "to_ts": 1796083200,
+   "total_recording_count": 2099,
+   "user_id": "maladju"
+  }
+ }
+}

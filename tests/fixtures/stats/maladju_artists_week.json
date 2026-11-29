@@ -1,0 +1,146 @@
+{
+ "status": 200,
+ "params": {
+  "range": "week",
+  "count": 100
+ },
+ "body": {
+  "payload": {
+   "artists": [
+    {
+     "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+     "artist_name": "Carbon Based Lifeforms",
+     "listen_count": 66
+    },
+    {
+     "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+     "artist_name": "State Azure",
+     "listen_count": 59
+    },
+    {
+     "artist_mbid": "370bd5a3-4abf-4356-8576-3a8fc0c11d65",
+     "artist_name": "Above & Beyond",
+     "listen_count": 17
+    },
+    {
+     "artist_mbid": "8208d8f9-61b6-47f2-90c0-2680dadd56a8",
+     "artist_name": "Stellardrone",
+     "listen_count": 12
+    },
+    {
+     "artist_mbid": "a2af1f31-c9eb-4fff-990c-c4f547a11b75",
+     "artist_name": "Solar Fields",
+     "listen_count": 10
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "Carbon Based Lifeforms",
+     "listen_count": 10
+    },
+    {
+     "artist_mbid": "de5e88d3-be08-482b-a74c-77bf4ec5b9c5",
+     "artist_name": "Suduaya",
+     "listen_count": 8
+    },
+    {
+     "artist_mbid": "a459aebf-851f-4aa4-8a1b-ee3a3fac73ad",
+     "artist_name": "Mystic Crock",
+     "listen_count": 8
+    },
+    {
+     "artist_mbid": "55f3eec5-cd4e-4344-80b1-0da9cd768c4c",
+     "artist_name": "E‐Mantra",
+     "listen_count": 8
+    },
+    {
+     "artist_mbid": "8e722d1e-205f-4a6c-b2b1-7f44eb216e25",
+     "artist_name": "Evil Needle",
+     "listen_count": 8
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "Sunbyonic",
+     "listen_count": 7
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "State Azure",
+     "listen_count": 7
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "artist_name": "Röyksopp",
+     "listen_count": 7
+    },
+    {
+     "artist_mbid": "515b7934-3ec6-45b1-b2ac-180b180ebea4",
+     "artist_name": "Dreamstate Logic",
+     "listen_count": 7
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "Alex Vargas",
+     "listen_count": 7
+    },
+    {
+     "artist_mbid": "9c412bb1-eb42-4dd7-a434-0a84699072ef",
+     "artist_name": "Dreaming Cooper",
+     "listen_count": 6
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "Above & Beyond",
+     "listen_count": 6
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "Oleg Byonic",
+     "listen_count": 5
+    },
+    {
+     "artist_mbid": "ba9945e2-e9dc-413d-bca3-d81d4f924bd2",
+     "artist_name": "Lab’s Cloud",
+     "listen_count": 5
+    },
+    {
+     "artist_mbid": "7b062a11-13b4-4dfa-b379-5db98242a831",
+     "artist_name": "Koan",
+     "listen_count": 5
+    },
+    {
+     "artist_mbid": "f835c755-d70b-42d8-a979-01f67c3c47e8",
+     "artist_name": "Hello Meteor",
+     "listen_count": 5
+    },
+    {
+     "artist_mbid": "2e9a2ac1-fd8e-4111-aab8-97fbdacfb274",
+     "artist_name": "H.U.V.A. Network",
+     "listen_count": 5
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "stereOMantra",
+     "listen_count": 4
+    },
+    {
+     "artist_mbid": "803f2853-7e3e-4dff-96a7-9f77b5f56de5",
+     "artist_name": "Rival Consoles",
+     "listen_count": 4
+    },
+    {
+     "artist_mbid": null,
+     "artist_name": "Neuroq",
+     "listen_count": 4
+    }
+   ],
+   "count": 100,
+   "from_ts": 1794787200,
+   "last_updated": 1795891868,
+   "offset": 0,
+   "range": "week",
+   "to_ts": 1795392000,
+   "total_artist_count": 270,
+   "user_id": "maladju"
+  }
+ }
+}

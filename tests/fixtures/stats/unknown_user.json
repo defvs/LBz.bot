@@ -1,0 +1,10 @@
+{
+ "status": 404,
+ "params": {
+  "range": "week"
+ },
+ "body": {
+  "code": 404,
+  "error": "404 Cannot find user: nonexistent_user_zq9x"
+ }
+}

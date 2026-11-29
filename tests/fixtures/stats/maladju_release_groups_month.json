@@ -1,0 +1,455 @@
+{
+ "status": 200,
+ "params": {
+  "range": "month",
+  "count": 100
+ },
+ "body": {
+  "payload": {
+   "count": 100,
+   "from_ts": 1790812800,
+   "last_updated": 1795897273,
+   "offset": 0,
+   "range": "month",
+   "release_groups": [
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 41598687748,
+     "caa_release_mbid": "1038f3a3-f819-4be5-9f7f-7a0721a83021",
+     "listen_count": 44,
+     "release_group_mbid": "56057a95-ca83-4df0-81e5-4bf0dbb9f434",
+     "release_group_name": "The Light That Remains"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 36381474828,
+     "caa_release_mbid": "c44a00d5-7cc2-403f-a0d5-1eae0b858db5",
+     "listen_count": 41,
+     "release_group_mbid": "b53f6559-38b5-4af2-99d8-a27ed667028f",
+     "release_group_name": "Stellar Descent"
+    },
+    {
+     "artist_mbids": [
+      "4aa86473-e786-4c6a-8e4d-01e0028522ec"
+     ],
+     "artist_name": "The New Deal",
+     "artists": [
+      {
+       "artist_credit_name": "The New Deal",
+       "artist_mbid": "4aa86473-e786-4c6a-8e4d-01e0028522ec",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 15483974473,
+     "caa_release_mbid": "f1744260-c6d4-4d2f-add8-886d88688226",
+     "listen_count": 41,
+     "release_group_mbid": "2b1b4f34-d57e-3960-b2ac-ab494ca0bd6a",
+     "release_group_name": "Gone Gone Gone"
+    },
+    {
+     "artist_mbids": [],
+     "artist_name": "Marketplace",
+     "artists": null,
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 36,
+     "release_group_mbid": null,
+     "release_group_name": "Marketplace"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 42315473983,
+     "caa_release_mbid": "1098fb51-7efe-48a2-ac95-701bbd6cb8c8",
+     "listen_count": 36,
+     "release_group_mbid": "f2875fcb-1bdf-4685-8a36-5ad2ce412888",
+     "release_group_name": "Granular Scapes Sound Demos"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 32424584597,
+     "caa_release_mbid": "c71af01d-d75e-44ce-83b4-d3f4d2034467",
+     "listen_count": 26,
+     "release_group_mbid": "a6bd91e0-dd36-4c37-a0fa-c54baa4419b2",
+     "release_group_name": "Mirror Infinite"
+    },
+    {
+     "artist_mbids": [
+      "8208d8f9-61b6-47f2-90c0-2680dadd56a8"
+     ],
+     "artist_name": "Stellardrone",
+     "artists": [
+      {
+       "artist_credit_name": "Stellardrone",
+       "artist_mbid": "8208d8f9-61b6-47f2-90c0-2680dadd56a8",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 6502570583,
+     "caa_release_mbid": "b1000315-c147-47f1-b3f7-969c47ec5057",
+     "listen_count": 25,
+     "release_group_mbid": "ef13525b-167e-4824-8368-2262b981de40",
+     "release_group_name": "Light Years"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 21,
+     "release_group_mbid": "f17a26fe-548e-4b50-8361-ed3904752ea8",
+     "release_group_name": "Selected Modular Works II"
+    },
+    {
+     "artist_mbids": [
+      "a2af1f31-c9eb-4fff-990c-c4f547a11b75"
+     ],
+     "artist_name": "Solar Fields",
+     "artists": [
+      {
+       "artist_credit_name": "Solar Fields",
+       "artist_mbid": "a2af1f31-c9eb-4fff-990c-c4f547a11b75",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 26382152029,
+     "caa_release_mbid": "afb2d911-c9aa-4fd0-994a-9ace0726d814",
+     "listen_count": 18,
+     "release_group_mbid": "af4c1600-27aa-3a26-8d11-eb8464201627",
+     "release_group_name": "Movements"
+    },
+    {
+     "artist_mbids": [
+      "84825fb6-c98c-4b43-a184-c7f70619f355"
+     ],
+     "artist_name": "Roosevelt",
+     "artists": [
+      {
+       "artist_credit_name": "Roosevelt",
+       "artist_mbid": "84825fb6-c98c-4b43-a184-c7f70619f355",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 15197513224,
+     "caa_release_mbid": "36c5dde3-6d13-4b68-9294-b9ffb03f545b",
+     "listen_count": 17,
+     "release_group_mbid": "d8106e0b-a0ac-46c5-b164-6ca559625f0e",
+     "release_group_name": "Roosevelt"
+    },
+    {
+     "artist_mbids": [
+      "a2af1f31-c9eb-4fff-990c-c4f547a11b75"
+     ],
+     "artist_name": "Solar Fields",
+     "artists": [
+      {
+       "artist_credit_name": "Solar Fields",
+       "artist_mbid": "a2af1f31-c9eb-4fff-990c-c4f547a11b75",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 42460663193,
+     "caa_release_mbid": "6ada49fb-9569-4a81-9416-926408070268",
+     "listen_count": 17,
+     "release_group_mbid": "24bebb70-9a7c-4bcf-ad5b-fc58a4cab812",
+     "release_group_name": "Origin # 04"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 2572080981,
+     "caa_release_mbid": "4a4905ff-5b6d-4798-aace-89dd4bdd5972",
+     "listen_count": 17,
+     "release_group_mbid": "5812b287-ca1a-4ffe-a02f-08f8cc67d052",
+     "release_group_name": "Interloper"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 38636691708,
+     "caa_release_mbid": "447fe2eb-3b1f-466b-9be0-ef8c3b9ba6dc",
+     "listen_count": 17,
+     "release_group_mbid": "b6e3f77f-e739-4536-a65d-334cdb2bd18f",
+     "release_group_name": "Alpha I"
+    },
+    {
+     "artist_mbids": [],
+     "artist_name": "The New Deal",
+     "artists": null,
+     "caa_id": null,
+     "caa_release_mbid": null,
+     "listen_count": 16,
+     "release_group_mbid": null,
+     "release_group_name": "Gone Gone Gone"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 32424616317,
+     "caa_release_mbid": "393a5ed5-055a-470e-8333-2b7bfa981881",
+     "listen_count": 16,
+     "release_group_mbid": "1e206a51-d78f-41b6-a5a4-b123846bd44a",
+     "release_group_name": "Dreams – A Tribute to Tangerine Dream"
+    },
+    {
+     "artist_mbids": [
+      "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+     ],
+     "artist_name": "Carbon Based Lifeforms",
+     "artists": [
+      {
+       "artist_credit_name": "Carbon Based Lifeforms",
+       "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 45737056332,
+     "caa_release_mbid": "1228ef31-51c2-4031-9ad6-b513d13a942c",
+     "listen_count": 15,
+     "release_group_mbid": "7d09f0ec-6d2a-4ee8-8e5f-49adea5a78a7",
+     "release_group_name": "Derelicts"
+    },
+    {
+     "artist_mbids": [
+      "2e222fce-02ae-4221-b1c6-3c3242b423b6"
+     ],
+     "artist_name": "ODESZA",
+     "artists": [
+      {
+       "artist_credit_name": "ODESZA",
+       "artist_mbid": "2e222fce-02ae-4221-b1c6-3c3242b423b6",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 30714332048,
+     "caa_release_mbid": "d8d7147d-52a3-4457-bc30-01366f9e7f9a",
+     "listen_count": 15,
+     "release_group_mbid": "724699f1-9153-4c72-9ac4-cbf2d598582b",
+     "release_group_name": "A Moment Apart"
+    },
+    {
+     "artist_mbids": [
+      "0743b15a-3c32-48c8-ad58-cb325350befa"
+     ],
+     "artist_name": "blink‐182",
+     "artists": [
+      {
+       "artist_credit_name": "blink‐182",
+       "artist_mbid": "0743b15a-3c32-48c8-ad58-cb325350befa",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 9686169209,
+     "caa_release_mbid": "724d1140-2d6e-49bd-82af-3db29e0904d0",
+     "listen_count": 14,
+     "release_group_mbid": "04e0cb66-e8ee-38b9-863d-b4f21dee887d",
+     "release_group_name": "blink‐182"
+    },
+    {
+     "artist_mbids": [
+      "2e222fce-02ae-4221-b1c6-3c3242b423b6"
+     ],
+     "artist_name": "ODESZA",
+     "artists": [
+      {
+       "artist_credit_name": "ODESZA",
+       "artist_mbid": "2e222fce-02ae-4221-b1c6-3c3242b423b6",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 33098495547,
+     "caa_release_mbid": "2e754b0e-3a72-424d-a7dd-4c98b9db4e96",
+     "listen_count": 13,
+     "release_group_mbid": "3a5d4174-1a4f-4840-93b4-0330052ee03f",
+     "release_group_name": "The Last Goodbye"
+    },
+    {
+     "artist_mbids": [
+      "bfc631ce-5521-4c2c-9a18-2fd80a73b759"
+     ],
+     "artist_name": "Jasper De Ceuster",
+     "artists": [
+      {
+       "artist_credit_name": "Jasper De Ceuster",
+       "artist_mbid": "bfc631ce-5521-4c2c-9a18-2fd80a73b759",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 37915339683,
+     "caa_release_mbid": "fed948b6-74ce-4050-b5d3-b78030be31a2",
+     "listen_count": 13,
+     "release_group_mbid": "0a1419c9-e7c3-487d-9071-12ead43f11e6",
+     "release_group_name": "Memory Bank"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 26657367080,
+     "caa_release_mbid": "af2fe738-973e-4d0a-9c03-ca1739e9f78b",
+     "listen_count": 13,
+     "release_group_mbid": "6bb1c25a-0055-41d2-b91b-62ac9665b50b",
+     "release_group_name": "Edge of Forever"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 38758068985,
+     "caa_release_mbid": "2591cdb1-8b07-46d7-9f7e-825d701e1d57",
+     "listen_count": 13,
+     "release_group_mbid": "b8237d99-4639-4f2c-a92c-7014e9c33d29",
+     "release_group_name": "Alpha II"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 11298962960,
+     "caa_release_mbid": "b7124c2e-1c6f-416b-ab0b-d4253c0ab553",
+     "listen_count": 12,
+     "release_group_mbid": "ea51ddc5-8a8a-4633-a0b6-ea3bff1e5d2b",
+     "release_group_name": "So Long, Eternity"
+    },
+    {
+     "artist_mbids": [
+      "e02883cb-346c-4d88-a867-523feb60312a"
+     ],
+     "artist_name": "State Azure",
+     "artists": [
+      {
+       "artist_credit_name": "State Azure",
+       "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 45078927052,
+     "caa_release_mbid": "e43d8e10-ba0b-48ac-8208-a24695cb4bd8",
+     "listen_count": 12,
+     "release_group_mbid": "10dc8bae-e2c3-4bef-b52c-6bb0c6ea098d",
+     "release_group_name": "Loom"
+    },
+    {
+     "artist_mbids": [
+      "8208d8f9-61b6-47f2-90c0-2680dadd56a8"
+     ],
+     "artist_name": "Stellardrone",
+     "artists": [
+      {
+       "artist_credit_name": "Stellardrone",
+       "artist_mbid": "8208d8f9-61b6-47f2-90c0-2680dadd56a8",
+       "join_phrase": ""
+      }
+     ],
+     "caa_id": 17383096240,
+     "caa_release_mbid": "87c08c8d-437c-44ef-a3d3-ecbd5cccc894",
+     "listen_count": 12,
+     "release_group_mbid": "36f68cd5-d126-4b71-bb89-71b2c553f0d8",
+     "release_group_name": "Between the Rings"
+    }
+   ],
+   "to_ts": 1793491200,
+   "total_release_group_count": 1102,
+   "user_id": "maladju"
+  }
+ }
+}

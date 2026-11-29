@@ -1,0 +1,28 @@
+{
+ "status": 200,
+ "params": {},
+ "body": {
+  "payload": {
+   "count": 1,
+   "listens": [
+    {
+     "playing_now": true,
+     "track_metadata": {
+      "additional_info": {
+       "duration_ms": 443000,
+       "recording_msid": "094b9dbc-9ecf-48b5-90c5-a634f989687b",
+       "submission_client": "Pano Scrobbler",
+       "submission_client_version": "4.47"
+      },
+      "artist_name": "Trifonic",
+      "release_name": "Emergence",
+      "track_name": "Parks On Fire"
+     },
+     "user_name": "maladju"
+    }
+   ],
+   "playing_now": true,
+   "user_id": "maladju"
+  }
+ }
+}

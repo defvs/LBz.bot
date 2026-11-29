@@ -1,0 +1,82 @@
+{
+ "status": 200,
+ "params": {
+  "count": 1
+ },
+ "body": {
+  "payload": {
+   "count": 1,
+   "latest_listen_ts": 1771414109,
+   "listens": [
+    {
+     "inserted_at": 1771414107,
+     "listened_at": 1771414109,
+     "recording_msid": "fd0cad33-ea33-453b-8155-1292379277db",
+     "track_metadata": {
+      "additional_info": {
+       "artist_mbids": [
+        "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
+       ],
+       "artist_names": [
+        "Röyksopp"
+       ],
+       "duration_ms": 402390,
+       "recording_mbid": "30d08f4c-d825-4ae1-b79c-44242cddd7c0",
+       "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+       "release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+       "submission_client": "navidrome",
+       "submission_client_version": "0.58.0 (9dbe0c18)",
+       "tracknumber": 10
+      },
+      "artist_name": "Röyksopp",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "Röyksopp",
+         "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 32916450708,
+       "caa_release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+       "recording_mbid": "30d08f4c-d825-4ae1-b79c-44242cddd7c0",
+       "recording_name": "Some Resolve",
+       "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+       "release_mbid": "e96c2e7b-94fd-4fbe-9c44-1a27d8664825",
+       "url_rels": [
+        {
+         "type": "free streaming",
+         "url": "https://www.deezer.com/track/1787299817"
+        },
+        {
+         "type": "streaming",
+         "url": "https://tidal.com/track/243062918"
+        },
+        {
+         "type": "purchase for download",
+         "url": "https://royksopp.bandcamp.com/track/some-resolve"
+        },
+        {
+         "type": "free streaming",
+         "url": "https://royksopp.bandcamp.com/track/some-resolve"
+        },
+        {
+         "type": "free streaming",
+         "url": "https://open.spotify.com/track/7H7RaiZoTNPwjNLygV4fXQ"
+        }
+       ]
+      },
+      "release_name": "Profound Mysteries II",
+      "track_name": "Some Resolve"
+     },
+     "user_name": "rob"
+    }
+   ],
+   "oldest_listen_ts": 1160599019,
+   "user_id": "rob"
+  }
+ }
+}

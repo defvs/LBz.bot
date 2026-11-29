@@ -1,0 +1,442 @@
+{
+ "status": 200,
+ "params": {
+  "count": 100
+ },
+ "body": {
+  "payload": {
+   "count": 100,
+   "latest_listen_ts": 1795947856,
+   "listens": [
+    {
+     "inserted_at": 1795948218,
+     "listened_at": 1795947856,
+     "recording_msid": "c3115155-f3d6-4018-99d6-353ef3d3070d",
+     "track_metadata": {
+      "additional_info": {
+       "duration_ms": 2700000,
+       "submission_client": "Pano Scrobbler",
+       "submission_client_version": "4.47"
+      },
+      "artist_name": "Carbon Based Lifeforms",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "Carbon Based Lifeforms",
+         "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 36298832043,
+       "caa_release_mbid": "aba3c66f-713a-4415-93b1-69522dac16b3",
+       "recording_mbid": "6f789fb3-80cd-4871-9d0b-622f03c9bf73",
+       "recording_name": "VLA",
+       "release_group_mbid": "ea7736ed-127d-4bfa-97ed-c5e75bc51e7a",
+       "release_mbid": "e8f2ee71-9be7-4ef1-a411-e11d83bd7ee3",
+       "url_rels": [
+        {
+         "type": "free streaming",
+         "url": "https://www.deezer.com/track/858566232"
+        },
+        {
+         "type": "free streaming",
+         "url": "https://carbonbasedlifeforms.bandcamp.com/track/vla-2"
+        },
+        {
+         "type": "purchase for download",
+         "url": "https://carbonbasedlifeforms.bandcamp.com/track/vla-2"
+        },
+        {
+         "type": "free streaming",
+         "url": "https://open.spotify.com/track/57jbW1sj9kmPq6IMTogJWu"
+        },
+        {
+         "type": "purchase for download",
+         "url": "https://music.apple.com/se/song/1496005526"
+        },
+        {
+         "type": "streaming",
+         "url": "https://music.apple.com/se/song/1496005526"
+        },
+        {
+         "type": "streaming",
+         "url": "https://tidal.com/track/128937823"
+        }
+       ]
+      },
+      "release_name": "Vla",
+      "track_name": "Vla"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795756279,
+     "listened_at": 1795755961,
+     "recording_msid": "aed79369-583b-430d-97da-cda6260d7a60",
+     "track_metadata": {
+      "additional_info": {
+       "duration_ms": 422000,
+       "submission_client": "Pano Scrobbler",
+       "submission_client_version": "4.47"
+      },
+      "artist_name": "Mitch Murder",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "5a2b9dd6-b605-4f90-9b08-fa4f54e40330"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "Mitch Murder",
+         "artist_mbid": "5a2b9dd6-b605-4f90-9b08-fa4f54e40330",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 42031706028,
+       "caa_release_mbid": "59b259fe-ffa7-44ba-9bf8-32168dc1c321",
+       "recording_mbid": "72127245-21e8-4c9a-be6a-85b95c44552d",
+       "recording_name": "Hurricane",
+       "release_group_mbid": "7672fab8-341d-4b07-b9bb-7977aeb8fd1e",
+       "release_mbid": "59b259fe-ffa7-44ba-9bf8-32168dc1c321"
+      },
+      "release_name": "Hurricane",
+      "track_name": "Hurricane"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795755683,
+     "listened_at": 1795755322,
+     "recording_msid": "3cc1ec50-89cb-4230-bcb7-4dd4613bb6b6",
+     "track_metadata": {
+      "additional_info": {
+       "submission_client": "Pano Scrobbler",
+       "submission_client_version": "4.47"
+      },
+      "artist_name": "State Azure",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "e02883cb-346c-4d88-a867-523feb60312a"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "State Azure",
+         "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 34057457829,
+       "caa_release_mbid": "6fd76fbe-0bfa-4667-9842-8694f545112c",
+       "recording_mbid": "d3f6cba0-c59d-4985-b105-ca0581383495",
+       "recording_name": "The Enchanted Forest",
+       "release_group_mbid": "e52f9dd5-21f3-4d20-a14f-52c0e51e51aa",
+       "release_mbid": "6fd76fbe-0bfa-4667-9842-8694f545112c"
+      },
+      "release_name": "The Enchanted Forest",
+      "track_name": "The Enchanted Forest"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795755226,
+     "listened_at": 1795754864,
+     "recording_msid": "af7294a7-c82c-4dce-b1a0-e268a164a8a3",
+     "track_metadata": {
+      "additional_info": {
+       "submission_client": "Pano Scrobbler",
+       "submission_client_version": "4.47"
+      },
+      "artist_name": "State Azure",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "e02883cb-346c-4d88-a867-523feb60312a"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "State Azure",
+         "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 36618415208,
+       "caa_release_mbid": "218d84d9-ff42-4062-b804-596cff1bf7c6",
+       "recording_mbid": "4b32051f-34ea-43a6-b3cc-97a0c0bf9fa2",
+       "recording_name": "Church of the Last Epoch",
+       "release_group_mbid": "87eb3518-9a0e-4f72-9fa9-bf2389b728fa",
+       "release_mbid": "218d84d9-ff42-4062-b804-596cff1bf7c6"
+      },
+      "release_name": "Church of the Last Epoch",
+      "track_name": "Church of the Last Epoch"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795729294,
+     "listened_at": 1795728714,
+     "recording_msid": "968d02a0-e9f9-4a90-ab92-d1b6e61bc15a",
+     "track_metadata": {
+      "additional_info": {
+       "submission_client": "Pano Scrobbler",
+       "submission_client_version": "4.47"
+      },
+      "artist_name": "State Azure",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "e02883cb-346c-4d88-a867-523feb60312a"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "State Azure",
+         "artist_mbid": "e02883cb-346c-4d88-a867-523feb60312a",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 35514731247,
+       "caa_release_mbid": "f9031988-66a4-4ac8-bed5-631ead173008",
+       "recording_mbid": "716944d2-a3b4-45e0-9019-544a19606662",
+       "recording_name": "Cadwell's Reach",
+       "release_group_mbid": "80832ae3-953c-4948-a95e-0b4986a82b41",
+       "release_mbid": "f9031988-66a4-4ac8-bed5-631ead173008"
+      },
+      "release_name": "Cadwell's Reach",
+      "track_name": "Cadwell's Reach"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795662383,
+     "listened_at": 1795661598,
+     "recording_msid": "8fb3a01d-123c-46ec-aa3c-16110533d1ca",
+     "track_metadata": {
+      "additional_info": {
+       "duration_ms": 440000,
+       "submission_client": "Pano Scrobbler",
+       "submission_client_version": "4.47"
+      },
+      "artist_name": "StereOMantra",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "39c7759c-6cdc-441d-9871-92de930e358d"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "stereOMantra",
+         "artist_mbid": "39c7759c-6cdc-441d-9871-92de930e358d",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 18572848045,
+       "caa_release_mbid": "538e9701-41da-4784-ac64-55968cc88d4d",
+       "recording_mbid": "dee20f07-0a4d-4929-8e84-ff0ef364d09b",
+       "recording_name": "Hypnosis",
+       "release_group_mbid": "57ffd263-eb68-4e30-b57d-af1902e18c13",
+       "release_mbid": "538e9701-41da-4784-ac64-55968cc88d4d"
+      },
+      "release_name": "Fairy Tales vol. 3.",
+      "track_name": "Hypnosis"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795660342,
+     "listened_at": 1795660101,
+     "recording_msid": "ac8fcedf-42d9-4528-a4e3-a378aa80fe8b",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 596,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=LrISEWNcvGI&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "Lana Del Rey",
+      "track_name": "Summertime Sadness (BobCat edit)"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795659743,
+     "listened_at": 1795659503,
+     "recording_msid": "ac8fcedf-42d9-4528-a4e3-a378aa80fe8b",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 596,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=LrISEWNcvGI&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "Lana Del Rey",
+      "track_name": "Summertime Sadness (BobCat edit)"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795658659,
+     "listened_at": 1795658440,
+     "recording_msid": "4c56b264-7631-4a95-8888-586b02d14aab",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 436,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=oepqVxKLzAs&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "The Neighbourhood",
+      "track_name": "Sweater Weather (Dave (LB) Afro House Remix)"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795658352,
+     "listened_at": 1795658258,
+     "recording_msid": "05774faf-9956-44dc-acb1-96f031808bd2",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 183,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=Qd1b1Mc88pM&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "Erot & Lauge",
+      "release_name": "FAM004",
+      "track_name": "Chapter XVII"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795657683,
+     "listened_at": 1795657442,
+     "recording_msid": "a0152005-d66e-44d5-b764-51fb2a1ef3a5",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 816,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=AGBNaeJBAnc&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "Carbon Based Lifeforms",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "8229a8f1-b315-4fae-af57-b3eb71efdaf4"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "Carbon Based Lifeforms",
+         "artist_mbid": "8229a8f1-b315-4fae-af57-b3eb71efdaf4",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 45153397470,
+       "caa_release_mbid": "b6b90e2e-311c-4810-8336-f9794d4dca08",
+       "recording_mbid": "87e984d2-18e8-4700-a05b-6d67f4f3bdce",
+       "recording_name": "Eigenvector",
+       "release_group_mbid": "b7da101d-6ee4-4b51-9b14-d3fd94d99364",
+       "release_mbid": "78b294b8-01ae-44e7-af2f-721f5c75f005"
+      },
+      "release_name": "Stochastic",
+      "track_name": "Eigenvector"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795657155,
+     "listened_at": 1795656914,
+     "recording_msid": "2a1d0f39-7175-4f59-9074-fdcc13a7db4e",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 528,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=AL3rsiOf42M&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "Shpongle",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "ffe9ec08-6b6b-4993-9394-e280b429dbfd"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "Shpongle",
+         "artist_mbid": "ffe9ec08-6b6b-4993-9394-e280b429dbfd",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 4726181605,
+       "caa_release_mbid": "b316d6fb-1484-48f1-b73d-29a55976a537",
+       "recording_mbid": "d5b2315f-e358-47b5-8b0c-1b02de255d95",
+       "recording_name": "Tickling the Amygdala",
+       "release_group_mbid": "cdf3325b-0de2-4801-817c-a1134ca3545f",
+       "release_mbid": "b316d6fb-1484-48f1-b73d-29a55976a537"
+      },
+      "release_name": "Museum of Consciousness",
+      "track_name": "Tickling the Amygdala"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795656631,
+     "listened_at": 1795656390,
+     "recording_msid": "0f9f3f6d-da6e-47b3-b78c-1505d99000dc",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 524,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=ybUzRY63zTY&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "Nibana",
+      "mbid_mapping": {
+       "artist_mbids": [
+        "ed1289d3-8cc0-421a-b569-9f11b5244f38"
+       ],
+       "artists": [
+        {
+         "artist_credit_name": "Nibana",
+         "artist_mbid": "ed1289d3-8cc0-421a-b569-9f11b5244f38",
+         "join_phrase": ""
+        }
+       ],
+       "caa_id": 9753652617,
+       "caa_release_mbid": "07f07f38-d8c9-4947-9d24-362f4bc60c55",
+       "recording_mbid": "6791448f-b270-4814-8bbe-ebfc63075658",
+       "recording_name": "The Most Astounding Fact",
+       "release_group_mbid": "ef9127e3-3feb-4800-9db1-34e6f919c984",
+       "release_mbid": "07f07f38-d8c9-4947-9d24-362f4bc60c55"
+      },
+      "release_name": "Ask the Universe",
+      "track_name": "The Most Astounding Fact"
+     },
+     "user_name": "maladju"
+    },
+    {
+     "inserted_at": 1795656164,
+     "listened_at": 1795655936,
+     "recording_msid": "4d9f2445-2d45-4356-bd74-96f328820a92",
+     "track_metadata": {
+      "additional_info": {
+       "duration": 454,
+       "music_service_name": "YouTube Music",
+       "origin_url": "https://music.youtube.com/watch?v=3FVboUBmX7g&list=RDEMfr8N2MNNl2t-xjeHWntdFg",
+       "submission_client": "Web Scrobbler",
+       "submission_client_version": "3.24.0"
+      },
+      "artist_name": "Advanced Suite, Pulsarum & Pulsarum",
+      "release_name": "Suite Remixes",
+      "track_name": "Along Came Come On (Pulsarum Remix)"
+     },
+     "user_name": "maladju"
+    }
+   ],
+   "oldest_listen_ts": 1164083079,
+   "user_id": "maladju"
+  }
+ }
+}
