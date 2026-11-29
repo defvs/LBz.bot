@@ -5,7 +5,7 @@ import discord
 from stylus import embeds
 from stylus.art import CoverArt
 from stylus.errors import TokenRequired, UserError
-from stylus.http import NotFound, ServiceUnavailable
+from stylus.http import HttpError, NotFound, RateLimited, ServiceUnavailable
 
 
 def test_artist_title():
@@ -64,6 +64,18 @@ def test_error_for():
     assert embeds.error_for(NotFound(404, "x")).colour == embeds.ERROR_COLOUR
     e = embeds.error_for(ServiceUnavailable(503, "x", "https://musicbrainz.org/ws/2/artist"))
     assert e.description.startswith("MusicBrainz") and e.footer.text == "Error 503"
+    # the host that failed is named, for 404s too
+    assert embeds.error_for(NotFound(404, "x", "https://musicbrainz.org/ws/2/release/x")).description == (
+        "Not found on MusicBrainz.")
+    assert embeds.error_for(NotFound(404, "x", "https://api.listenbrainz.org/1/user/x")).description == (
+        "Not found on ListenBrainz.")
+    # a 4xx is a rejected request, not an outage to retry
+    e = embeds.error_for(HttpError(400, "bad query", "https://musicbrainz.org/ws/2/recording"))
+    assert e.description == "MusicBrainz rejected the request." and e.footer.text == "Error 400"
+    assert "did not respond" in embeds.error_for(ServiceUnavailable(0, "timeout", "https://coverartarchive.org/x")
+                                                 ).description
+    assert embeds.error_for(RateLimited(429, "x", "https://musicbrainz.org/ws/2/x")).description.startswith(
+        "MusicBrainz is rate limiting")
 
 
 # --- linked names --------------------------------------------------------------------------------

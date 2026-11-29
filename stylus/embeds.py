@@ -9,6 +9,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 from datetime import datetime
 from typing import Any, Literal
+from urllib.parse import urlsplit
 
 import discord
 
@@ -314,18 +315,32 @@ def numbered(lines: Iterable[str], start: int = 1) -> str:
     return "\n".join(f"{i}. {line}" for i, line in enumerate(lines, start))
 
 
+_HOSTS = (("musicbrainz.org", "MusicBrainz"), ("listenbrainz.org", "ListenBrainz"),
+          ("coverartarchive.org", "Cover Art Archive"), ("wikidata.org", "Wikidata"), ("wikimedia.org", "Wikimedia"))
+
+
+def service_name(url: str) -> str:
+    """The service a request URL belongs to (ListenBrainz when unknown: most requests go there)."""
+    host = urlsplit(url).hostname or ""
+    return next((name for suffix, name in _HOSTS if host == suffix or host.endswith("." + suffix)), "ListenBrainz")
+
+
 def error_for(exc: BaseException) -> discord.Embed:
     """Map an exception to the error embed shown to the user."""
     if isinstance(exc, UserError):
         return error(exc.message)
+    if not isinstance(exc, HttpError):
+        return error("Something went wrong.")
+    host = service_name(exc.url)
+    code = f"Error {exc.status}" if exc.status else None
     if isinstance(exc, NotFound):
-        return error("Not found on ListenBrainz.")
+        return error(f"Not found on {host}.")
     if isinstance(exc, Unauthorized):
-        return error("ListenBrainz refused the token. Run /login again.")
+        if host == "ListenBrainz":
+            return error("ListenBrainz refused the token. Run /login again.")
+        return error(f"{host} refused the request.", footer=code)
     if isinstance(exc, RateLimited):
-        return error("ListenBrainz is rate limiting requests. Try again in a moment.")
-    if isinstance(exc, HttpError):
-        host = "MusicBrainz" if "musicbrainz.org" in exc.url else "ListenBrainz"
-        return error(f"{host} did not respond. Try again in a moment.",
-                     footer=f"Error {exc.status}" if exc.status else None)
-    return error("Something went wrong.")
+        return error(f"{host} is rate limiting requests. Try again in a moment.")
+    if 400 <= exc.status < 500:  # our request was wrong: retrying will not help
+        return error(f"{host} rejected the request.", footer=code)
+    return error(f"{host} did not respond. Try again in a moment.", footer=code)
