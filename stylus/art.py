@@ -260,9 +260,7 @@ async def artist_images(http: HttpClient, artist_mbids: Iterable[str]) -> dict[s
         if mbid in failed:
             out[mbid] = None
             continue
-        if mbid in qids and not qids[mbid]:
-            image = None
-        elif mbid in file_of and not file_of[mbid]:
+        if mbid in qids and not qids[mbid] or mbid in file_of and not file_of[mbid]:
             image = None
         elif images is None:
             out[mbid] = None

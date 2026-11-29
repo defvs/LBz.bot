@@ -1,0 +1,56 @@
+{
+ "payload": {
+  "artist_mbids": [
+   "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+  ],
+  "artist_name": "Radiohead",
+  "caa_id": 43287476628,
+  "caa_release_mbid": "30702389-5c67-4438-9ea0-2351c8de0f1d",
+  "from_ts": 1009843200,
+  "last_updated": 1792921945,
+  "listeners": [
+   {
+    "listen_count": 16097,
+    "user_name": "Dilucas"
+   },
+   {
+    "listen_count": 15750,
+    "user_name": "ChrisRadiohead215"
+   },
+   {
+    "listen_count": 14936,
+    "user_name": "PixelGRM"
+   },
+   {
+    "listen_count": 6674,
+    "user_name": "duncethethird"
+   },
+   {
+    "listen_count": 5894,
+    "user_name": "_spitf1r3_"
+   },
+   {
+    "listen_count": 5543,
+    "user_name": "nosurprises"
+   },
+   {
+    "listen_count": 5020,
+    "user_name": "bullofheaven"
+   },
+   {
+    "listen_count": 4552,
+    "user_name": "frazda"
+   },
+   {
+    "listen_count": 4097,
+    "user_name": "VioletSnow"
+   }
+  ],
+  "range": "all_time",
+  "release_group_mbid": "b1392450-e666-3926-a536-22c65f834433",
+  "release_group_name": "OK Computer",
+  "to_ts": 1792889532,
+  "total_listen_count": 1861027,
+  "total_user_count": 24995
+ }
+}

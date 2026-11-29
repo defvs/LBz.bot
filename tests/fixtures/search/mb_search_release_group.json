@@ -1,0 +1,691 @@
+{
+ "created": "2026-11-29T11:28:36.459Z",
+ "count": 13,
+ "offset": 0,
+ "release-groups": [
+  {
+   "id": "186bdef9-b6de-4e32-857e-45ab5ce109fd",
+   "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "score": 100,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "196d7c2f-c1f8-3ddf-a411-f5cd5ed5b0f4",
+   "count": 2,
+   "title": "Outside Computer",
+   "first-release-date": "2022-06-21",
+   "primary-type": "Album",
+   "artist-credit": [
+    {
+     "name": "OK Vancouver OK",
+     "artist": {
+      "id": "4e7f228d-5955-423f-82a6-5a843397ab40",
+      "name": "OK Vancouver OK",
+      "sort-name": "OK Vancouver OK"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a5e4bd1a-63c9-4dfc-9e63-ed0c3dc049be",
+   "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+   "score": 91,
+   "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+   "artist-credit-id": "cafc529d-3603-3705-956c-5926a8e2ad40",
+   "count": 1,
+   "title": "Ok Computer",
+   "first-release-date": "2021-08-20",
+   "primary-type": "Single",
+   "artist-credit": [
+    {
+     "joinphrase": " & ",
+     "name": "Lemaitre",
+     "artist": {
+      "id": "7bc012a7-c5cc-4e7a-9ca6-15db02bbcde4",
+      "name": "Lemaitre",
+      "sort-name": "Lemaitre",
+      "disambiguation": "Oslo‐based, Norwegian indie‐electronica duo"
+     }
+    },
+    {
+     "name": "RebMoe",
+     "artist": {
+      "id": "481ae6c0-d3cc-4ae7-9995-5850fbf15479",
+      "name": "RebMoe",
+      "sort-name": "RebMoe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1392450-e666-3926-a536-22c65f834433",
+   "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "score": 91,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "021661c1-84c5-30d7-9bb2-f0766affb734",
+   "count": 39,
+   "title": "OK Computer",
+   "first-release-date": "1997-05-21",
+   "primary-type": "Album",
+   "artist-credit": [
+    {
+     "name": "Radiohead",
+     "artist": {
+      "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "name": "Radiohead",
+      "sort-name": "Radiohead"
+     }
+    }
+   ],
+   "tags": [
+    {
+     "count": 1,
+     "name": "political"
+    },
+    {
+     "count": 13,
+     "name": "rock"
+    },
+    {
+     "count": 2,
+     "name": "electronic"
+    },
+    {
+     "count": 28,
+     "name": "alternative rock"
+    },
+    {
+     "count": 1,
+     "name": "owned"
+    },
+    {
+     "count": 1,
+     "name": "i own this"
+    },
+    {
+     "count": 2,
+     "name": "experimental"
+    },
+    {
+     "count": 1,
+     "name": "british"
+    },
+    {
+     "count": 1,
+     "name": "uk"
+    },
+    {
+     "count": 1,
+     "name": "britannique"
+    },
+    {
+     "count": 2,
+     "name": "indie rock"
+    },
+    {
+     "count": 1,
+     "name": "cd"
+    },
+    {
+     "count": 1,
+     "name": "progressive"
+    },
+    {
+     "count": 1,
+     "name": "acoustic"
+    },
+    {
+     "count": 1,
+     "name": "alternative"
+    },
+    {
+     "count": 1,
+     "name": "melodic"
+    },
+    {
+     "count": 1,
+     "name": "britpop"
+    },
+    {
+     "count": 15,
+     "name": "art rock"
+    },
+    {
+     "count": 2,
+     "name": "leftfield"
+    },
+    {
+     "count": 1,
+     "name": "experimental rock"
+    },
+    {
+     "count": 2,
+     "name": "pop rock"
+    },
+    {
+     "count": 1,
+     "name": "neo-psychedelia"
+    },
+    {
+     "count": 1,
+     "name": "urban"
+    },
+    {
+     "count": 2,
+     "name": "english"
+    },
+    {
+     "count": 3,
+     "name": "melancholic"
+    },
+    {
+     "count": 1,
+     "name": "alt rock"
+    },
+    {
+     "count": 1,
+     "name": "1997"
+    },
+    {
+     "count": 3,
+     "name": "futuristic"
+    },
+    {
+     "count": 1,
+     "name": "technology"
+    },
+    {
+     "count": 1,
+     "name": "rock and indie"
+    },
+    {
+     "count": 2,
+     "name": "alternative and punk"
+    },
+    {
+     "count": 1,
+     "name": "poprock"
+    },
+    {
+     "count": 4,
+     "name": "atmospheric"
+    },
+    {
+     "count": 1,
+     "name": "dense"
+    },
+    {
+     "count": 1,
+     "name": "falsetto"
+    },
+    {
+     "count": 1,
+     "name": "sad"
+    },
+    {
+     "count": 3,
+     "name": "existential"
+    },
+    {
+     "count": 1,
+     "name": "britrock"
+    },
+    {
+     "count": 0,
+     "name": "indie electronic"
+    },
+    {
+     "count": 1,
+     "name": "brit rock"
+    },
+    {
+     "count": 1,
+     "name": "depressive"
+    },
+    {
+     "count": 1,
+     "name": "male vocalist"
+    },
+    {
+     "count": 1,
+     "name": "poetic"
+    },
+    {
+     "count": 3,
+     "name": "lonely"
+    },
+    {
+     "count": 2,
+     "name": "nihilistic"
+    },
+    {
+     "count": 1,
+     "name": "passionate"
+    },
+    {
+     "count": 1,
+     "name": "introspective"
+    },
+    {
+     "count": 3,
+     "name": "cold"
+    },
+    {
+     "count": 1,
+     "name": "pop/rock"
+    },
+    {
+     "count": 1,
+     "name": "alternative/indie rock"
+    },
+    {
+     "count": 1,
+     "name": "alternative pop/rock"
+    },
+    {
+     "count": 1,
+     "name": "alternative & punk"
+    },
+    {
+     "count": 1,
+     "name": "paranoia"
+    },
+    {
+     "count": 1,
+     "name": "travel"
+    },
+    {
+     "count": 1,
+     "name": "alternative/indie"
+    },
+    {
+     "count": 1,
+     "name": "dystopian"
+    },
+    {
+     "count": 1,
+     "name": "serious"
+    },
+    {
+     "count": 1,
+     "name": "rock/alternative rock"
+    },
+    {
+     "count": 2,
+     "name": "alienation"
+    },
+    {
+     "count": 2,
+     "name": "anxious"
+    },
+    {
+     "count": 1,
+     "name": "cynical"
+    },
+    {
+     "count": 1,
+     "name": "sarcastic"
+    },
+    {
+     "count": 1,
+     "name": "mental health"
+    },
+    {
+     "count": 1,
+     "name": "longing"
+    },
+    {
+     "count": 4,
+     "name": "post-britpop"
+    },
+    {
+     "count": 1,
+     "name": "contemporary rock"
+    },
+    {
+     "count": 2,
+     "name": "offizielle charts"
+    },
+    {
+     "count": 1,
+     "name": "pessimistic"
+    },
+    {
+     "count": 1,
+     "name": "insecure"
+    },
+    {
+     "count": 3,
+     "name": "space rock revival"
+    },
+    {
+     "count": 1,
+     "name": "discogs/the most popular album released every year from 1950 to 2020"
+    },
+    {
+     "count": 2,
+     "name": "5+ wochen"
+    },
+    {
+     "count": 1,
+     "name": "anti-authoritarian"
+    },
+    {
+     "count": 1,
+     "name": "vyrzukhisuc-album"
+    },
+    {
+     "count": 1,
+     "name": "anticonsumerism"
+    }
+   ]
+  },
+  {
+   "id": "3b55129d-276c-4c42-8327-e47ba94f2ddf",
+   "type-id": "0c60f497-ff81-3818-befd-abfc84a4858b",
+   "score": 71,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "f20e4cc0-06a1-3b48-91a7-7d2e4b140330",
+   "count": 2,
+   "title": "OK Computer (8-bit)",
+   "first-release-date": "2012-04-11",
+   "primary-type": "Album",
+   "secondary-types": [
+    "Remix"
+   ],
+   "secondary-type-ids": [
+    "0c60f497-ff81-3818-befd-abfc84a4858b"
+   ],
+   "artist-credit": [
+    {
+     "name": "Quinton Sung",
+     "artist": {
+      "id": "318d1a3b-7323-4b59-8e7f-e16ddf8acacc",
+      "name": "Quinton Sung",
+      "sort-name": "Sung, Quinton"
+     }
+    }
+   ],
+   "tags": [
+    {
+     "count": 1,
+     "name": "8bit"
+    },
+    {
+     "count": 1,
+     "name": "chiptune"
+    }
+   ]
+  },
+  {
+   "id": "8cf63c7f-3d59-4b97-900c-ccd78445a766",
+   "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "score": 71,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "afc4db78-07ec-3111-b919-3ac9730aab4b",
+   "count": 1,
+   "title": "OK Computer Part 2",
+   "first-release-date": "2018-07-06",
+   "primary-type": "Album",
+   "artist-credit": [
+    {
+     "name": "ShitLips",
+     "artist": {
+      "id": "e2638eb1-1b9b-4e16-8607-e5d934745d4c",
+      "name": "ShitLips",
+      "sort-name": "ShitLips"
+     }
+    }
+   ],
+   "tags": [
+    {
+     "count": 1,
+     "name": "noise"
+    },
+    {
+     "count": 1,
+     "name": "punk"
+    },
+    {
+     "count": 1,
+     "name": "experimental"
+    }
+   ]
+  },
+  {
+   "id": "0023289d-6560-4732-8dbc-d232ed5f5950",
+   "type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf",
+   "score": 71,
+   "primary-type-id": "6d0c5bf6-7a33-3420-a519-44fc63eedebf",
+   "artist-credit-id": "97f72adc-70ca-482f-830f-f8ba9e9f1dfe",
+   "count": 1,
+   "title": "Ok Computer Però Trap",
+   "first-release-date": "2019-06-14",
+   "primary-type": "EP",
+   "artist-credit": [
+    {
+     "name": "Pippo Sowlo",
+     "artist": {
+      "id": "3cdfe413-413a-4ae3-913e-a6923db5c315",
+      "name": "Pippo Sowlo",
+      "sort-name": "Pippo Sowlo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6c5a2f5b-8959-4e8e-8342-78b3e9ff72ce",
+   "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+   "score": 71,
+   "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+   "artist-credit-id": "fa1aacb7-cc02-4d7c-b47f-f4c58cea7094",
+   "count": 1,
+   "title": "Alexa Play OK Computer",
+   "first-release-date": "2020-12-18",
+   "primary-type": "Single",
+   "artist-credit": [
+    {
+     "name": "Us3r",
+     "artist": {
+      "id": "89148a39-cb43-4115-b493-b5c1058b6e0e",
+      "name": "US3R",
+      "sort-name": "US3R"
+     }
+    }
+   ]
+  },
+  {
+   "id": "96a67a1d-1012-3ed0-8135-10150442d36a",
+   "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+   "score": 71,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+   "count": 1,
+   "title": "Mojo_Presents_OK_Computer",
+   "first-release-date": "2008-02",
+   "primary-type": "Album",
+   "secondary-types": [
+    "Compilation"
+   ],
+   "secondary-type-ids": [
+    "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+   ],
+   "artist-credit": [
+    {
+     "name": "Various Artists",
+     "artist": {
+      "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+      "name": "Various Artists",
+      "sort-name": "Various Artists",
+      "disambiguation": "add compilations to this artist"
+     }
+    }
+   ],
+   "tags": [
+    {
+     "count": 2,
+     "name": "electronic"
+    },
+    {
+     "count": 2,
+     "name": "pop"
+    },
+    {
+     "count": 2,
+     "name": "experimental"
+    },
+    {
+     "count": 2,
+     "name": "new wave"
+    },
+    {
+     "count": 2,
+     "name": "techno"
+    },
+    {
+     "count": 2,
+     "name": "synth-pop"
+    }
+   ]
+  },
+  {
+   "id": "48b69eec-852d-3ddb-9200-7585f8425534",
+   "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "score": 71,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+   "count": 1,
+   "title": "OK Computer Turns 10",
+   "first-release-date": "2007-06-22",
+   "primary-type": "Album",
+   "artist-credit": [
+    {
+     "name": "Various Artists",
+     "artist": {
+      "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+      "name": "Various Artists",
+      "sort-name": "Various Artists",
+      "disambiguation": "add compilations to this artist"
+     }
+    }
+   ]
+  },
+  {
+   "id": "88f1660c-3b8d-4806-9318-cccb052f6bb7",
+   "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+   "score": 64,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+   "count": 1,
+   "title": "A Tribute to OK Computer",
+   "first-release-date": "2012-06-14",
+   "primary-type": "Album",
+   "secondary-types": [
+    "Compilation"
+   ],
+   "secondary-type-ids": [
+    "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+   ],
+   "artist-credit": [
+    {
+     "name": "Various Artists",
+     "artist": {
+      "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+      "name": "Various Artists",
+      "sort-name": "Various Artists",
+      "disambiguation": "add compilations to this artist"
+     }
+    }
+   ],
+   "tags": [
+    {
+     "count": 1,
+     "name": "rock"
+    },
+    {
+     "count": 1,
+     "name": "electronic"
+    },
+    {
+     "count": 1,
+     "name": "pop"
+    },
+    {
+     "count": 1,
+     "name": "indie rock"
+    },
+    {
+     "count": 1,
+     "name": "synth-pop"
+    },
+    {
+     "count": 1,
+     "name": "leftfield"
+    }
+   ]
+  },
+  {
+   "id": "4341b0c1-993c-44f7-9aa9-13b80096b30f",
+   "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "score": 53,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "ebe2709e-7901-4c15-8eeb-40d4f32fb149",
+   "count": 1,
+   "title": "OK Computer but Everything is My Voice",
+   "first-release-date": "2021-12-11",
+   "primary-type": "Album",
+   "artist-credit": [
+    {
+     "name": "shonkywonkydonkey",
+     "artist": {
+      "id": "357dad80-75fa-47d7-a3a1-9d1e50634dd8",
+      "name": "shonkywonkydonkey",
+      "sort-name": "shonkywonkydonkey"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4f1f3a3b-074f-3346-9304-643682c42017",
+   "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "score": 49,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+   "count": 1,
+   "title": "Stereogum Presents… OKX: A Tribute to OK Computer",
+   "first-release-date": "2007-07-10",
+   "primary-type": "Album",
+   "artist-credit": [
+    {
+     "name": "Various Artists",
+     "artist": {
+      "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+      "name": "Various Artists",
+      "sort-name": "Various Artists",
+      "disambiguation": "add compilations to this artist"
+     }
+    }
+   ],
+   "tags": [
+    {
+     "count": 2,
+     "name": "rock"
+    },
+    {
+     "count": 2,
+     "name": "indie rock"
+    },
+    {
+     "count": 1,
+     "name": "folk rock"
+    },
+    {
+     "count": 1,
+     "name": "acoustic"
+    },
+    {
+     "count": 1,
+     "name": "afrobeat"
+    }
+   ]
+  }
+ ]
+}

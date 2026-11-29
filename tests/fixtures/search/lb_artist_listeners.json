@@ -1,0 +1,50 @@
+{
+ "payload": {
+  "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+  "artist_name": "Radiohead",
+  "from_ts": 1009843200,
+  "last_updated": 1792921590,
+  "listeners": [
+   {
+    "listen_count": 135184,
+    "user_name": "PixelGRM"
+   },
+   {
+    "listen_count": 72667,
+    "user_name": "ChrisRadiohead215"
+   },
+   {
+    "listen_count": 44456,
+    "user_name": "bullofheaven"
+   },
+   {
+    "listen_count": 26153,
+    "user_name": "Dilucas"
+   },
+   {
+    "listen_count": 23261,
+    "user_name": "keir2"
+   },
+   {
+    "listen_count": 21789,
+    "user_name": "sophari"
+   },
+   {
+    "listen_count": 20619,
+    "user_name": "frazda"
+   },
+   {
+    "listen_count": 20447,
+    "user_name": "mischiamnesiac"
+   },
+   {
+    "listen_count": 19465,
+    "user_name": "Mergzo"
+   }
+  ],
+  "range": "all_time",
+  "to_ts": 1792889532,
+  "total_listen_count": 8326133,
+  "total_user_count": 34705
+ }
+}

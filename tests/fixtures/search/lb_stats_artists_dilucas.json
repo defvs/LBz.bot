@@ -1,0 +1,74 @@
+{
+ "payload": {
+  "artists": [
+   {
+    "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+    "artist_name": "Radiohead",
+    "listen_count": 26153
+   },
+   {
+    "artist_mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+    "artist_name": "Billie Eilish",
+    "listen_count": 5068
+   },
+   {
+    "artist_mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
+    "artist_name": "Travis Scott",
+    "listen_count": 4068
+   },
+   {
+    "artist_mbid": "96351496-268f-4ef2-8f7d-768cffdef190",
+    "artist_name": "Racionais MC’s",
+    "listen_count": 3494
+   },
+   {
+    "artist_mbid": "ecab255c-3af3-4154-87ec-2685041ce297",
+    "artist_name": "Chase Atlantic",
+    "listen_count": 3176
+   },
+   {
+    "artist_mbid": "8264722b-df00-467a-858e-5c97cda169c9",
+    "artist_name": "Joji",
+    "listen_count": 2894
+   },
+   {
+    "artist_mbid": "1e196ff2-bb11-4c52-a406-ef5a36476059",
+    "artist_name": "Goon des Garcons",
+    "listen_count": 2756
+   },
+   {
+    "artist_mbid": "92da4329-77a4-425c-8e92-4280110cace9",
+    "artist_name": "Lil Peep",
+    "listen_count": 2305
+   },
+   {
+    "artist_mbid": "b7539c32-53e7-4908-bda3-81449c367da6",
+    "artist_name": "Lana Del Rey",
+    "listen_count": 1944
+   },
+   {
+    "artist_mbid": "6b128dd7-e998-4edb-a4f5-400fef190445",
+    "artist_name": "ILLIT",
+    "listen_count": 1718
+   },
+   {
+    "artist_mbid": "c039ec3c-bbc8-44e8-abe3-e2c273c8cda9",
+    "artist_name": "suisside",
+    "listen_count": 1632
+   },
+   {
+    "artist_mbid": "7a3970c9-ecd8-4eee-a267-4d8c77d97ff3",
+    "artist_name": "The Marías",
+    "listen_count": 1525
+   }
+  ],
+  "count": 1000,
+  "from_ts": 1009843200,
+  "last_updated": 1792911819,
+  "offset": 0,
+  "range": "all_time",
+  "to_ts": 1792889532,
+  "total_artist_count": 4826,
+  "user_id": "Dilucas"
+ }
+}

@@ -51,7 +51,7 @@ async def _quiet[T](coro: Awaitable[T], default: T) -> T:
     """Await an optional request; a failure only drops that detail from the card."""
     try:
         return await coro
-    except (HttpError, asyncio.TimeoutError) as exc:
+    except (TimeoutError, HttpError) as exc:
         log.debug("optional request failed: %s", exc)
         return default
 
@@ -91,8 +91,7 @@ def split_query(query: str) -> tuple[str | None, str]:
 def parse_ref(query: str) -> str | None:
     """MBID of an autocomplete pick (`mbid:<uuid>`), or a pasted bare MBID / MB or LB URL."""
     q = clean_query(query).lower()
-    if q.startswith(REF_PREFIX):
-        q = q[len(REF_PREFIX):]
+    q = q.removeprefix(REF_PREFIX)
     m = re.search(r"(?:musicbrainz\.org|listenbrainz\.org)/[a-z-]+/([0-9a-f-]{36})", q)
     if m:
         q = m.group(1)
@@ -1049,7 +1048,7 @@ class SearchCog(commands.Cog):
                 task = self._warming[key] = asyncio.create_task(self.cards.library(link.lb_username, kind))
             try:
                 lib = await asyncio.wait_for(asyncio.shield(task), AUTOCOMPLETE_WAIT)
-            except (asyncio.TimeoutError, UserError, HttpError):
+            except (TimeoutError, UserError, HttpError):
                 return []
         return suggestions(lib, current)
 

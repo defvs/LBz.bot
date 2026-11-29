@@ -1,0 +1,428 @@
+{
+ "payload": {
+  "count": 1000,
+  "from_ts": 1009843200,
+  "last_updated": 1792919634,
+  "offset": 0,
+  "range": "all_time",
+  "release_groups": [
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 43287476628,
+    "caa_release_mbid": "30702389-5c67-4438-9ea0-2351c8de0f1d",
+    "listen_count": 16097,
+    "release_group_mbid": "b1392450-e666-3926-a536-22c65f834433",
+    "release_group_name": "OK Computer"
+   },
+   {
+    "artist_mbids": [
+     "f4abc0b5-3f7a-4eff-8f78-ac078dbce533"
+    ],
+    "artist_name": "Billie Eilish",
+    "artists": [
+     {
+      "artist_credit_name": "Billie Eilish",
+      "artist_mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 38841282070,
+    "caa_release_mbid": "d43998d7-e84b-4027-b084-dd7650199f4f",
+    "listen_count": 4275,
+    "release_group_mbid": "02a544b3-0459-42c7-bd9c-047162e7b67a",
+    "release_group_name": "HIT ME HARD AND SOFT"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 13521174881,
+    "caa_release_mbid": "5f81ffe8-fd6c-409e-9441-6a978270d9fd",
+    "listen_count": 3162,
+    "release_group_mbid": "bbce0087-d386-4246-a51d-dbcdfdbe8fb2",
+    "release_group_name": "A Moon Shaped Pool"
+   },
+   {
+    "artist_mbids": [
+     "ecab255c-3af3-4154-87ec-2685041ce297"
+    ],
+    "artist_name": "Chase Atlantic",
+    "artists": [
+     {
+      "artist_credit_name": "Chase Atlantic",
+      "artist_mbid": "ecab255c-3af3-4154-87ec-2685041ce297",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 45537023083,
+    "caa_release_mbid": "d4136fa6-e2e6-4e0c-b3f4-194da82a4e6f",
+    "listen_count": 3000,
+    "release_group_mbid": "88c98a78-51df-43c8-b722-d73fe500a7a6",
+    "release_group_name": "Chase Atlantic"
+   },
+   {
+    "artist_mbids": [
+     "96351496-268f-4ef2-8f7d-768cffdef190"
+    ],
+    "artist_name": "Racionais MC’s",
+    "artists": [
+     {
+      "artist_credit_name": "Racionais MC’s",
+      "artist_mbid": "96351496-268f-4ef2-8f7d-768cffdef190",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 5969546697,
+    "caa_release_mbid": "cd1ed27f-9d32-3c0d-8b71-657ce0b30889",
+    "listen_count": 2337,
+    "release_group_mbid": "9918722b-0c0b-3a38-9781-0f7cdd31b229",
+    "release_group_name": "Nada como Um Dia Após o Outro Dia"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 4203359815,
+    "caa_release_mbid": "07aab296-9a40-42a9-8d1f-6b06aa032e8a",
+    "listen_count": 1931,
+    "release_group_mbid": "cd76f76b-ff15-3784-a71d-4da3078a6851",
+    "release_group_name": "Pablo Honey"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 32251121765,
+    "caa_release_mbid": "8af759be-1495-4cc4-85a7-47edc21fa348",
+    "listen_count": 1756,
+    "release_group_mbid": "b8048f24-c026-3398-b23a-b5e50716cbc7",
+    "release_group_name": "The Bends"
+   },
+   {
+    "artist_mbids": [
+     "c039ec3c-bbc8-44e8-abe3-e2c273c8cda9"
+    ],
+    "artist_name": "suisside",
+    "artists": [
+     {
+      "artist_credit_name": "suisside",
+      "artist_mbid": "c039ec3c-bbc8-44e8-abe3-e2c273c8cda9",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 38134066370,
+    "caa_release_mbid": "f7a72da1-138e-4cf9-a3b8-bbed19014508",
+    "listen_count": 1433,
+    "release_group_mbid": "876e203e-a0a4-47f1-8ec9-a3eceb6f49e1",
+    "release_group_name": "Crying Out Loud"
+   },
+   {
+    "artist_mbids": [
+     "d38d4afb-3c51-4cd5-b6e9-5d4ec71d2440"
+    ],
+    "artist_name": "Cö shu Nie",
+    "artists": [
+     {
+      "artist_credit_name": "Cö shu Nie",
+      "artist_mbid": "d38d4afb-3c51-4cd5-b6e9-5d4ec71d2440",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 24954784979,
+    "caa_release_mbid": "10a76f20-5684-403e-8667-c419d30432e2",
+    "listen_count": 1349,
+    "release_group_mbid": "2067a056-ff38-43a8-b287-8d82d3f66183",
+    "release_group_name": "PURE"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 14926982777,
+    "caa_release_mbid": "1a33443c-3fff-450f-8298-efbc65659d32",
+    "listen_count": 1208,
+    "release_group_mbid": "6e335887-60ba-38f0-95af-fae7774336bf",
+    "release_group_name": "In Rainbows"
+   },
+   {
+    "artist_mbids": [
+     "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6"
+    ],
+    "artist_name": "Travis Scott",
+    "artists": [
+     {
+      "artist_credit_name": "Travis Scott",
+      "artist_mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 24268800005,
+    "caa_release_mbid": "72b47003-092b-4f97-b4c4-cf176896d392",
+    "listen_count": 1200,
+    "release_group_mbid": "f1cc8696-f40f-45d3-a0d5-8fd2d51defa8",
+    "release_group_name": "HIGHEST IN THE ROOM"
+   },
+   {
+    "artist_mbids": [
+     "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6"
+    ],
+    "artist_name": "Travis Scott",
+    "artists": [
+     {
+      "artist_credit_name": "Travis Scott",
+      "artist_mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 22387554802,
+    "caa_release_mbid": "82784744-65ed-4f32-b004-ba45cd726509",
+    "listen_count": 1179,
+    "release_group_mbid": "c0704c7d-dc5b-43cd-b372-8056a3bf7bb2",
+    "release_group_name": "ASTROWORLD"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 29475045164,
+    "caa_release_mbid": "0e8a1994-f0a7-481d-9be2-6c2f80e14de5",
+    "listen_count": 847,
+    "release_group_mbid": "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
+    "release_group_name": "Kid A"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 2336491200,
+    "caa_release_mbid": "910c1006-887c-3044-b13c-34f906f15ea7",
+    "listen_count": 457,
+    "release_group_mbid": "bca9280e-28b4-327f-8fe0-fd918579e486",
+    "release_group_name": "Amnesiac"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 24700269230,
+    "caa_release_mbid": "6c7b17d1-a5bc-3ca9-902e-dc1a58fe16d8",
+    "listen_count": 234,
+    "release_group_mbid": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+    "release_group_name": "Hail to the Thief"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 2521307188,
+    "caa_release_mbid": "c109161a-3548-4b82-803c-73bb36df0bf5",
+    "listen_count": 96,
+    "release_group_mbid": "4860d0eb-11ab-434a-9c2a-695c3932fb98",
+    "release_group_name": "The Daily Mail / Staircase"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 42825737235,
+    "caa_release_mbid": "e64ec284-09cb-453f-8034-6ac9afe84374",
+    "listen_count": 71,
+    "release_group_mbid": "44419ec0-d44a-4ec5-875c-d08f5c7ec13c",
+    "release_group_name": "Hail to the Thief: Live Recordings 2003–2009"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 2515589570,
+    "caa_release_mbid": "15dc9592-88d2-42d6-b7f3-40e07ec68ff0",
+    "listen_count": 66,
+    "release_group_mbid": "899b6d09-807e-4c18-a6d4-3642e00d6a3d",
+    "release_group_name": "The King of Limbs"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": null,
+    "caa_release_mbid": null,
+    "listen_count": 55,
+    "release_group_mbid": "2c435990-69a2-43e0-b124-c96e8b02c455",
+    "release_group_name": "Hail and Backtrack"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 35202146945,
+    "caa_release_mbid": "4621226a-f9d7-43c3-a467-6f7a2e9d1616",
+    "listen_count": 44,
+    "release_group_mbid": "bdb989b1-d05c-485e-88d9-80eacd494eb5",
+    "release_group_name": "Updated Experimentation"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 12828595988,
+    "caa_release_mbid": "0c1ef0ab-7183-4620-814f-0c9f978200ff",
+    "listen_count": 38,
+    "release_group_mbid": "9334e571-656e-4cd5-9c14-f9241e5f8681",
+    "release_group_name": "At the Beacon Theatre, NYC 2003"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 19579924721,
+    "caa_release_mbid": "aa1e6810-906c-4d4d-b40b-01f277f6fbd2",
+    "listen_count": 28,
+    "release_group_mbid": "e449d0a3-5661-338c-a51e-a9910f725fa5",
+    "release_group_name": "Towering Above the Rest"
+   },
+   {
+    "artist_mbids": [
+     "a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "artist_name": "Radiohead",
+    "artists": [
+     {
+      "artist_credit_name": "Radiohead",
+      "artist_mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": null,
+    "caa_release_mbid": null,
+    "listen_count": 28,
+    "release_group_mbid": "e3182576-9b4b-4e38-b524-490e1fc20e81",
+    "release_group_name": "2008‐05‐17: Woodlands Pavilion, Houston, TX, USA"
+   }
+  ],
+  "to_ts": 1792889532,
+  "total_release_group_count": 6827,
+  "user_id": "Dilucas"
+ }
+}
