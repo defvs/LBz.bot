@@ -14,7 +14,8 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from stylus import embeds
+from stylus import art, embeds
+from stylus.art import CoverArt
 from stylus.cogs import stats
 from stylus.cogs.stats import (
     KINDS,
@@ -178,12 +179,32 @@ async def test_top_list_cover_of_first_album() -> None:
     assert top.cover is not None and first.caa_release_mbid in top.cover.thumb_url
 
 
-async def test_top_artists_have_no_thumbnail() -> None:
+async def test_top_artists_thumbnail_is_the_first_artists_photo(monkeypatch) -> None:
     svc, _ = services({"/stats/user/maladju/artists": "maladju_artists_week"})
+    asked: list[str] = []
+
+    async def artist_image(http: Any, mbid: str) -> CoverArt:
+        asked.append(mbid)
+        return CoverArt(thumb_url="https://x/250.jpg", large_url="https://x/1280.jpg", full_url="https://x/full.jpg")
+
+    monkeypatch.setattr(art, "artist_image", artist_image)
     top = TopList(svc, KINDS["artists"], "maladju", StatsRange.WEEK)
     await top.load()
+    assert asked == [top.first.items[0].mbid]
     embed = await top.render(0)
-    assert embed.thumbnail.url is None
+    assert embed.thumbnail.url == "https://x/full.jpg"  # full size, through embeds.apply_cover
+
+
+async def test_top_artists_without_photo_have_no_thumbnail(monkeypatch) -> None:
+    svc, _ = services({"/stats/user/maladju/artists": "maladju_artists_week"})
+
+    async def artist_image(http: Any, mbid: str) -> None:
+        raise NotFound(404, "no", "https://www.wikidata.org/w/api.php")
+
+    monkeypatch.setattr(art, "artist_image", artist_image)
+    top = TopList(svc, KINDS["artists"], "maladju", StatsRange.WEEK)
+    await top.load()
+    assert (await top.render(0)).thumbnail.url is None
 
 
 # --- empty states ------------------------------------------------------------------------------

@@ -208,7 +208,15 @@ class TopKind:
     chart: Literal["top-artists", "top-albums", "top-tracks"]
     line: Callable[[Any], Line]
     fetch: Callable[[Services, str, StatsRange, int, int], Awaitable[StatsPage[Any] | None]]
-    cover: bool  # thumbnail = cover of the #1 entry
+    cover: Callable[[Services, Any], Awaitable[CoverArt | None]]  # thumbnail for the #1 entry
+
+
+def _release_cover(s: Services, item: Any) -> Awaitable[CoverArt | None]:
+    return art.resolve_cover_of(s.http, item)
+
+
+async def _artist_photo(s: Services, item: StatArtist) -> CoverArt | None:
+    return await art.artist_image(s.http, item.mbid) if item.mbid else None
 
 
 def _fetch_artists(s: Services, user: str, r: StatsRange, count: int, offset: int) -> Awaitable[Any]:
@@ -224,9 +232,9 @@ def _fetch_tracks(s: Services, user: str, r: StatsRange, count: int, offset: int
 
 
 KINDS: dict[Kind, TopKind] = {
-    "artists": TopKind("artists", "Top artists", "artist", "top-artists", artist_line, _fetch_artists, False),
-    "albums": TopKind("albums", "Top albums", "album", "top-albums", album_line, _fetch_albums, True),
-    "tracks": TopKind("tracks", "Top tracks", "track", "top-tracks", track_line, _fetch_tracks, True),
+    "artists": TopKind("artists", "Top artists", "artist", "top-artists", artist_line, _fetch_artists, _artist_photo),
+    "albums": TopKind("albums", "Top albums", "album", "top-albums", album_line, _fetch_albums, _release_cover),
+    "tracks": TopKind("tracks", "Top tracks", "track", "top-tracks", track_line, _fetch_tracks, _release_cover),
 }
 
 
@@ -294,11 +302,10 @@ class TopList:
         self.chunks[0] = page.items
         if page.user_name:
             self.username = page.user_name
-        if self.kind.cover:
-            try:
-                self.cover = await art.resolve_cover_of(self.services.http, page.items[0])
-            except (HttpError, asyncio.TimeoutError):
-                self.cover = None
+        try:
+            self.cover = await self.kind.cover(self.services, page.items[0])
+        except (HttpError, asyncio.TimeoutError):
+            self.cover = None
 
     @property
     def total(self) -> int:
