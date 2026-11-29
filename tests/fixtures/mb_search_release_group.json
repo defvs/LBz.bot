@@ -1,0 +1,197 @@
+{
+ "created": "2026-11-29T10:59:58.081Z",
+ "count": 1,
+ "offset": 0,
+ "release-groups": [
+  {
+   "id": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+   "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "score": 100,
+   "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+   "artist-credit-id": "7f6e0632-67ea-30ba-8fe6-26df1d290e6f",
+   "count": 4,
+   "title": "Profound Mysteries II",
+   "first-release-date": "2022-08-19",
+   "primary-type": "Album",
+   "artist-credit": [
+    {
+     "name": "Röyksopp",
+     "artist": {
+      "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+      "name": "Röyksopp",
+      "sort-name": "Röyksopp",
+      "aliases": [
+       {
+        "sort-name": "Royksopp",
+        "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+        "name": "Royksopp",
+        "locale": "en",
+        "type": "Artist name",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Emmanuel Splice",
+        "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+        "name": "Emmanuel Splice",
+        "locale": null,
+        "type": "Artist name",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Roksopp",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Roksopp",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Royskopp",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Royskopp",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "RYXP",
+        "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+        "name": "RYXP",
+        "locale": null,
+        "type": "Artist name",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Röyksoop",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Röyksoop",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Røyksopp",
+        "name": "Røyksopp",
+        "locale": null,
+        "type": null,
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Ryksopp",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Ryksopp",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       }
+      ]
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "b60089b2-3b1c-4702-a002-404552ea4659",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "title": "Profound Mysteries II",
+     "status": "Official"
+    },
+    {
+     "id": "e96c2e7b-94fd-4fbe-9c44-1a27d8664825",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "title": "Profound Mysteries II",
+     "status": "Official"
+    },
+    {
+     "id": "430736cf-4414-440d-93ec-b22a25089c34",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "title": "Profound Mysteries II",
+     "status": "Official"
+    },
+    {
+     "id": "f1418001-7f1e-46af-bfdb-95faeded8841",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "title": "Profound Mysteries II",
+     "status": "Official"
+    }
+   ],
+   "tags": [
+    {
+     "count": 5,
+     "name": "electronic"
+    },
+    {
+     "count": 2,
+     "name": "downtempo"
+    },
+    {
+     "count": 1,
+     "name": "pop"
+    },
+    {
+     "count": 1,
+     "name": "ambient"
+    },
+    {
+     "count": 1,
+     "name": "house"
+    },
+    {
+     "count": 1,
+     "name": "downbeat"
+    },
+    {
+     "count": 1,
+     "name": "english"
+    },
+    {
+     "count": 1,
+     "name": "trip hop"
+    },
+    {
+     "count": 1,
+     "name": "club"
+    },
+    {
+     "count": 1,
+     "name": "ambient breakbeat"
+    },
+    {
+     "count": 1,
+     "name": "euro-dance"
+    },
+    {
+     "count": 1,
+     "name": "offizielle charts"
+    },
+    {
+     "count": 1,
+     "name": "plattentests.de"
+    },
+    {
+     "count": 1,
+     "name": "1–4 wochen"
+    },
+    {
+     "count": 1,
+     "name": "ph_2_stars"
+    }
+   ]
+  }
+ ]
+}

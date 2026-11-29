@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import logging
 import re
+import unicodedata
 from collections.abc import Iterable
+from dataclasses import replace
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 import discord
 
@@ -14,6 +16,9 @@ from stylus import links
 from stylus.art import CoverArt
 from stylus.errors import UserError
 from stylus.http import HttpError, NotFound, RateLimited, Unauthorized
+from stylus.lb.models import (ArtistCredit, ArtistCreditMeta, ArtistMetadata, RecordingMetadata,
+                              ReleaseGroupMetadata, StatArtist, StatReleaseGroup)
+from stylus.mb.client import MBArtist, MBRecording, MBReleaseGroup
 
 log = logging.getLogger(__name__)
 
@@ -155,10 +160,153 @@ def fit(embed: discord.Embed) -> discord.Embed:
         for f in fields:
             embed.add_field(name=truncate(f.name or "", FIELD_NAME_MAX), value=truncate(f.value or "", FIELD_VALUE_MAX),
                             inline=f.inline)
+    while len(embed) > TOTAL_MAX and embed.fields:
+        embed.remove_field(len(embed.fields) - 1)
     over = len(embed) - TOTAL_MAX
     if over > 0 and embed.description:
         embed.description = truncate(embed.description, max(0, len(embed.description) - over))
     return embed
+
+
+# --- linked names ------------------------------------------------------------------------------
+#
+# Every `Artist - Title` / `Artist - Album` line is built with these: each credited artist links to
+# its own artist page (join phrases kept as plain text), the title links to the track page and the
+# album name to the album page. Without an MBID a part links to the LB search for it (links.py).
+#
+# Accepted objects:
+#   artists: Track, StatRecording, StatReleaseGroup, StatArtist, MBRecording, MBReleaseGroup, MBArtist,
+#            RecordingMetadata, ReleaseGroupMetadata, ArtistMetadata, ArtistCreditMeta, ArtistCredit
+#   tracks:  Track, StatRecording, MBRecording, RecordingMetadata
+#   albums:  Track, StatRecording (its release), StatReleaseGroup, MBReleaseGroup, ReleaseGroupMetadata,
+#            RecordingMetadata (its release)
+
+
+def _escape_inline(text: str) -> str:
+    return _MD_SPECIAL.sub(r"\\\1", text or "")
+
+
+def artist_credit_of(obj: Any) -> tuple[str, tuple[ArtistCredit, ...], tuple[str, ...]]:
+    """(credit as one name, per-artist credits, artist MBIDs) of any supported object."""
+    if isinstance(obj, ArtistCredit):
+        return obj.name, (replace(obj, join_phrase=""),), (obj.mbid,) if obj.mbid else ()
+    if isinstance(obj, ArtistCreditMeta):
+        return obj.name, obj.artists, obj.mbids
+    if isinstance(obj, RecordingMetadata | ReleaseGroupMetadata):
+        return artist_credit_of(obj.artist)
+    if isinstance(obj, StatArtist | MBArtist | ArtistMetadata):
+        return obj.name, (), (obj.mbid,) if obj.mbid else ()
+    if isinstance(obj, MBRecording | MBReleaseGroup):
+        return obj.artist_credit, obj.artists, obj.artist_mbids
+    return (getattr(obj, "artist_name", "") or "", tuple(getattr(obj, "artists", ()) or ()),
+            tuple(getattr(obj, "artist_mbids", ()) or ()))
+
+
+_FOLD_EXTRA = str.maketrans("øØłŁđĐıħ", "oollddih")
+
+
+def _fold(text: str) -> str:
+    """Case- and accent-insensitive form with the same length as `text` (one char per char)."""
+    return "".join((unicodedata.normalize("NFKD", c)[:1] or c).lower() for c in text).translate(_FOLD_EXTRA)
+
+
+def _find_word(haystack: str, needle: str, start: int) -> int:
+    i = haystack.find(needle, start)
+    while i >= 0:
+        before = haystack[i - 1] if i > 0 else " "
+        after = haystack[i + len(needle)] if i + len(needle) < len(haystack) else " "
+        if not before.isalnum() and not after.isalnum():
+            return i
+        i = haystack.find(needle, i + 1)
+    return -1
+
+
+def _credit_segments(name: str, credits: tuple[ArtistCredit, ...]) -> str | None:
+    """Link each credited artist where it appears in `name`, in order (text between stays as written).
+    None when no credited artist can be placed."""
+    folded, pos, out, placed = _fold(name), 0, [], 0
+    for c in credits:
+        needle = _fold(c.name.strip())
+        i = _find_word(folded, needle, pos) if needle else -1
+        if i < 0:
+            continue
+        placed += 1
+        out.append(_escape_inline(name[pos:i]))
+        out.append(link(name[i:i + len(needle)], links.artist_url(c.name, c.mbid)))
+        pos = i + len(needle)
+    out.append(_escape_inline(name[pos:]))
+    return "".join(out) if placed else None
+
+
+def linked_artists(obj: Any) -> str:
+    """`[A](artist a) feat. [B](artist b)`: one link per credited artist, the rest of the name as text.
+
+    The name is shown as credited/submitted (`artist_name` for listens and stats); per-artist links are
+    placed where each credited artist appears in it. When they cannot be placed, the whole name is one
+    link: to the artist page if exactly one artist is credited, else to the LB artist search."""
+    name, credits, mbids = artist_credit_of(obj)
+    name = name.strip()
+    if not name and credits:
+        name = "".join(c.name + c.join_phrase for c in credits).strip()
+    if not name:
+        return ""
+    if credits:
+        segmented = _credit_segments(name, credits)
+        if segmented is not None:
+            return segmented
+    single = credits[0].mbid if len(credits) == 1 else (mbids[0] if len(mbids) == 1 and not credits else None)
+    return link(name, links.artist_url(name, single))
+
+
+def _track_parts(obj: Any) -> tuple[str, str | None]:
+    if isinstance(obj, MBRecording | RecordingMetadata):
+        return (obj.title if isinstance(obj, MBRecording) else obj.name), obj.mbid
+    return getattr(obj, "title", "") or "", getattr(obj, "recording_mbid", None)
+
+
+def _album_parts(obj: Any) -> tuple[str, str | None, str | None]:
+    """(album name, release group MBID, release MBID)."""
+    if isinstance(obj, MBReleaseGroup):
+        return obj.title, obj.mbid, None
+    if isinstance(obj, ReleaseGroupMetadata):
+        return obj.name, obj.mbid, None
+    if isinstance(obj, StatReleaseGroup):
+        return obj.name, obj.release_group_mbid, None
+    return (getattr(obj, "release_name", "") or "", getattr(obj, "release_group_mbid", None),
+            getattr(obj, "release_mbid", None))
+
+
+def _join(artists: str, title: str) -> str:
+    return f"{artists} - {title}" if artists and title else artists or title
+
+
+def linked_track_title(obj: Any) -> str:
+    """The track title alone, linked to its track page."""
+    title, mbid = _track_parts(obj)
+    artist = artist_credit_of(obj)[0]
+    return link(title.strip(), links.track_url(artist, title, mbid)) if title.strip() else ""
+
+
+def linked_album_title(obj: Any) -> str:
+    """The album name alone, linked to its album page ("" when the object has no album)."""
+    name, rg, rel = _album_parts(obj)
+    artist = artist_credit_of(obj)[0]
+    return link(name.strip(), links.album_url(artist, name, rg, rel)) if name.strip() else ""
+
+
+def linked_track(obj: Any, *, bold: bool = False) -> str:
+    """`[Artist](artist page) - [Title](track page)`."""
+    text = _join(linked_artists(obj), linked_track_title(obj))
+    return f"**{text}**" if bold and text else text
+
+
+def linked_album(obj: Any, *, bold: bool = False) -> str:
+    """`[Artist](artist page) - [Album](album page)`; "" when the object has no album."""
+    album = linked_album_title(obj)
+    if not album:
+        return ""
+    text = _join(linked_artists(obj), album)
+    return f"**{text}**" if bold else text
 
 
 def numbered(lines: Iterable[str], start: int = 1) -> str:

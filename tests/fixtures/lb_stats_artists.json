@@ -1,0 +1,39 @@
+{
+ "payload": {
+  "artists": [
+   {
+    "artist_mbid": "c24b47a1-2f52-44f3-a3c6-374dca844731",
+    "artist_name": "Wax Tailor",
+    "listen_count": 4298
+   },
+   {
+    "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+    "artist_name": "Röyksopp",
+    "listen_count": 4249
+   },
+   {
+    "artist_mbid": "a8b39181-6939-451e-9641-2db231b73706",
+    "artist_name": "Abakus",
+    "listen_count": 3809
+   },
+   {
+    "artist_mbid": "9a709693-b4f8-4da9-8cc1-038c911a61be",
+    "artist_name": "Bonobo",
+    "listen_count": 3536
+   },
+   {
+    "artist_mbid": "3a07764c-7cc5-42e9-8205-3de7532f4771",
+    "artist_name": "Pretty Lights",
+    "listen_count": 3183
+   }
+  ],
+  "count": 5,
+  "from_ts": 1009843200,
+  "last_updated": 1790511063,
+  "offset": 0,
+  "range": "all_time",
+  "to_ts": 1790468020,
+  "total_artist_count": 8629,
+  "user_id": "rob"
+ }
+}

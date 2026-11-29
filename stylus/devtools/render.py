@@ -81,6 +81,10 @@ def collect_urls(embed_dict: dict[str, Any]) -> tuple[set[str], set[str]]:
     return pages, images
 
 
+LB_ENTITY_PAGE = re.compile(r"^https://listenbrainz\.org/(user|artist|album|track)/")
+OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]*)"')
+
+
 async def check_urls(pages: set[str], images: set[str], *, force_ipv4: bool) -> list[dict[str, Any]]:
     connector = aiohttp.TCPConnector(family=2 if force_ipv4 else 0)
     results = []
@@ -93,8 +97,14 @@ async def check_urls(pages: set[str], images: set[str], *, force_ipv4: bool) -> 
                     ctype = resp.headers.get("Content-Type", "")
                     size = resp.headers.get("Content-Length")
                     ok = resp.status == 200 and (ctype.startswith("image/") if kind == "image" else True)
-                    results.append({"kind": kind, "ok": ok, "status": resp.status, "type": ctype.split(";")[0],
-                                    "bytes": int(size) if size else None, "redirects": len(resp.history), "url": url})
+                    entry = {"kind": kind, "ok": ok, "status": resp.status, "type": ctype.split(";")[0],
+                             "bytes": int(size) if size else None, "redirects": len(resp.history), "url": url}
+                    if kind == "page" and LB_ENTITY_PAGE.match(url):
+                        # the LB site answers 200 for any path; a real entity page has its own og:title
+                        m = OG_TITLE.search(await resp.text())
+                        entry["og_title"] = m.group(1) if m else None
+                        entry["ok"] = ok and bool(m) and m.group(1) != "ListenBrainz"
+                    results.append(entry)
             except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
                 results.append({"kind": kind, "ok": False, "status": 0, "error": type(exc).__name__, "url": url})
     return results

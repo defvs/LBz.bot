@@ -1,0 +1,218 @@
+{
+ "created": "2026-11-29T10:59:56.861Z",
+ "count": 1,
+ "offset": 0,
+ "artists": [
+  {
+   "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+   "type": "Group",
+   "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+   "score": 100,
+   "name": "Röyksopp",
+   "sort-name": "Röyksopp",
+   "country": "NO",
+   "area": {
+    "id": "6743d351-6f37-3049-9724-5041161fff4d",
+    "type": "Country",
+    "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+    "name": "Norway",
+    "sort-name": "Norway",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "begin-area": {
+    "id": "8bd9b44c-3b6c-4652-b830-204797952f41",
+    "type": "Municipality",
+    "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+    "name": "Tromsø",
+    "sort-name": "Tromsø",
+    "life-span": {
+     "ended": null
+    }
+   },
+   "isnis": [
+    "0000000106679649"
+   ],
+   "life-span": {
+    "begin": "1998",
+    "ended": null
+   },
+   "aliases": [
+    {
+     "sort-name": "Royksopp",
+     "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+     "name": "Royksopp",
+     "locale": "en",
+     "type": "Artist name",
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    },
+    {
+     "sort-name": "Emmanuel Splice",
+     "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+     "name": "Emmanuel Splice",
+     "locale": null,
+     "type": "Artist name",
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    },
+    {
+     "sort-name": "Roksopp",
+     "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+     "name": "Roksopp",
+     "locale": null,
+     "type": "Search hint",
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    },
+    {
+     "sort-name": "Royskopp",
+     "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+     "name": "Royskopp",
+     "locale": null,
+     "type": "Search hint",
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    },
+    {
+     "sort-name": "RYXP",
+     "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+     "name": "RYXP",
+     "locale": null,
+     "type": "Artist name",
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    },
+    {
+     "sort-name": "Röyksoop",
+     "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+     "name": "Röyksoop",
+     "locale": null,
+     "type": "Search hint",
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    },
+    {
+     "sort-name": "Røyksopp",
+     "name": "Røyksopp",
+     "locale": null,
+     "type": null,
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    },
+    {
+     "sort-name": "Ryksopp",
+     "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+     "name": "Ryksopp",
+     "locale": null,
+     "type": "Search hint",
+     "primary": null,
+     "begin-date": null,
+     "end-date": null
+    }
+   ],
+   "tags": [
+    {
+     "count": 12,
+     "name": "electronic"
+    },
+    {
+     "count": 4,
+     "name": "downtempo"
+    },
+    {
+     "count": 1,
+     "name": "synthpop"
+    },
+    {
+     "count": 2,
+     "name": "norwegian"
+    },
+    {
+     "count": 1,
+     "name": "ambient"
+    },
+    {
+     "count": 1,
+     "name": "dance"
+    },
+    {
+     "count": 1,
+     "name": "house"
+    },
+    {
+     "count": 3,
+     "name": "electronica"
+    },
+    {
+     "count": 2,
+     "name": "synth-pop"
+    },
+    {
+     "count": 2,
+     "name": "electropop"
+    },
+    {
+     "count": 1,
+     "name": "chill-out"
+    },
+    {
+     "count": 1,
+     "name": "dance-pop"
+    },
+    {
+     "count": 1,
+     "name": "indie dance"
+    },
+    {
+     "count": 1,
+     "name": "ambient house"
+    },
+    {
+     "count": 2,
+     "name": "trip hop"
+    },
+    {
+     "count": -1,
+     "name": "european"
+    },
+    {
+     "count": 1,
+     "name": "club"
+    },
+    {
+     "count": 2,
+     "name": "indietronica"
+    },
+    {
+     "count": 1,
+     "name": "electro house"
+    },
+    {
+     "count": 1,
+     "name": "edm"
+    },
+    {
+     "count": 1,
+     "name": "dance and electronica"
+    },
+    {
+     "count": 0,
+     "name": "gratuitous swedish ø"
+    },
+    {
+     "count": 1,
+     "name": "neo-synthpop"
+    }
+   ]
+  }
+ ]
+}

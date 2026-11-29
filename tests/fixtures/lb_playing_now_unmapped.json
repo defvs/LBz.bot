@@ -1,0 +1,24 @@
+{
+    "payload": {
+        "count": 1,
+        "listens": [
+            {
+                "playing_now": true,
+                "track_metadata": {
+                    "additional_info": {
+                        "duration_ms": 2700000,
+                        "recording_msid": "072c1519-ce5b-4163-bd36-11044f613dc2",
+                        "submission_client": "Pano Scrobbler",
+                        "submission_client_version": "4.47"
+                    },
+                    "artist_name": "Carbon Based Lifeforms",
+                    "release_name": "Vla",
+                    "track_name": "Vla"
+                },
+                "user_name": "maladju"
+            }
+        ],
+        "playing_now": true,
+        "user_id": "maladju"
+    }
+}

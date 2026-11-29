@@ -1,0 +1,56 @@
+{
+ "payload": {
+  "artist_mbids": [
+   "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
+  ],
+  "artist_name": "Röyksopp",
+  "caa_id": 32916450708,
+  "caa_release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+  "from_ts": 1009843200,
+  "last_updated": 1792921905,
+  "listeners": [
+   {
+    "listen_count": 854,
+    "user_name": "andrewthecoder"
+   },
+   {
+    "listen_count": 712,
+    "user_name": "mreagleboy"
+   },
+   {
+    "listen_count": 700,
+    "user_name": "rob"
+   },
+   {
+    "listen_count": 506,
+    "user_name": "NilssonActually"
+   },
+   {
+    "listen_count": 466,
+    "user_name": "triviabilidades"
+   },
+   {
+    "listen_count": 455,
+    "user_name": "Ing222"
+   },
+   {
+    "listen_count": 418,
+    "user_name": "silent_sambal"
+   },
+   {
+    "listen_count": 393,
+    "user_name": "Ruud v A"
+   },
+   {
+    "listen_count": 353,
+    "user_name": "poprupture"
+   }
+  ],
+  "range": "all_time",
+  "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+  "release_group_name": "Profound Mysteries II",
+  "to_ts": 1792889532,
+  "total_listen_count": 25099,
+  "total_user_count": 1441
+ }
+}

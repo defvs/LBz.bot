@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from stylus.http import HttpClient
+from stylus.lb.models import ArtistCredit
 
 MB_ROOT = "https://musicbrainz.org/ws/2"
 TTL_SEARCH = 600
@@ -22,6 +23,16 @@ def _credit(ac: Any) -> tuple[str, tuple[str, ...]]:
         if mbid:
             mbids.append(mbid)
     return name, tuple(mbids)
+
+
+def _credits(ac: Any) -> tuple[ArtistCredit, ...]:
+    """Per-artist credits (name as credited, MBID, join phrase) from an MB artist-credit list."""
+    out = []
+    for part in ac or []:
+        name = part.get("name") or (part.get("artist") or {}).get("name") or ""
+        if name:
+            out.append(ArtistCredit(name, (part.get("artist") or {}).get("id"), part.get("joinphrase") or ""))
+    return tuple(out)
 
 
 def _tags(d: dict[str, Any]) -> tuple[str, ...]:
@@ -87,6 +98,7 @@ class MBReleaseGroup:
     score: int | None = None
     tags: tuple[str, ...] = ()
     raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    artists: tuple[ArtistCredit, ...] = ()  # per-artist credits with join phrases
 
     @property
     def artist_mbid(self) -> str | None:
@@ -99,7 +111,7 @@ class MBReleaseGroup:
             mbid=d["id"], title=d.get("title") or "", artist_credit=name, artist_mbids=mbids,
             primary_type=d.get("primary-type"), secondary_types=tuple(d.get("secondary-types") or ()),
             first_release_date=d.get("first-release-date") or None, releases=_releases(d.get("releases")),
-            score=d.get("score"), tags=_tags(d), raw=d,
+            score=d.get("score"), tags=_tags(d), raw=d, artists=_credits(d.get("artist-credit")),
         )
 
 
@@ -116,6 +128,7 @@ class MBRecording:
     score: int | None = None
     tags: tuple[str, ...] = ()
     raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+    artists: tuple[ArtistCredit, ...] = ()  # per-artist credits with join phrases
 
     @property
     def artist_mbid(self) -> str | None:
@@ -128,7 +141,7 @@ class MBRecording:
             mbid=d["id"], title=d.get("title") or "", artist_credit=name, artist_mbids=mbids,
             length_ms=d.get("length"), first_release_date=d.get("first-release-date") or None,
             disambiguation=d.get("disambiguation") or None, releases=_releases(d.get("releases")),
-            score=d.get("score"), tags=_tags(d), raw=d,
+            score=d.get("score"), tags=_tags(d), raw=d, artists=_credits(d.get("artist-credit")),
         )
 
 

@@ -172,16 +172,11 @@ async def fetch_now_playing(services: Services, username: str, *, token: str | N
 
 
 def track_link(track: Track) -> str:
-    return embeds.link(embeds.artist_title(track.artist_name, track.title),
-                       links.track_url(track.artist_name, track.title, track.recording_mbid))
+    return embeds.linked_track(track)
 
 
 def album_link(track: Track) -> str | None:
-    if not track.release_name:
-        return None
-    return embeds.link(embeds.artist_title(track.artist_name, track.release_name),
-                       links.album_url(track.artist_name, track.release_name, track.release_group_mbid,
-                                       track.release_mbid))
+    return embeds.linked_album(track) or None
 
 
 FEEDBACK_LABEL = {Feedback.LOVE: "Loved", Feedback.HATE: "Hated"}
@@ -189,18 +184,13 @@ FEEDBACK_LABEL = {Feedback.LOVE: "Loved", Feedback.HATE: "Hated"}
 
 def build_now_playing_embed(data: NowPlaying, *, avatar_url: str | None = None) -> discord.Embed:
     track = data.current.track
-    embed = embeds.base(
-        embeds.artist_title(track.artist_name, track.title),
-        url=links.track_url(track.artist_name, track.title, track.recording_mbid),
-    )
-    lines: list[str] = []
+    embed = embeds.base()
+    lines = [embeds.linked_track(track, bold=True)]
     album = album_link(track)
     if album:
         lines.append(album)
     if data.previous is not None:
-        if lines:
-            lines.append("")
-        lines.append(f"Previous: {track_link(data.previous.track)}")
+        lines += ["", f"Previous: {track_link(data.previous.track)}"]
     embed.description = "\n".join(lines) or None
     embeds.set_lb_author(embed, data.username, icon_url=avatar_url)
     embeds.apply_cover(embed, data.cover)

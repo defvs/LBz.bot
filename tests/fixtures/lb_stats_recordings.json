@@ -1,0 +1,114 @@
+{
+ "payload": {
+  "count": 5,
+  "from_ts": 1009843200,
+  "last_updated": 1790515522,
+  "offset": 0,
+  "range": "all_time",
+  "recordings": [
+   {
+    "artist_mbids": [
+     "3fa17b15-b8d1-46c4-a0e3-6e0f2a064a1d"
+    ],
+    "artist_name": "TM Juke",
+    "artists": [
+     {
+      "artist_credit_name": "TM Juke",
+      "artist_mbid": "3fa17b15-b8d1-46c4-a0e3-6e0f2a064a1d",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 3246868285,
+    "caa_release_mbid": "d3654b5e-160f-4a96-bacf-aea5242a2df0",
+    "listen_count": 243,
+    "recording_mbid": "586a6fc2-804e-4e60-a115-217d8ae9e90d",
+    "release_mbid": "d3654b5e-160f-4a96-bacf-aea5242a2df0",
+    "release_name": "Maps From the Wilderness",
+    "track_name": "Just for a Day (Sunday)"
+   },
+   {
+    "artist_mbids": [
+     "3a07764c-7cc5-42e9-8205-3de7532f4771"
+    ],
+    "artist_name": "Pretty Lights",
+    "artists": [
+     {
+      "artist_credit_name": "Pretty Lights",
+      "artist_mbid": "3a07764c-7cc5-42e9-8205-3de7532f4771",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 42671306831,
+    "caa_release_mbid": "d7548fbc-8cac-41e9-a59c-d286696ace9e",
+    "listen_count": 227,
+    "recording_mbid": "3b3aaac8-64e5-4574-8290-3002d199fb9c",
+    "release_mbid": "d7548fbc-8cac-41e9-a59c-d286696ace9e",
+    "release_name": "Taking Up Your Precious Time",
+    "track_name": "Finally Moving"
+   },
+   {
+    "artist_mbids": [
+     "b8c5cc4f-239f-4e02-b46f-b040b77c2030"
+    ],
+    "artist_name": "Nightmares on Wax",
+    "artists": [
+     {
+      "artist_credit_name": "Nightmares on Wax",
+      "artist_mbid": "b8c5cc4f-239f-4e02-b46f-b040b77c2030",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 45569098642,
+    "caa_release_mbid": "571d64ae-e5a5-426b-9550-46015e5f213a",
+    "listen_count": 225,
+    "recording_mbid": "6a3759fb-c92d-454a-9b92-5852146ca282",
+    "release_mbid": "571d64ae-e5a5-426b-9550-46015e5f213a",
+    "release_name": "In a Space Outta Sound",
+    "track_name": "You Wish"
+   },
+   {
+    "artist_mbids": [
+     "8f9d785a-022a-43eb-a2a0-22eb1966c599"
+    ],
+    "artist_name": "Tropo",
+    "artists": [
+     {
+      "artist_credit_name": "Tropo",
+      "artist_mbid": "8f9d785a-022a-43eb-a2a0-22eb1966c599",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 22127030418,
+    "caa_release_mbid": "dbd1adf7-bb3a-47cd-83df-b3fc609b0e86",
+    "listen_count": 203,
+    "recording_mbid": "06f5fe24-0db3-443b-aa79-27e81181136f",
+    "release_mbid": "dbd1adf7-bb3a-47cd-83df-b3fc609b0e86",
+    "release_name": "Blue Mountain",
+    "track_name": "Whisper"
+   },
+   {
+    "artist_mbids": [
+     "78c94cba-761f-4212-8508-a24bda2e57dc"
+    ],
+    "artist_name": "Little People",
+    "artists": [
+     {
+      "artist_credit_name": "Little People",
+      "artist_mbid": "78c94cba-761f-4212-8508-a24bda2e57dc",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 15079002702,
+    "caa_release_mbid": "db4d5128-f065-4938-8161-c50cf64b6f05",
+    "listen_count": 200,
+    "recording_mbid": "5277462c-f559-467a-9c2b-199226d02c31",
+    "release_mbid": "db4d5128-f065-4938-8161-c50cf64b6f05",
+    "release_name": "Mickey Mouse Operation",
+    "track_name": "Start Shootin’"
+   }
+  ],
+  "to_ts": 1790468020,
+  "total_recording_count": 33900,
+  "user_id": "rob"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "payload": {
+  "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+  "artist_name": "Röyksopp",
+  "from_ts": 1009843200,
+  "last_updated": 1792921578,
+  "listeners": [
+   {
+    "listen_count": 12810,
+    "user_name": "-METEORO-"
+   },
+   {
+    "listen_count": 10740,
+    "user_name": "zattoyue"
+   },
+   {
+    "listen_count": 8995,
+    "user_name": "andrewthecoder"
+   },
+   {
+    "listen_count": 7107,
+    "user_name": "macned"
+   },
+   {
+    "listen_count": 6764,
+    "user_name": "ZRaoulDuke"
+   },
+   {
+    "listen_count": 6018,
+    "user_name": "stianlj"
+   },
+   {
+    "listen_count": 5975,
+    "user_name": "dancallaghan"
+   },
+   {
+    "listen_count": 5869,
+    "user_name": "zarsen9"
+   },
+   {
+    "listen_count": 5380,
+    "user_name": "ambicj"
+   }
+  ],
+  "range": "all_time",
+  "to_ts": 1792889532,
+  "total_listen_count": 1039125,
+  "total_user_count": 13636
+ }
+}

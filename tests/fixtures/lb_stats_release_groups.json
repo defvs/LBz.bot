@@ -1,0 +1,104 @@
+{
+ "payload": {
+  "count": 5,
+  "from_ts": 1009843200,
+  "last_updated": 1790519746,
+  "offset": 0,
+  "range": "all_time",
+  "release_groups": [
+   {
+    "artist_mbids": [
+     "3a07764c-7cc5-42e9-8205-3de7532f4771"
+    ],
+    "artist_name": "Pretty Lights",
+    "artists": [
+     {
+      "artist_credit_name": "Pretty Lights",
+      "artist_mbid": "3a07764c-7cc5-42e9-8205-3de7532f4771",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 23255889740,
+    "caa_release_mbid": "dda07cd4-efaa-400a-8151-08c29729604a",
+    "listen_count": 1699,
+    "release_group_mbid": "9470253b-7102-398b-bda0-f010e92c9955",
+    "release_group_name": "Filling Up the City Skies"
+   },
+   {
+    "artist_mbids": [
+     "a8b39181-6939-451e-9641-2db231b73706"
+    ],
+    "artist_name": "Abakus",
+    "artists": [
+     {
+      "artist_credit_name": "Abakus",
+      "artist_mbid": "a8b39181-6939-451e-9641-2db231b73706",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 3984827641,
+    "caa_release_mbid": "6122ca09-a4ca-4d13-96c5-2b1ea502e7f5",
+    "listen_count": 1489,
+    "release_group_mbid": "7300a439-8e91-402b-a3b8-09b4cd352fe9",
+    "release_group_name": "Silent Geometry"
+   },
+   {
+    "artist_mbids": [
+     "9a709693-b4f8-4da9-8cc1-038c911a61be"
+    ],
+    "artist_name": "Bonobo",
+    "artists": [
+     {
+      "artist_credit_name": "Bonobo",
+      "artist_mbid": "9a709693-b4f8-4da9-8cc1-038c911a61be",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 46170836483,
+    "caa_release_mbid": "a108bf59-0887-4699-9edf-718b32cdc951",
+    "listen_count": 1445,
+    "release_group_mbid": "6d2829f3-ced8-4f40-96de-ac30bff212f4",
+    "release_group_name": "The North Borders"
+   },
+   {
+    "artist_mbids": [
+     "8f9d785a-022a-43eb-a2a0-22eb1966c599"
+    ],
+    "artist_name": "Tropo",
+    "artists": [
+     {
+      "artist_credit_name": "Tropo",
+      "artist_mbid": "8f9d785a-022a-43eb-a2a0-22eb1966c599",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 22127030418,
+    "caa_release_mbid": "dbd1adf7-bb3a-47cd-83df-b3fc609b0e86",
+    "listen_count": 1415,
+    "release_group_mbid": "f9e410ee-bd14-40eb-96cf-c4ae78e01b89",
+    "release_group_name": "Blue Mountain"
+   },
+   {
+    "artist_mbids": [
+     "c24b47a1-2f52-44f3-a3c6-374dca844731"
+    ],
+    "artist_name": "Wax Tailor",
+    "artists": [
+     {
+      "artist_credit_name": "Wax Tailor",
+      "artist_mbid": "c24b47a1-2f52-44f3-a3c6-374dca844731",
+      "join_phrase": ""
+     }
+    ],
+    "caa_id": 27420574722,
+    "caa_release_mbid": "63025657-d314-4445-9386-9a3076ff8c1b",
+    "listen_count": 1360,
+    "release_group_mbid": "fc7167a5-cd07-4f5b-940f-913d71b63497",
+    "release_group_name": "By Any Beats Necessary"
+   }
+  ],
+  "to_ts": 1790468020,
+  "total_release_group_count": 12595,
+  "user_id": "rob"
+ }
+}

@@ -1,0 +1,408 @@
+{
+ "created": "2026-11-29T10:59:59.315Z",
+ "count": 1,
+ "offset": 0,
+ "recordings": [
+  {
+   "id": "30d08f4c-d825-4ae1-b79c-44242cddd7c0",
+   "score": 100,
+   "artist-credit-id": "7f6e0632-67ea-30ba-8fe6-26df1d290e6f",
+   "title": "Some Resolve",
+   "length": 402053,
+   "video": null,
+   "artist-credit": [
+    {
+     "name": "Röyksopp",
+     "artist": {
+      "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+      "name": "Röyksopp",
+      "sort-name": "Röyksopp",
+      "aliases": [
+       {
+        "sort-name": "Royksopp",
+        "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+        "name": "Royksopp",
+        "locale": "en",
+        "type": "Artist name",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Emmanuel Splice",
+        "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+        "name": "Emmanuel Splice",
+        "locale": null,
+        "type": "Artist name",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Roksopp",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Roksopp",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Royskopp",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Royskopp",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "RYXP",
+        "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+        "name": "RYXP",
+        "locale": null,
+        "type": "Artist name",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Röyksoop",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Röyksoop",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Røyksopp",
+        "name": "Røyksopp",
+        "locale": null,
+        "type": null,
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       },
+       {
+        "sort-name": "Ryksopp",
+        "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+        "name": "Ryksopp",
+        "locale": null,
+        "type": "Search hint",
+        "primary": null,
+        "begin-date": null,
+        "end-date": null
+       }
+      ]
+     }
+    }
+   ],
+   "first-release-date": "2022-08-19",
+   "releases": [
+    {
+     "id": "0e38c670-cc66-4269-b4ff-ab887763083c",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "artist-credit-id": "7f6e0632-67ea-30ba-8fe6-26df1d290e6f",
+     "count": 3,
+     "title": "Profound Mysteries",
+     "status": "Official",
+     "artist-credit": [
+      {
+       "name": "Röyksopp",
+       "artist": {
+        "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "name": "Röyksopp",
+        "sort-name": "Röyksopp"
+       }
+      }
+     ],
+     "release-group": {
+      "id": "e7f6255b-14c1-4380-b206-c595436d58d3",
+      "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "title": "Profound Mysteries",
+      "disambiguation": "Boxset",
+      "primary-type": "Album",
+      "secondary-types": [
+       "Compilation"
+      ],
+      "secondary-type-ids": [
+       "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+      ]
+     },
+     "date": "2022-11-18",
+     "country": "XE",
+     "release-events": [
+      {
+       "date": "2022-11-18",
+       "area": {
+        "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+        "name": "Europe",
+        "sort-name": "Europe",
+        "iso-3166-1-codes": [
+         "XE"
+        ]
+       }
+      }
+     ],
+     "track-count": 30,
+     "media": [
+      {
+       "id": "7b8cee97-289a-315a-be80-ba085342cfc0",
+       "position": 2,
+       "format": "CD",
+       "track": [
+        {
+         "id": "e04ae8ef-4080-4ba3-a83f-556f99a84268",
+         "number": "10",
+         "title": "Some Resolve",
+         "length": 402000
+        }
+       ],
+       "track-count": 10,
+       "track-offset": 9
+      }
+     ]
+    },
+    {
+     "id": "b60089b2-3b1c-4702-a002-404552ea4659",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "artist-credit-id": "7f6e0632-67ea-30ba-8fe6-26df1d290e6f",
+     "count": 1,
+     "title": "Profound Mysteries II",
+     "status": "Official",
+     "artist-credit": [
+      {
+       "name": "Röyksopp",
+       "artist": {
+        "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "name": "Röyksopp",
+        "sort-name": "Röyksopp"
+       }
+      }
+     ],
+     "release-group": {
+      "id": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "title": "Profound Mysteries II",
+      "primary-type": "Album"
+     },
+     "date": "2022-11-17",
+     "country": "XW",
+     "release-events": [
+      {
+       "date": "2022-11-17",
+       "area": {
+        "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+        "name": "[Worldwide]",
+        "sort-name": "[Worldwide]",
+        "iso-3166-1-codes": [
+         "XW"
+        ]
+       }
+      }
+     ],
+     "track-count": 10,
+     "media": [
+      {
+       "id": "2676ee3e-6e4c-3a47-8063-422a9988d23c",
+       "position": 1,
+       "format": "Digital Media",
+       "track": [
+        {
+         "id": "87f3f23d-a370-49e3-9242-73091b3d2a10",
+         "number": "10",
+         "title": "Some Resolve",
+         "length": 402387
+        }
+       ],
+       "track-count": 10,
+       "track-offset": 9
+      }
+     ]
+    },
+    {
+     "id": "430736cf-4414-440d-93ec-b22a25089c34",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "artist-credit-id": "7f6e0632-67ea-30ba-8fe6-26df1d290e6f",
+     "count": 1,
+     "title": "Profound Mysteries II",
+     "status": "Official",
+     "artist-credit": [
+      {
+       "name": "Röyksopp",
+       "artist": {
+        "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "name": "Röyksopp",
+        "sort-name": "Röyksopp"
+       }
+      }
+     ],
+     "release-group": {
+      "id": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "title": "Profound Mysteries II",
+      "primary-type": "Album"
+     },
+     "date": "2022-08-19",
+     "country": "XE",
+     "release-events": [
+      {
+       "date": "2022-08-19",
+       "area": {
+        "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+        "name": "Europe",
+        "sort-name": "Europe",
+        "iso-3166-1-codes": [
+         "XE"
+        ]
+       }
+      }
+     ],
+     "track-count": 10,
+     "media": [
+      {
+       "id": "c2c9719a-49e3-3f20-8e44-3e697903d0c1",
+       "position": 1,
+       "format": "CD",
+       "track": [
+        {
+         "id": "71a619ec-83d7-4b3f-aaeb-e21767ec007a",
+         "number": "10",
+         "title": "Some Resolve",
+         "length": 402053
+        }
+       ],
+       "track-count": 10,
+       "track-offset": 9
+      }
+     ]
+    },
+    {
+     "id": "e96c2e7b-94fd-4fbe-9c44-1a27d8664825",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "artist-credit-id": "7f6e0632-67ea-30ba-8fe6-26df1d290e6f",
+     "count": 1,
+     "title": "Profound Mysteries II",
+     "status": "Official",
+     "artist-credit": [
+      {
+       "name": "Röyksopp",
+       "artist": {
+        "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "name": "Röyksopp",
+        "sort-name": "Röyksopp"
+       }
+      }
+     ],
+     "release-group": {
+      "id": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "title": "Profound Mysteries II",
+      "primary-type": "Album"
+     },
+     "date": "2022-08-19",
+     "country": "GB",
+     "release-events": [
+      {
+       "date": "2022-08-19",
+       "area": {
+        "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+        "name": "United Kingdom",
+        "sort-name": "United Kingdom",
+        "iso-3166-1-codes": [
+         "GB"
+        ]
+       }
+      }
+     ],
+     "track-count": 10,
+     "media": [
+      {
+       "id": "c4531d99-4ca3-3b5c-bc96-e4071b7a0771",
+       "position": 1,
+       "format": "CD",
+       "track": [
+        {
+         "id": "97dcf18d-4511-43c5-b501-551b3fc2ad67",
+         "number": "10",
+         "title": "Some Resolve",
+         "length": 402053
+        }
+       ],
+       "track-count": 10,
+       "track-offset": 9
+      }
+     ]
+    },
+    {
+     "id": "f1418001-7f1e-46af-bfdb-95faeded8841",
+     "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+     "artist-credit-id": "7f6e0632-67ea-30ba-8fe6-26df1d290e6f",
+     "count": 1,
+     "title": "Profound Mysteries II",
+     "status": "Official",
+     "artist-credit": [
+      {
+       "name": "Röyksopp",
+       "artist": {
+        "id": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "name": "Röyksopp",
+        "sort-name": "Röyksopp"
+       }
+      }
+     ],
+     "release-group": {
+      "id": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+      "title": "Profound Mysteries II",
+      "primary-type": "Album"
+     },
+     "track-count": 10,
+     "media": [
+      {
+       "id": "2315e5e3-9c3b-3f65-8d27-8faa780d3d44",
+       "position": 1,
+       "format": "Digital Media",
+       "track": [
+        {
+         "id": "f7de0fa2-3f10-483c-b5b3-f493370dca0e",
+         "number": "10",
+         "title": "Some Resolve",
+         "length": 402387
+        }
+       ],
+       "track-count": 10,
+       "track-offset": 9
+      }
+     ]
+    }
+   ],
+   "isrcs": [
+    "GBW232100119"
+   ],
+   "tags": [
+    {
+     "count": 1,
+     "name": "electronic"
+    },
+    {
+     "count": 1,
+     "name": "dance"
+    },
+    {
+     "count": 1,
+     "name": "trip hop"
+    }
+   ]
+  }
+ ]
+}

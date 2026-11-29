@@ -15,7 +15,6 @@ dependencies = [
 dev = [
     "pytest>=9.2",
     "pytest-asyncio>=1.5",
-    "aioresponses>=0.7.9",
 ]
 
 [project.scripts]
@@ -32,7 +31,6 @@ packages = ["stylus"]
 dev = [
     "pytest>=9.2",
     "pytest-asyncio>=1.5",
-    "aioresponses>=0.7.9",
 ]
 
 [tool.pytest.ini_options]

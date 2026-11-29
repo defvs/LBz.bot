@@ -1,0 +1,216 @@
+{
+ "payload": {
+  "count": 3,
+  "latest_listen_ts": 1771414109,
+  "listens": [
+   {
+    "inserted_at": 1771414107,
+    "listened_at": 1771414109,
+    "recording_msid": "fd0cad33-ea33-453b-8155-1292379277db",
+    "track_metadata": {
+     "additional_info": {
+      "artist_mbids": [
+       "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
+      ],
+      "artist_names": [
+       "Röyksopp"
+      ],
+      "duration_ms": 402390,
+      "recording_mbid": "30d08f4c-d825-4ae1-b79c-44242cddd7c0",
+      "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+      "submission_client": "navidrome",
+      "submission_client_version": "0.58.0 (9dbe0c18)",
+      "tracknumber": 10
+     },
+     "artist_name": "Röyksopp",
+     "mbid_mapping": {
+      "artist_mbids": [
+       "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
+      ],
+      "artists": [
+       {
+        "artist_credit_name": "Röyksopp",
+        "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "join_phrase": ""
+       }
+      ],
+      "caa_id": 32916450708,
+      "caa_release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+      "recording_mbid": "30d08f4c-d825-4ae1-b79c-44242cddd7c0",
+      "recording_name": "Some Resolve",
+      "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "release_mbid": "e96c2e7b-94fd-4fbe-9c44-1a27d8664825",
+      "url_rels": [
+       {
+        "type": "free streaming",
+        "url": "https://www.deezer.com/track/1787299817"
+       },
+       {
+        "type": "streaming",
+        "url": "https://tidal.com/track/243062918"
+       },
+       {
+        "type": "purchase for download",
+        "url": "https://royksopp.bandcamp.com/track/some-resolve"
+       },
+       {
+        "type": "free streaming",
+        "url": "https://royksopp.bandcamp.com/track/some-resolve"
+       },
+       {
+        "type": "free streaming",
+        "url": "https://open.spotify.com/track/7H7RaiZoTNPwjNLygV4fXQ"
+       }
+      ]
+     },
+     "release_name": "Profound Mysteries II",
+     "track_name": "Some Resolve"
+    },
+    "user_name": "rob"
+   },
+   {
+    "inserted_at": 1771413900,
+    "listened_at": 1771413706,
+    "recording_msid": "e0f102e3-e1ea-4b24-8fa7-f7df48f80afc",
+    "track_metadata": {
+     "additional_info": {
+      "artist_mbids": [
+       "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+       "f3f9e76a-0685-4a9a-97d1-6fa2b50f9fba"
+      ],
+      "artist_names": [
+       "Röyksopp",
+       "Susanne Sundfør"
+      ],
+      "duration_ms": 326560,
+      "recording_mbid": "46f0b53f-6731-457c-93e7-57cff0e5b0c2",
+      "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+      "submission_client": "navidrome",
+      "submission_client_version": "0.58.0 (9dbe0c18)",
+      "tracknumber": 9
+     },
+     "artist_name": "Röyksopp feat. Susanne Sundfør",
+     "mbid_mapping": {
+      "artist_mbids": [
+       "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+       "f3f9e76a-0685-4a9a-97d1-6fa2b50f9fba"
+      ],
+      "artists": [
+       {
+        "artist_credit_name": "Röyksopp",
+        "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "join_phrase": " feat. "
+       },
+       {
+        "artist_credit_name": "Susanne Sundfør",
+        "artist_mbid": "f3f9e76a-0685-4a9a-97d1-6fa2b50f9fba",
+        "join_phrase": ""
+       }
+      ],
+      "caa_id": 32916450708,
+      "caa_release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+      "recording_mbid": "46f0b53f-6731-457c-93e7-57cff0e5b0c2",
+      "recording_name": "Tell Him",
+      "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "release_mbid": "e96c2e7b-94fd-4fbe-9c44-1a27d8664825",
+      "url_rels": [
+       {
+        "type": "purchase for download",
+        "url": "https://royksopp.bandcamp.com/track/tell-him"
+       },
+       {
+        "type": "free streaming",
+        "url": "https://www.deezer.com/track/1787299807"
+       },
+       {
+        "type": "free streaming",
+        "url": "https://royksopp.bandcamp.com/track/tell-him"
+       },
+       {
+        "type": "streaming",
+        "url": "https://tidal.com/track/243062917"
+       },
+       {
+        "type": "free streaming",
+        "url": "https://open.spotify.com/track/2IptkwA6pNq5DxQoP4N0AJ"
+       }
+      ]
+     },
+     "release_name": "Profound Mysteries II",
+     "track_name": "Tell Him"
+    },
+    "user_name": "rob"
+   },
+   {
+    "inserted_at": 1771413837,
+    "listened_at": 1771413380,
+    "recording_msid": "067530cc-6dff-4981-8753-ebd1cb76d185",
+    "track_metadata": {
+     "additional_info": {
+      "artist_mbids": [
+       "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
+      ],
+      "artist_names": [
+       "Röyksopp"
+      ],
+      "duration_ms": 229690,
+      "recording_mbid": "a8eb2940-b706-4e35-afd2-f15feec4eb20",
+      "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+      "submission_client": "navidrome",
+      "submission_client_version": "0.58.0 (9dbe0c18)",
+      "tracknumber": 8
+     },
+     "artist_name": "Röyksopp",
+     "mbid_mapping": {
+      "artist_mbids": [
+       "1c70a3fc-fa3c-4be1-8b55-c3192db8a884"
+      ],
+      "artists": [
+       {
+        "artist_credit_name": "Röyksopp",
+        "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+        "join_phrase": ""
+       }
+      ],
+      "caa_id": 32916450708,
+      "caa_release_mbid": "f1418001-7f1e-46af-bfdb-95faeded8841",
+      "recording_mbid": "a8eb2940-b706-4e35-afd2-f15feec4eb20",
+      "recording_name": "Remembering the Departed",
+      "release_group_mbid": "1d98b0bc-5832-49d2-a93e-463032631a2f",
+      "release_mbid": "e96c2e7b-94fd-4fbe-9c44-1a27d8664825",
+      "url_rels": [
+       {
+        "type": "free streaming",
+        "url": "https://www.deezer.com/track/1787299797"
+       },
+       {
+        "type": "streaming",
+        "url": "https://tidal.com/track/243062916"
+       },
+       {
+        "type": "purchase for download",
+        "url": "https://royksopp.bandcamp.com/track/remembering-the-departed"
+       },
+       {
+        "type": "free streaming",
+        "url": "https://royksopp.bandcamp.com/track/remembering-the-departed"
+       },
+       {
+        "type": "free streaming",
+        "url": "https://open.spotify.com/track/6RgKR5OhsoXpaj70q1bRY5"
+       }
+      ]
+     },
+     "release_name": "Profound Mysteries II",
+     "track_name": "Remembering the Departed"
+    },
+    "user_name": "rob"
+   }
+  ],
+  "oldest_listen_ts": 1160599019,
+  "user_id": "rob"
+ }
+}

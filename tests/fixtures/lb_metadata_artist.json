@@ -1,0 +1,144 @@
+[
+ {
+  "area": "Norway",
+  "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+  "begin_year": 1998,
+  "mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+  "name": "Röyksopp",
+  "rels": {
+   "free streaming": "https://www.deezer.com/artist/480",
+   "lyrics": "https://genius.com/artists/Royksopp",
+   "official homepage": "http://royksopp.com/",
+   "purchase for download": "https://www.traxsource.com/artist/184042",
+   "social network": "https://www.tiktok.com/@royksopp.official",
+   "streaming": "https://www.qobuz.com/no-en/interpreter/-/69591",
+   "wikidata": "https://www.wikidata.org/wiki/Q193218",
+   "youtube": "https://www.youtube.com/channel/UCoT418wNz3-pX_Nd7XTVknw"
+  },
+  "tag": {
+   "artist": [
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "tag": "neo-synthpop"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "608b0471-7531-4854-a348-e698c69cb699",
+     "tag": "ambient"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "cc2327cf-88a3-476b-950c-296c382eabd9",
+     "tag": "ambient house"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 2,
+     "genre_mbid": "988e91a3-3341-416d-b7f8-7dbef6848dac",
+     "tag": "synth-pop"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 2,
+     "genre_mbid": "45eb1d9c-588c-4dc8-9394-a14b7c8f02bc",
+     "tag": "trip hop"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "3976e9ba-16d0-461d-b732-99408a0374ba",
+     "tag": "edm"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "bab69b07-8bb9-4415-b666-c37609cef80b",
+     "tag": "club"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "tag": "chill-out"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "tag": "dance and electronica"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "e5bba957-8c91-496a-a675-c6d0c6b51c33",
+     "tag": "dance"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "b739a895-85ed-4ad3-8717-4e9ef5387dd8",
+     "tag": "dance-pop"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 2,
+     "genre_mbid": "9e7ae1de-d5f2-46a5-b105-11c7367dc70d",
+     "tag": "indietronica"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "a2782cb6-1cd0-477c-a61d-b3f8b42dd1b3",
+     "tag": "house"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 4,
+     "genre_mbid": "cc38aba3-48ed-439a-83b9-f81a34a66598",
+     "tag": "downtempo"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "genre_mbid": "05247982-e44f-4c58-96f8-a5453be69f5f",
+     "tag": "electro house"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 12,
+     "genre_mbid": "89255676-1f14-4dd8-bbad-fca839d6aff4",
+     "tag": "electronic"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 2,
+     "tag": "norwegian"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "tag": "indie dance"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 3,
+     "genre_mbid": "53a3cea3-17af-4421-a07a-5824b540aeb5",
+     "tag": "electronica"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 1,
+     "tag": "synthpop"
+    },
+    {
+     "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+     "count": 2,
+     "genre_mbid": "3f3388b4-e36a-4bf8-a0be-66b10d92aaa4",
+     "tag": "electropop"
+    }
+   ]
+  },
+  "type": "Group"
+ }
+]
