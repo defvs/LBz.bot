@@ -13,6 +13,7 @@ artist, album or track. Add it to a server, or to your account to use it anywher
 | `/artist` `/album` `/track` | An artist, album or track |
 | `/login` | Connect your ListenBrainz account |
 | `/logout` | Disconnect it and delete the stored token |
+| `/help` | The command list |
 
 Most commands take `user` (another Discord user who has connected) or `username` (any ListenBrainz username).
 
