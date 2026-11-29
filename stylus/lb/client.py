@@ -45,6 +45,7 @@ TTL_METADATA = 6 * 3600
 TTL_LOOKUP = 6 * 3600
 TTL_POPULARITY = 3600
 TTL_LISTENERS = 3600
+RAW_CACHE_MAX_COUNT = 100  # larger stats pages are not kept in the HTTP cache
 
 STATS_MAX_COUNT = 1000  # LB returns at most this many stats items per call
 
@@ -113,7 +114,9 @@ class ListenBrainzClient:
     async def _stats(self, user: str, kind: str, range_: StatsRange | str, count: int, offset: int) -> Any:
         params = {"range": str(StatsRange(range_)), "count": max(1, min(count, STATS_MAX_COUNT)),
                   "offset": max(0, offset)}
-        data = await self._get(f"/stats/user/{_u(user)}/{kind}", params=params, ttl=TTL_STATS)
+        # a full library page (1,000 items, ~0.5 MB) is kept parsed by LibraryCache, not as raw JSON here
+        ttl = TTL_STATS if params["count"] <= RAW_CACHE_MAX_COUNT else 0
+        data = await self._get(f"/stats/user/{_u(user)}/{kind}", params=params, ttl=ttl)
         return (data or {}).get("payload") if data else None
 
     @staticmethod
@@ -150,6 +153,24 @@ class ListenBrainzClient:
         p = await self._stats(user, "recordings", range_, count, offset)
         return None if p is None else self._page(
             p, "recordings", "total_recording_count", StatRecording.parse, user, range_)
+
+    async def sitewide_recordings(self, range_: StatsRange | str = StatsRange.ALL_TIME, *,
+                                  count: int = STATS_MAX_COUNT) -> StatsPage[StatRecording] | None:
+        """Most listened tracks on ListenBrainz (top 1,000 at most)."""
+        data = await self._get("/stats/sitewide/recordings", params={"range": str(StatsRange(range_)),
+                                                                     "count": count}, ttl=0)
+        p = (data or {}).get("payload")
+        return None if not p else self._page(p, "recordings", "total_recording_count", StatRecording.parse,
+                                             "", range_)
+
+    async def sitewide_release_groups(self, range_: StatsRange | str = StatsRange.ALL_TIME, *,
+                                      count: int = STATS_MAX_COUNT) -> StatsPage[StatReleaseGroup] | None:
+        """Most listened albums on ListenBrainz (top 1,000 at most)."""
+        data = await self._get("/stats/sitewide/release-groups", params={"range": str(StatsRange(range_)),
+                                                                         "count": count}, ttl=0)
+        p = (data or {}).get("payload")
+        return None if not p else self._page(p, "release_groups", "total_release_group_count",
+                                             StatReleaseGroup.parse, "", range_)
 
     # --- metadata ------------------------------------------------------------------------------
 
@@ -188,12 +209,16 @@ class ListenBrainzClient:
                                                                "inc": "artist release tag"}, ttl=TTL_METADATA)
         return {k: RecordingMetadata.parse(k, v) for k, v in (data or {}).items() if isinstance(v, dict)}
 
-    async def release_group_metadata(self, mbids: Iterable[str]) -> dict[str, ReleaseGroupMetadata]:
+    async def release_group_metadata(self, mbids: Iterable[str], *,
+                                     recordings: bool = False) -> dict[str, ReleaseGroupMetadata]:
+        """`recordings=True` adds the tracklist LB shows on its album page (`raw["recording"]`:
+        `{release_mbid, mediums: [{tracks: [{recording_mbid, name, length, artists, ...}]}]}`)."""
         ids = sorted({m for m in mbids if m})
         if not ids:
             return {}
+        inc = "artist tag release recording" if recordings else "artist tag release"
         data = await self._get("/metadata/release_group/", params={"release_group_mbids": ",".join(ids),
-                                                                   "inc": "artist tag release"}, ttl=TTL_METADATA)
+                                                                   "inc": inc}, ttl=TTL_METADATA)
         return {k: ReleaseGroupMetadata.parse(k, v) for k, v in (data or {}).items() if isinstance(v, dict)}
 
     async def artist_metadata(self, mbids: Iterable[str]) -> dict[str, ArtistMetadata]:

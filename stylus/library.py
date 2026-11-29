@@ -7,6 +7,7 @@ each kind (one request each, ~0.1-0.5 MB, recomputed about twice a month), so th
 
 from __future__ import annotations
 
+import asyncio
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -98,6 +99,7 @@ class LibraryCache:
         self.lb = lb
         self.ttl = ttl
         self._cache = TTLCache(max_size=max_size)
+        self._inflight: dict[str, asyncio.Future[Library | None]] = {}
 
     def peek(self, user: str, kind: Kind) -> Library | None:
         hit = self._cache.get(f"{user.casefold()}:{kind}")
@@ -110,13 +112,20 @@ class LibraryCache:
         hit = self._cache.get(key)
         if hit is not _MISS:
             return hit
+        pending = self._inflight.get(key)
+        if pending is None:  # one fetch per library at a time (the raw page is not in the HTTP cache)
+            pending = self._inflight[key] = asyncio.ensure_future(self._fetch(user, kind))
+            pending.add_done_callback(lambda _: self._inflight.pop(key, None))
+        lib = await asyncio.shield(pending)
+        self._cache.set(key, lib, self.ttl)
+        return lib
+
+    async def _fetch(self, user: str, kind: Kind) -> Library | None:
         fetch = {"artists": self.lb.user_artists, "release_groups": self.lb.user_release_groups,
                  "recordings": self.lb.user_recordings}[kind]
         page = await fetch(user, StatsRange.ALL_TIME, count=STATS_MAX_COUNT)
-        lib = None if page is None else Library.build(
+        return None if page is None else Library.build(
             kind, page.user_name or user, page.items, page.total_count, page.to_ts or page.last_updated)
-        self._cache.set(key, lib, self.ttl)
-        return lib
 
 
 __all__ = ["Entry", "Kind", "Library", "LibraryCache", "StatArtist", "StatRecording", "StatReleaseGroup", "norm", "words"]

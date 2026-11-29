@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -110,6 +111,13 @@ async def check_urls(pages: set[str], images: set[str], *, force_ipv4: bool) -> 
     return results
 
 
+def timing(trace: list[dict[str, Any]], started: float, elapsed: float) -> dict[str, Any]:
+    """Total time and every request sent (cache hits are not requests), in order."""
+    reqs = [f"{(r['at'] - started) * 1000:6.0f} +{r['wait_ms']:>4} {r['ms']:>5} ms {r['status']:>3} {r['method']:<4} "
+            f"{r['url'].split('://', 1)[-1]}" for r in sorted(trace, key=lambda r: r["at"])]
+    return {"total_ms": round(elapsed * 1000), "requests": len(trace), "log": reqs}
+
+
 def _invoker_token() -> str:
     path = Path(os.environ.get("STYLUS_RENDER_LB_TOKEN_FILE", "~/.config/stylus/lb_token")).expanduser()
     return path.read_text().strip()
@@ -159,6 +167,8 @@ async def main_async(argv: list[str] | None = None) -> int:
     force_ipv4 = os.environ.get("STYLUS_FORCE_IPV4", "").lower() in ("1", "true", "yes")
     args.invoker_token = _invoker_token() if args.as_logged_in else None
     services = Services.create(contact=os.environ.get("STYLUS_CONTACT") or None, force_ipv4=force_ipv4)
+    services.http.trace = []
+    started = time.monotonic()
     try:
         try:
             embed, view = await renderers[args.command].run(services, args)
@@ -168,10 +178,12 @@ async def main_async(argv: list[str] | None = None) -> int:
             embed, view = embeds.error_for(exc), None
             print(f"# {type(exc).__name__}: {exc}", file=sys.stderr)
     finally:
+        elapsed = time.monotonic() - started
         await services.close()
 
     embed_dict = embed.to_dict()
-    out: dict[str, Any] = {"embed": embed_dict, "components": view_to_list(view), "length": len(embed)}
+    out: dict[str, Any] = {"embed": embed_dict, "components": view_to_list(view), "length": len(embed),
+                           "timing": timing(services.http.trace or [], started, elapsed)}
     if args.check:
         pages, images = collect_urls(embed_dict)
         out["check"] = await check_urls(pages, images, force_ipv4=force_ipv4)

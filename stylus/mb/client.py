@@ -183,12 +183,17 @@ class MusicBrainzClient:
 
     async def search_raw(self, entity: str, query: str, *, limit: int = 25) -> list[Any]:
         """Search with a ready-made Lucene `query`; `entity` is artist, release-group or recording."""
+        return (await self.search_counted(entity, query, limit=limit))[0]
+
+    async def search_counted(self, entity: str, query: str, *, limit: int = 25) -> tuple[list[Any], int]:
+        """`search_raw` plus the total number of matches MB has (more than returned when cut by `limit`)."""
         parsers: dict[str, tuple[str, Any]] = {"artist": ("artists", MBArtist.parse),
                                                "release-group": ("release-groups", MBReleaseGroup.parse),
                                                "recording": ("recordings", MBRecording.parse)}
         key, parse = parsers[entity]
         data = await self._get(f"/{entity}", {"query": query, "limit": limit}, TTL_SEARCH)
-        return [parse(x) for x in (data or {}).get(key) or [] if x.get("id")]
+        items = [parse(x) for x in (data or {}).get(key) or [] if x.get("id")]
+        return items, int((data or {}).get("count") or len(items))
 
     # --- lookups ---
 
@@ -200,6 +205,11 @@ class MusicBrainzClient:
 
     async def recording(self, mbid: str, *, inc: str = "artist-credits+releases+genres") -> MBRecording:
         return MBRecording.parse(await self._get(f"/recording/{mbid}", {"inc": inc}, TTL_LOOKUP))
+
+    async def release_group_releases(self, rg_mbid: str, *, limit: int = 100) -> list[MBRelease]:
+        """Releases of a release group (browse, one request: the first `limit`)."""
+        data = await self._get("/release", {"release-group": rg_mbid, "limit": limit}, TTL_LOOKUP)
+        return list(_releases((data or {}).get("releases")))
 
     async def release(self, mbid: str, *, inc: str = "release-groups+artist-credits") -> dict[str, Any]:
         """Raw release JSON (includes `release-group.id` and `cover-art-archive` flags)."""
