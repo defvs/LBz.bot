@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!stylus/
+**/__pycache__
+**/*.py[cod]
+**/*.db
+**/*.db-*
