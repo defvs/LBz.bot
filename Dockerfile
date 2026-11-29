@@ -15,8 +15,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY README.md ./
 COPY stylus ./stylus
+# The project itself is always rebuilt (uv would reuse a cached wheel of the same version).
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-editable
+    uv sync --frozen --no-dev --no-editable --reinstall-package stylus --refresh-package stylus
 
 
 FROM python:3.13-slim
