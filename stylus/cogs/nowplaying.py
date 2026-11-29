@@ -177,7 +177,8 @@ def track_link(track: Track) -> str:
 
 
 def album_link(track: Track) -> str | None:
-    return embeds.linked_album(track) or None
+    """The album name alone (the owner wants no album artist on /lb's second line)."""
+    return embeds.linked_album_title(track) or None
 
 
 FEEDBACK_LABEL = {Feedback.LOVE: "Loved", Feedback.HATE: "Hated"}

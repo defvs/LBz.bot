@@ -40,7 +40,7 @@ async def test_last_listen_mapped(services, mocked):
     assert "title" not in e and "url" not in e
     lines = e["description"].split("\n")
     assert lines[0] == f"**{ROY} - [Some Resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)**"
-    assert lines[1] == f"{ROY} - [Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc-5832-49d2-a93e-463032631a2f/)"
+    assert lines[1] == f"[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc-5832-49d2-a93e-463032631a2f/)"
     assert lines[2] == ""
     assert lines[3].startswith(f"Previous: {ROY} feat. [Susanne Sundfør](https://listenbrainz.org/artist/")
     assert lines[3].endswith(" - [Tell Him](https://listenbrainz.org/track/46f0b53f-6731-457c-93e7-57cff0e5b0c2/)")
@@ -66,7 +66,7 @@ async def test_playing_unmapped_without_token(services, mocked):
     assert e.description.startswith(
         "**[Carbon Based Lifeforms](https://listenbrainz.org/search/?search_term=Carbon%20Based%20Lifeforms&search_type=artist)"
         " - [Vla](https://listenbrainz.org/search/?search_term=Carbon%20Based%20Lifeforms%20Vla&search_type=track)**\n"
-        "[Carbon Based Lifeforms](")
+        "[Vla](https://listenbrainz.org/search/?")
     assert f"Previous: {ROY} - [Some Resolve]" in e.description
     assert e.footer.text == "Now playing · 220,287 listens" and e.timestamp is None
     assert e.thumbnail.url is None
@@ -86,7 +86,7 @@ async def test_playing_unmapped_with_invoker_token(services, mocked):
     assert e.description.startswith(
         f"**[royksopp](https://listenbrainz.org/artist/1c70a3fc-fa3c-4be1-8b55-c3192db8a884/)"
         f" - [some resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)**\n")
-    assert " - [Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc" in e.description
+    assert "\n[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc" in e.description
     assert e.thumbnail.url.endswith("/32916450708")
     lookup = mocked.requests[("GET", f"{LB}/metadata/lookup/")][0]
     assert lookup.kwargs["headers"]["Authorization"] == "Token invoker-token"
