@@ -217,7 +217,7 @@ async def test_204_not_calculated_yet() -> None:
     svc, _ = services({"/stats/user/rob/artists": "rob_artists_week", "/user/rob/listens": _listens_route(recent)})
     with pytest.raises(UserError) as err:
         await stats.render_top(svc, "artists", "rob", StatsRange.THIS_WEEK)
-    assert err.value.message == "ListenBrainz has not calculated statistics for rob for this week yet."
+    assert err.value.message == "ListenBrainz has not calculated statistics for rob yet (this week)."
 
 
 async def test_204_no_listens_at_all() -> None:
@@ -258,7 +258,9 @@ def test_top_albums_embed() -> None:
     assert len(lines) == 10
     assert lines[0].startswith("11. ") and lines[-1].startswith("20. ")
     assert all(re.search(r" - \*[\d,]+ listens?\*$", ln) for ln in lines)
-    assert "Solar Fields" in lines[0] and "Origin # 04" in lines[0]
+    assert re.fullmatch(r"11\. \*\*\[Solar Fields\]\(https://listenbrainz.org/artist/[0-9a-f-]{36}/\) - "
+                        r"\[Origin # 04\]\(https://listenbrainz.org/album/[0-9a-f-]{36}/\)\*\* - \*17 listens\*",
+                        lines[0])
     # rank 14 has no release group MBID: it links to a search, never to a dead page
     assert "search_type=album" in lines[3]
     assert len(embed) <= embeds.TOTAL_MAX
@@ -301,7 +303,33 @@ def test_long_names_fit_discord_limits() -> None:
     lines = embed.description.split("\n")
     assert len(lines) == 10 and lines[-1].startswith("10. ") and lines[-1].endswith("*12,345 listens*")
     assert "\\*\\_\\~" not in embed.description  # names were cut before escaping, so no escape is split
-    assert "(https://" in embed.description  # links are only dropped from as many lines as needed
+
+
+def test_links_dropped_only_where_needed() -> None:
+    name = "東京事変" * 10 + "*_~"
+    items = [StatRecording(artist_name=name, title=name, recording_mbid=None, listen_count=1) for _ in range(10)]
+    lines = [stats.track_line(x) for x in items]
+    assert sum(len(x.linked) for x in lines) > embeds.DESCRIPTION_MAX
+    text = stats.fit_lines(lines, start=1)
+    assert len(text) <= embeds.DESCRIPTION_MAX
+    linked = [ln for ln in text.split("\n") if "(https://" in ln]
+    assert 1 <= len(linked) < 10
+    assert all(ln.endswith("*1 listen*") for ln in text.split("\n"))
+
+
+def test_multi_artist_credit_links_each_artist() -> None:
+    item = StatRecording.parse({
+        "artist_name": "Röyksopp feat. Robyn", "track_name": "Do It Again", "listen_count": 3,
+        "recording_mbid": "11111111-1111-1111-1111-111111111111",
+        "artists": [{"artist_credit_name": "Röyksopp", "artist_mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+                     "join_phrase": " feat. "},
+                    {"artist_credit_name": "Robyn", "artist_mbid": "22222222-2222-2222-2222-222222222222",
+                     "join_phrase": ""}]})
+    assert stats.track_line(item).linked == (
+        "**[Röyksopp](https://listenbrainz.org/artist/1c70a3fc-fa3c-4be1-8b55-c3192db8a884/) feat. "
+        "[Robyn](https://listenbrainz.org/artist/22222222-2222-2222-2222-222222222222/) - "
+        "[Do It Again](https://listenbrainz.org/track/11111111-1111-1111-1111-111111111111/)** - *3 listens*")
+    assert stats.track_line(item).plain == "**Röyksopp feat. Robyn - Do It Again** - *3 listens*"
 
 
 def test_names_are_sanitized() -> None:
@@ -345,9 +373,14 @@ async def test_recent_with_playing_now_from_fixtures() -> None:
     assert recent.exhausted and recent.available == 15 and recent.page_count == 3
     embed = await recent.render(0)
     blocks = embed.description.split("\n")
-    assert blocks[0].startswith("**[Trifonic - Parks On Fire](")
-    assert blocks[1].startswith("-# Now playing · [Trifonic - Emergence](")
-    assert re.match(r"-# <t:1795947856:R> · \[Carbon Based Lifeforms - Vla\]\(https://listenbrainz.org/album/", blocks[3])
+    # playing-now track has no MBIDs: every part links to an LB search
+    assert re.fullmatch(r"\*\*\[Trifonic\]\(\S+search_type=artist\) - \[Parks On Fire\]\(\S+search_type=track\)\*\*",
+                        blocks[0])
+    assert re.fullmatch(r"-# Now playing · \[Trifonic\]\(\S+\) - \[Emergence\]\(\S+search_type=album\)", blocks[1])
+    assert re.fullmatch(r"\*\*\[Carbon Based Lifeforms\]\(https://listenbrainz.org/artist/\S+/\) - "
+                        r"\[Vla\]\(https://listenbrainz.org/track/\S+/\)\*\*", blocks[2])
+    assert re.fullmatch(r"-# <t:1795947856:R> · \[Carbon Based Lifeforms\]\(\S+\) - "
+                        r"\[Vla\]\(https://listenbrainz.org/album/\S+/\)", blocks[3])
     assert len(blocks) == 12  # 6 entries, two lines each
     assert embed.title == "Recent listens" and embed.url == "https://listenbrainz.org/user/maladju/"
     total = fixture("maladju_listen_count")["body"]["payload"]["count"]

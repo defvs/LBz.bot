@@ -128,20 +128,28 @@ NAME_MAX = 100  # characters of a name shown (and searched for) in one list line
 
 @dataclass(frozen=True, slots=True)
 class Line:
-    """A list line with a link, and the same line without it (used when the page would be too long)."""
+    """A list line with links, and the same line without them (used when the page would be too long)."""
 
     linked: str
     plain: str
 
 
-def _named(text: str, url: str | None, *, bold: bool = True) -> tuple[str, str]:
-    text = embeds.truncate(text, NAME_MAX)
-    wrap = "**" if bold else ""
-    return f"{wrap}{embeds.link(text, url)}{wrap}", f"{wrap}{embeds.sanitize(text)}{wrap}"
+def _cut(text: str | None) -> str | None:
+    return embeds.truncate(text, NAME_MAX) if text else text
 
 
-def _cut(text: str) -> str:
-    return embeds.truncate(text, NAME_MAX)
+def short(obj: Any) -> Any:
+    """Copy of a stats item / track with its names cut to NAME_MAX (MBIDs kept), so one line stays short."""
+    names = {k: _cut(getattr(obj, k)) for k in ("name", "artist_name", "title", "release_name") if hasattr(obj, k)}
+    return replace(obj, **names)
+
+
+def _bold(text: str) -> str:
+    return f"**{text}**" if text else ""
+
+
+def _plain(artist: str | None, title: str | None) -> str:
+    return embeds.sanitize(embeds.artist_title(artist, title))
 
 
 def listens_text(n: int) -> str:
@@ -149,23 +157,21 @@ def listens_text(n: int) -> str:
 
 
 def artist_line(item: StatArtist) -> Line:
-    linked, plain = _named(item.name, links.artist_url(_cut(item.name), item.mbid))
+    item = short(item)
     tail = f" - {listens_text(item.listen_count)}"
-    return Line(linked + tail, plain + tail)
+    return Line(_bold(embeds.linked_artists(item)) + tail, _bold(embeds.sanitize(item.name)) + tail)
 
 
 def album_line(item: StatReleaseGroup) -> Line:
-    url = links.album_url(_cut(item.artist_name), _cut(item.name), item.release_group_mbid)
-    linked, plain = _named(embeds.artist_title(item.artist_name, item.name), url)
+    item = short(item)
     tail = f" - {listens_text(item.listen_count)}"
-    return Line(linked + tail, plain + tail)
+    return Line(embeds.linked_album(item, bold=True) + tail, _bold(_plain(item.artist_name, item.name)) + tail)
 
 
 def track_line(item: StatRecording) -> Line:
-    url = links.track_url(_cut(item.artist_name), _cut(item.title), item.recording_mbid)
-    linked, plain = _named(embeds.artist_title(item.artist_name, item.title), url)
+    item = short(item)
     tail = f" - {listens_text(item.listen_count)}"
-    return Line(linked + tail, plain + tail)
+    return Line(embeds.linked_track(item, bold=True) + tail, _bold(_plain(item.artist_name, item.title)) + tail)
 
 
 def fit_lines(lines: Sequence[Line], *, start: int | None = None, sep: str = "\n",
@@ -252,7 +258,7 @@ async def explain_no_stats(services: Services, username: str, range_: StatsRange
         if newest is None or (start is not None and newest < start):
             return UserError(f"No listens for {name} {range_.label}." if range_ is not StatsRange.ALL_TIME
                              else f"{name} has no listens yet.")
-    return UserError(f"ListenBrainz has not calculated statistics for {name} for {range_.label} yet.")
+    return UserError(f"ListenBrainz has not calculated statistics for {name} yet ({range_.label}).")
 
 
 @dataclass(slots=True)
@@ -358,17 +364,14 @@ RECENT_MAX = 500  # listens reachable by paging back (5 requests at most)
 
 
 def recent_line(listen: Listen) -> Line:
-    track = listen.track
-    t_linked, t_plain = _named(embeds.artist_title(track.artist_name, track.title),
-                               links.track_url(_cut(track.artist_name), _cut(track.title), track.recording_mbid))
+    """`**[Artist](..) - [Title](..)**` then a subtext line `-# <time> · [Artist](..) - [Album](..)`."""
+    track = short(listen.track)
     when = "Now playing" if listen.playing_now or listen.listened_at is None else embeds.timestamp(listen.listened_at)
-    a_linked = a_plain = ""
-    if track.release_name:
-        url = links.album_url(_cut(track.artist_name), _cut(track.release_name), track.release_group_mbid,
-                              track.release_mbid)
-        linked, plain = _named(embeds.artist_title(track.artist_name, track.release_name), url, bold=False)
-        a_linked, a_plain = embeds.SEP + linked, embeds.SEP + plain
-    return Line(f"{t_linked}\n-# {when}{a_linked}", f"{t_plain}\n-# {when}{a_plain}")
+    album = embeds.linked_album(track)
+    linked = f"{embeds.linked_track(track, bold=True)}\n-# {when}" + (embeds.SEP + album if album else "")
+    plain = (f"{_bold(_plain(track.artist_name, track.title))}\n-# {when}"
+             + (embeds.SEP + _plain(track.artist_name, track.release_name) if track.release_name else ""))
+    return Line(linked, plain)
 
 
 def build_recent_embed(entries: Sequence[Listen], *, index: int, page_count: int, username: str,
