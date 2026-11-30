@@ -16,7 +16,7 @@ import discord
 from lbzbot import links
 from lbzbot.art import CoverArt
 from lbzbot.errors import UserError
-from lbzbot.http import HttpError, NotFound, RateLimited, Unauthorized
+from lbzbot.http import HttpError, NotFound, RateLimited, SearchUnavailable, Unauthorized
 from lbzbot.lb.models import (ArtistCredit, ArtistCreditMeta, ArtistMetadata, RecordingMetadata,
                               ReleaseGroupMetadata, StatArtist, StatReleaseGroup)
 from lbzbot.mb.client import MBArtist, MBRecording, MBReleaseGroup
@@ -345,6 +345,8 @@ def error_for(exc: BaseException) -> discord.Embed:
         if host == "ListenBrainz":
             return error("ListenBrainz refused the token. Run /login again.")
         return error(f"{host} refused the request.", footer=code)
+    if isinstance(exc, SearchUnavailable):
+        return error("MusicBrainz search is not responding. Try again in a minute, or pick a suggestion while typing.")
     if isinstance(exc, RateLimited):
         return error(f"{host} is rate limiting requests. Try again in a moment.")
     if 400 <= exc.status < 500:  # our request was wrong: retrying will not help

@@ -148,3 +148,25 @@ def test_ttl_cache_bounded_by_size():
     assert len(c) == 3 and c.bytes == 900
     c.set("k4", 4, 60, size=100)  # replacing an entry frees its old size
     assert c.bytes == 700
+
+
+async def test_musicbrainz_search_fails_fast_with_one_retry(http, mocked):
+    from lbzbot.embeds import error_for
+    from lbzbot.http import SearchUnavailable
+    from lbzbot.mb.client import SEARCH_TIMEOUT, MusicBrainzClient
+
+    http.max_retries = 3
+    mb = MusicBrainzClient(http)
+    search = "https://musicbrainz.org/ws/2/artist"
+    mocked.get(url(search), raises=asyncio.TimeoutError())
+    mocked.get(url(search), raises=asyncio.TimeoutError())
+    with pytest.raises(SearchUnavailable) as err:
+        await mb.search_artists("aran")
+    calls = mocked.requests[("GET", search)]
+    assert len(calls) == 2 and all(c.kwargs["timeout"].total == SEARCH_TIMEOUT for c in calls)
+    assert error_for(err.value).description.startswith("MusicBrainz search is not responding.")
+    for _ in range(2):
+        mocked.get(url(search), status=503, headers={"Retry-After": "0"}, payload={"error": "busy"})
+    with pytest.raises(SearchUnavailable):  # one retry, not the host's five for lookups
+        await mb.search_artists("aran ")
+    assert len(mocked.requests[("GET", search)]) == 4

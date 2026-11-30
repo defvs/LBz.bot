@@ -49,6 +49,10 @@ class ServiceUnavailable(HttpError):
     """5xx after all retries, connection error or timeout."""
 
 
+class SearchUnavailable(ServiceUnavailable):
+    """A search service (MusicBrainz search) failed or timed out after its one retry."""
+
+
 def user_agent(contact: str | None = None) -> str:
     base = f"LBz.bot/{__version__}"
     return f"{base} ( {contact} )" if contact else base
@@ -303,9 +307,13 @@ class HttpClient:
         params: dict[str, Any] | None = None,
         token: str | None = None,
         cache_ttl: float = 0.0,
+        timeout: float | None = None,
+        retries: int | None = None,
     ) -> Any:
-        """GET a JSON document. Returns None for 204 No Content."""
-        return await self.request("GET", url, params=params, token=token, cache_ttl=cache_ttl)
+        """GET a JSON document. Returns None for 204 No Content. `timeout` (seconds per attempt) and `retries`
+        override the client's and the host's defaults for this request."""
+        return await self.request("GET", url, params=params, token=token, cache_ttl=cache_ttl, timeout=timeout,
+                                  retries=retries)
 
     async def post_json(
         self,
@@ -326,6 +334,8 @@ class HttpClient:
         json_body: Any = None,
         token: str | None = None,
         cache_ttl: float = 0.0,
+        timeout: float | None = None,
+        retries: int | None = None,
     ) -> Any:
         params = {k: v for k, v in (params or {}).items() if v is not None}
         key = _cache_key(method, url, params, json_body, token)
@@ -339,7 +349,7 @@ class HttpClient:
             fut: asyncio.Future[Any] = asyncio.get_running_loop().create_future()
             self._inflight[key] = fut
             try:
-                result, size = await self._send(method, url, params, json_body, token)
+                result, size = await self._send(method, url, params, json_body, token, timeout, retries)
             except BaseException as exc:
                 fut.set_exception(exc)
                 fut.exception()  # mark retrieved
@@ -350,10 +360,11 @@ class HttpClient:
                 return result
             finally:
                 self._inflight.pop(key, None)
-        return (await self._send(method, url, params, json_body, token))[0]
+        return (await self._send(method, url, params, json_body, token, timeout, retries))[0]
 
     async def _send(
-        self, method: str, url: str, params: dict[str, Any], json_body: Any, token: str | None
+        self, method: str, url: str, params: dict[str, Any], json_body: Any, token: str | None,
+        timeout: float | None = None, retries: int | None = None,
     ) -> tuple[Any, int]:
         """(parsed JSON body, body length)."""
         host = urlsplit(url).hostname or ""
@@ -361,8 +372,12 @@ class HttpClient:
         headers = {"Accept": "application/json"}
         if token:
             headers["Authorization"] = f"Token {token}"
-        retries = self.max_retries if limiter.policy.retries is None or not self.max_retries \
-            else limiter.policy.retries
+        if retries is None:
+            retries = self.max_retries if limiter.policy.retries is None or not self.max_retries \
+                else limiter.policy.retries
+        else:  # a per-request override never exceeds the client's own cap (a client with 0 never retries)
+            retries = min(retries, self.max_retries)
+        per_attempt = aiohttp.ClientTimeout(total=timeout) if timeout else None
         attempt = timeouts = 0
         while True:
             started = sent = time.monotonic()
@@ -372,7 +387,8 @@ class HttpClient:
                     await limiter.acquire()
                     sent = time.monotonic()
                     async with self.session.request(
-                        method, url, params=params or None, json=json_body, headers=headers
+                        method, url, params=params or None, json=json_body, headers=headers,
+                        **({"timeout": per_attempt} if per_attempt else {}),
                     ) as resp:
                         limiter.update(resp.headers)
                         status = resp.status

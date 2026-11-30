@@ -28,7 +28,7 @@ from lbzbot.art import CoverArt
 from lbzbot.cogs.nowplaying import map_track
 from lbzbot.db import Database
 from lbzbot.errors import TokenRequired, UserError
-from lbzbot.http import _MISS, HttpError, NotFound, TTLCache
+from lbzbot.http import _MISS, HttpError, NotFound, SearchUnavailable, TTLCache
 from lbzbot.lb.models import (
     ArtistCredit,
     EntityListeners,
@@ -412,12 +412,17 @@ async def _search_tracks(cards: Cards, query: str, lib: Library | None) -> list[
     sitewide = asyncio.ensure_future(cards.sitewide("recordings"))
     found: list[MBRecording] = []
     total = 0
-    if artist:
-        found, total = await _quiet(mb.search_counted(
-            "recording", f'recording:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"',
-            limit=TRACK_SEARCH_LIMIT), ([], 0))
     failed: Exception | None = None
-    if not found:
+    if artist:
+        try:
+            found, total = await mb.search_counted(
+                "recording", f'recording:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"',
+                limit=TRACK_SEARCH_LIMIT)
+        except SearchUnavailable as exc:  # search is down: no second search
+            failed = exc
+        except (TimeoutError, HttpError) as exc:
+            log.debug("optional request failed: %s", exc)
+    if not found and failed is None:
         q = cross_field_query(("recording", "artist"), query)
         if q:
             try:
@@ -445,12 +450,17 @@ async def _search_albums(cards: Cards, query: str, lib: Library | None) -> list[
     artist, title = split_query(query)
     sitewide = asyncio.ensure_future(cards.sitewide("release_groups"))
     found: list[MBReleaseGroup] = []
-    if artist:
-        found = await _quiet(mb.search_raw(
-            "release-group", f'releasegroup:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"',
-            limit=ALBUM_SEARCH_LIMIT), [])
     failed: Exception | None = None
-    if not found:
+    if artist:
+        try:
+            found = await mb.search_raw(
+                "release-group", f'releasegroup:"{lucene_escape(title)}" AND artist:"{lucene_escape(artist)}"',
+                limit=ALBUM_SEARCH_LIMIT)
+        except SearchUnavailable as exc:  # search is down: no second search
+            failed = exc
+        except (TimeoutError, HttpError) as exc:
+            log.debug("optional request failed: %s", exc)
+    if not found and failed is None:
         q = cross_field_query(("releasegroup", "alias", "release", "artist"), query)
         try:
             found = await mb.search_raw("release-group", q, limit=ALBUM_SEARCH_LIMIT) if q else []

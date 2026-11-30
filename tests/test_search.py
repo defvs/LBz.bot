@@ -264,6 +264,18 @@ async def test_track_search_survives_a_musicbrainz_outage(cards, mocked):
     assert [c.mbid for c in found] == [GET_LUCKY]  # LB's sitewide top list alone
 
 
+async def test_search_down_means_one_search_only(cards, mocked):
+    from lbzbot.http import SearchUnavailable
+
+    cards.services.http.max_retries = 1
+    mocked.get(f"{LB}/stats/sitewide/recordings", payload=fx("lb_sitewide_recordings"))
+    for _ in range(2):  # the narrowed search and its one retry; no cross-field search after it
+        mocked.get(f"{MB}/recording", status=503, headers={"Retry-After": "0"}, payload={"error": "busy"})
+    with pytest.raises(SearchUnavailable):
+        await search.search(cards, "track", "Nobody - Nothing Like This")
+    assert mocked.routes == []
+
+
 def test_title_named_like_its_artist_does_not_win():
     """'intro': The xx's "Intro" (listened) over "Intro" by an artist called Intro."""
     named = _rec("00000000-0000-0000-0000-000000000001", "Intro", "Intro", 3)

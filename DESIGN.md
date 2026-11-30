@@ -71,6 +71,8 @@ docs/research/     research notes (API shapes, fmbot/BrainzBot embed styles, Dis
 - UI text: facts only. No taglines, no narration, no filler emoji. Short footers.
 - Discord limits respected everywhere (embed 6000 chars, description 4096, field 1024, title 256, 25 fields).
 - Lookups are cached briefly (TTL) to stay polite with LB/MB rate limits; MB is limited to 1 req/s globally.
+- MB search can hang while lookups still answer: searches wait 6 s per attempt with one retry, and a command makes
+  no second search once one failed (error: "MusicBrainz search is not responding…"; autocomplete picks skip search).
 - LB tokens are stored Fernet-encrypted; never logged.
 
 ## Listen history sync

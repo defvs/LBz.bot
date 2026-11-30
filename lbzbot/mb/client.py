@@ -5,11 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from lbzbot.http import HttpClient
+from lbzbot.http import HttpClient, RateLimited, SearchUnavailable, ServiceUnavailable
 from lbzbot.lb.models import ArtistCredit
 
 MB_ROOT = "https://musicbrainz.org/ws/2"
 TTL_SEARCH = 600
+SEARCH_TIMEOUT = 6.0  # seconds per attempt
+SEARCH_RETRIES = 1
 TTL_LOOKUP = 6 * 3600
 
 
@@ -159,10 +161,19 @@ class MusicBrainzClient:
     async def _get(self, path: str, params: dict[str, Any], ttl: float) -> Any:
         return await self.http.get_json(self.root + path, params={**params, "fmt": "json"}, cache_ttl=ttl)
 
+    async def _search(self, path: str, params: dict[str, Any]) -> Any:
+        """MB search fails fast: SEARCH_TIMEOUT per attempt and one retry, then SearchUnavailable (search can
+        hang while lookups still answer)."""
+        try:
+            return await self.http.get_json(self.root + path, params={**params, "fmt": "json"}, cache_ttl=TTL_SEARCH,
+                                            timeout=SEARCH_TIMEOUT, retries=SEARCH_RETRIES)
+        except (ServiceUnavailable, RateLimited) as exc:
+            raise SearchUnavailable(exc.status, exc.message, exc.url) from exc
+
     # --- search: `query` is free text; pass `artist` to narrow release-group/recording searches ---
 
     async def search_artists(self, query: str, *, limit: int = 5) -> list[MBArtist]:
-        data = await self._get("/artist", {"query": query, "limit": limit}, TTL_SEARCH)
+        data = await self._search("/artist", {"query": query, "limit": limit})
         return [MBArtist.parse(a) for a in (data or {}).get("artists") or []]
 
     async def search_release_groups(self, query: str, *, artist: str | None = None,
@@ -170,7 +181,7 @@ class MusicBrainzClient:
         q = f'releasegroup:"{lucene_escape(query)}"'
         if artist:
             q += f' AND artist:"{lucene_escape(artist)}"'
-        data = await self._get("/release-group", {"query": q, "limit": limit}, TTL_SEARCH)
+        data = await self._search("/release-group", {"query": q, "limit": limit})
         return [MBReleaseGroup.parse(r) for r in (data or {}).get("release-groups") or []]
 
     async def search_recordings(self, query: str, *, artist: str | None = None,
@@ -178,7 +189,7 @@ class MusicBrainzClient:
         q = f'recording:"{lucene_escape(query)}"'
         if artist:
             q += f' AND artist:"{lucene_escape(artist)}"'
-        data = await self._get("/recording", {"query": q, "limit": limit}, TTL_SEARCH)
+        data = await self._search("/recording", {"query": q, "limit": limit})
         return [MBRecording.parse(r) for r in (data or {}).get("recordings") or []]
 
     async def search_raw(self, entity: str, query: str, *, limit: int = 25) -> list[Any]:
@@ -191,7 +202,7 @@ class MusicBrainzClient:
                                                "release-group": ("release-groups", MBReleaseGroup.parse),
                                                "recording": ("recordings", MBRecording.parse)}
         key, parse = parsers[entity]
-        data = await self._get(f"/{entity}", {"query": query, "limit": limit}, TTL_SEARCH)
+        data = await self._search(f"/{entity}", {"query": query, "limit": limit})
         items = [parse(x) for x in (data or {}).get(key) or [] if x.get("id")]
         return items, int((data or {}).get("count") or len(items))
 
