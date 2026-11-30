@@ -86,6 +86,12 @@ def plural(n: int, word: str, plural_word: str | None = None) -> str:
     return f"{n:,} {word if n == 1 else (plural_word or word + 's')}"
 
 
+def progress_bar(done: int, total: int, width: int = 20) -> str:
+    """`█████░░░░░` filled in proportion (in a code span so it keeps its width)."""
+    filled = 0 if total <= 0 else min(width, round(width * done / total))
+    return "`" + "█" * filled + "░" * (width - filled) + "`"
+
+
 def timestamp(dt: datetime | int, style: Literal["t", "T", "d", "D", "f", "F", "R"] = "R") -> str:
     """Discord timestamp markup (`<t:UNIX:R>` etc.)."""
     ts = int(dt.timestamp()) if isinstance(dt, datetime) else int(dt)

@@ -39,13 +39,17 @@ lbzbot/
   art.py           cover art resolution -> CoverArt(thumb_url, full_url)
   links.py         URL builders for LB / MB pages
   embeds.py        shared embed helpers: colour, author line, `artist_title()`, apply_cover(), truncation, error embeds
-  db.py            sqlite: users(discord_id PK, lb_username, token_enc, linked_at)
+  db.py            sqlite: users, meta, sync_state, listen_counts (below)
+  history.py       which artist / album / track keys one listen counts for; reading counts (own, server top)
+  sync.py          history sync: first import, /resync, catch-up on use; Pacer for LB requests
+  progress.py      import progress message (ephemeral, edited) and the before/after command hooks
+  guilds.py        server members by ID (query_members, REST fallback), cached; channel visibility filter
   accounts.py      resolve the target LB user of a command (see below)
   views.py         pagination view (buttons), shared by list commands
-  cogs/account.py  /login (modal asking for the LB token, validated via /1/validate-token), /logout
+  cogs/account.py  /login (modal asking for the LB token, validated via /1/validate-token), /logout, /resync
   cogs/nowplaying.py  /lb
   cogs/stats.py    /topartists /topalbums /toptracks (+ /recent)
-  cogs/search.py   /artist /album /track
+  cogs/search.py   /artist /album /track, /glartist /glalbum
 tests/
 docs/research/     research notes (API shapes, fmbot/BrainzBot embed styles, Discord specifics)
 ```
@@ -67,3 +71,33 @@ docs/research/     research notes (API shapes, fmbot/BrainzBot embed styles, Dis
 - Discord limits respected everywhere (embed 6000 chars, description 4096, field 1024, title 256, 25 fields).
 - Lookups are cached briefly (TTL) to stay polite with LB/MB rate limits; MB is limited to 1 req/s globally.
 - LB tokens are stored Fernet-encrypted; never logged.
+
+## Listen history sync
+
+LB has no per-user count for one item, and its all-time stats list only the top 1,000 items and are rebuilt
+about twice a month. So linked users get exact counts kept by the bot (counts only, never raw listens).
+
+- Tables: `sync_state(lb_user PK casefolded, lb_username, gen, listens, newest_ts, synced_at, job, job_gen,
+  job_total, job_done, job_cursor, job_newest, resync_at)` and `listen_counts(lb_user, gen, kind, key, listens,
+  own)`, PK (lb_user, gen, kind, key). kind: 0 artist, 1 album (release group), 2 track (recording). key:
+  `m:<mbid>` or `n:<norm(artist)>\x1f<norm(title)>` (`n:<norm(name)>` for artists). `own` = listens that are the
+  item itself (MBID keys; name keys of listens without an MBID of that kind).
+- Keys (history.py): MBIDs only from LB's `mbid_mapping` with artists (a mapping holding only the player's
+  recording MBID counts by name). A credit of several artists counts for each. An item counts its MBID's
+  listens plus the listens without an MBID under its name and under each credited artist alone; without a
+  listen of its MBID, all listens of its name (the name fallback of `Library.find`).
+- Import (/login, /resync, a linked user's first command): `/1/user/{u}/listens` backwards with `max_ts`,
+  1,000 per request, one at a time; each page commits its counts with the cursor (resumes after a restart),
+  then a forward pass for listens that arrived meanwhile. It writes generation `gen + 1` and swaps at the end,
+  so /resync keeps the old counts usable. /resync has a one-day cooldown.
+- Catch-up: when a linked user runs a command, listens after `newest_ts` (`min_ts`, paging forward from each
+  page's newest listen). Commands showing counts wait up to 1.5 s, then it goes on in the background. No timer.
+- Politeness: background requests go through `sync.Pacer`: one per second bot-wide, and none while LB's last
+  `X-RateLimit-Remaining` is below 15 (waits for the reset). At most 2 imports at once, one sync per user.
+  Failed pages are retried after 5, 15, 60, 120 and 300 s, then the import pauses until the user's next command.
+- /logout, or a re-link to another LB name: the old name's counts are deleted unless another Discord user
+  still links it.
+- Server top listeners (/artist, /album, /track in a server channel with the bot): linked users looked up by ID
+  (`guild.query_members(user_ids=...)`, which needs no members intent; REST `fetch_member` as fallback), kept
+  if they can view the channel, ranked by synced count. Elsewhere, and in /glartist and /glalbum, LB's own
+  top listeners (`top_listeners_field`).

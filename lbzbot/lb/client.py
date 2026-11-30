@@ -49,6 +49,7 @@ TOP_RECORDINGS_KEPT = 25
 RAW_CACHE_MAX_COUNT = 100  # larger stats pages are not kept in the HTTP cache
 
 STATS_MAX_COUNT = 1000  # LB returns at most this many stats items per call
+HISTORY_PAGE = 1000  # listens per page (LB's maximum)
 
 
 def _u(user: str) -> str:
@@ -93,8 +94,18 @@ class ListenBrainzClient:
         data = await self._get(f"/user/{_u(user)}/listens", params=params, ttl=TTL_LISTENS)
         return ListensPage.parse((data or {}).get("payload") or {})
 
-    async def listen_count(self, user: str) -> int:
-        data = await self._get(f"/user/{_u(user)}/listen-count", ttl=TTL_COUNT)
+    async def history_page(self, user: str, *, max_ts: int | None = None, min_ts: int | None = None,
+                           count: int = HISTORY_PAGE) -> list[dict[str, Any]]:
+        """One page of raw listens for the history sync (not cached: ~1 MB per 1,000 listens).
+        `max_ts`: the newest listens before it, newest first. `min_ts`: the OLDEST listens after it (still
+        listed newest first), so paging forward goes on from the page's newest listen."""
+        params = {"count": max(1, min(count, HISTORY_PAGE)), "max_ts": max_ts, "min_ts": min_ts}
+        data = await self._get(f"/user/{_u(user)}/listens", params=params)
+        listens = ((data or {}).get("payload") or {}).get("listens") or []
+        return [x for x in listens if isinstance(x, dict) and isinstance(x.get("listened_at"), int)]
+
+    async def listen_count(self, user: str, *, cached: bool = True) -> int:
+        data = await self._get(f"/user/{_u(user)}/listen-count", ttl=TTL_COUNT if cached else 0)
         return int(((data or {}).get("payload") or {}).get("count") or 0)
 
     async def validate_token(self, token: str) -> str | None:

@@ -1,4 +1,9 @@
-"""/track, /album, /artist: info cards for an item (searched, or the target user's current / last track)."""
+"""/track, /album, /artist: info cards for an item (searched, or the target user's current / last track).
+/glartist and /glalbum: the same cards with ListenBrainz's own top listeners wherever they run.
+
+A linked target's own listens come from their synced history (sync.py), else from their LB all-time stats.
+In a server channel where the bot is a member, the cards list the server's top listeners (linked members
+who can see the channel, by their synced listens) instead of ListenBrainz's."""
 
 from __future__ import annotations
 
@@ -6,6 +11,7 @@ import asyncio
 import logging
 import re
 import sys
+import time
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
@@ -16,10 +22,11 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from lbzbot import accounts, art, embeds, links, replies
+from lbzbot import accounts, art, embeds, guilds, history, links, replies
 from lbzbot.accounts import TokenSource
 from lbzbot.art import CoverArt
 from lbzbot.cogs.nowplaying import map_track
+from lbzbot.db import Database
 from lbzbot.errors import TokenRequired, UserError
 from lbzbot.http import _MISS, HttpError, NotFound, TTLCache
 from lbzbot.lb.models import (
@@ -32,7 +39,7 @@ from lbzbot.lb.models import (
     StatReleaseGroup,
     Track,
 )
-from lbzbot.library import Kind, Library, LibraryCache, norm, words
+from lbzbot.library import NOUNS, Kind, Library, LibraryCache, norm, words
 from lbzbot.mb.client import MBArtist, MBRecording, MBRelease, MBReleaseGroup, lucene_escape
 from lbzbot.services import Services
 from lbzbot.views import OwnerView
@@ -55,6 +62,7 @@ TAGS_N = 5
 CARD_TTL = 120.0
 SITEWIDE_TTL = 6 * 3600.0
 REF_PREFIX = "mbid:"  # autocomplete values that point at an exact item
+STALE_SYNC = 24 * 3600  # a synced count older than this shows its age
 
 NEEDS_LOGIN = {"track": "Global listens need /login", "album": "Album listeners need /login",
                "artist": "Popular tracks need /login"}
@@ -535,6 +543,14 @@ class UserCount:
         return cls(lib.user_name, entry.listen_count if entry else None, entry.rank if entry else None,
                    lib.total_count, len(lib.items), lib.complete, lib.as_of, lib.noun)
 
+    @classmethod
+    def synced(cls, c: history.SyncedCount, kind: Kind, *, now: float | None = None) -> UserCount:
+        """From the user's synced history: every item is counted; dated only when the sync is old."""
+        now = time.time() if now is None else now
+        stale = c.synced_at is not None and now - c.synced_at > STALE_SYNC
+        return cls(c.user_name, c.listens or None, c.rank, c.total, c.total, True,
+                   c.synced_at if stale else None, NOUNS[kind])
+
 
 @dataclass(frozen=True, slots=True)
 class TopTrack:
@@ -681,8 +697,9 @@ def genres(raw_tags: Any, limit: int = TAGS_N) -> tuple[str, ...]:
 class Cards:
     """Fetches card data. One instance per bot (shares the library and card caches)."""
 
-    def __init__(self, services: Services) -> None:
+    def __init__(self, services: Services, db: Database | None = None) -> None:
         self.services = services
+        self.db = db  # synced listen counts (None: stats only)
         self.libraries = LibraryCache(services.lb)
         self._cards = TTLCache(max_size=256)
         self._sitewide = TTLCache(max_size=4)
@@ -718,27 +735,44 @@ class Cards:
             log.debug("library %s/%s unavailable: %s", user, kind, exc)
             return None
 
+    async def synced(self, username: str | None) -> bool:
+        """The user has synced counts (a linked account whose import has finished)."""
+        if self.db is None or not username:
+            return False
+        st = await self.db.get_sync(username)
+        return st is not None and st.ready
+
     async def card(self, cand: Candidate, *, username: str | None, token: str | None) -> Card:
         cand = await resolve_recording(self.services, cand)
         if not cand.mbid:
             raise UserError(f"No MusicBrainz match for {embeds.sanitize(cand.label)}.")
-        key = f"{cand.kind}:{cand.mbid}:{(username or '').casefold()}:{bool(token)}"
+        synced = await self.synced(username)
+        key = f"{cand.kind}:{cand.mbid}:{(username or '').casefold()}:{bool(token)}:{synced}"
         hit = self._cards.get(key)
-        if hit is not _MISS:
-            return hit
-        fetch = {"track": self.track, "album": self.album, "artist": self.artist}[cand.kind]
-        card = await fetch(cand.mbid, username=username, token=token, cand=cand)
-        self._cards.set(key, card, CARD_TTL)
-        return card
+        if hit is _MISS:
+            fetch = {"track": self.track, "album": self.album, "artist": self.artist}[cand.kind]
+            # synced users' own count is read below, fresh each time: no stats list for it
+            hit = await fetch(cand.mbid, username=username, token=token, cand=cand, stats_count=not synced)
+            self._cards.set(key, hit, CARD_TTL)
+        return await self.with_synced_count(hit, username) if synced else hit
+
+    async def with_synced_count(self, card: Card, username: str | None) -> Card:
+        """The card with the user's listens from their synced history."""
+        if self.db is None or not username:
+            return card
+        kind: Kind = "recordings" if isinstance(card, TrackCard) else (
+            "release_groups" if isinstance(card, AlbumCard) else "artists")
+        found = await history.user_count(self.db, username, synced_item(card))
+        return card if found is None else replace(card, user=UserCount.synced(found, kind))
 
     # --- track ---
 
     async def track(self, mbid: str, *, username: str | None, token: str | None,
-                    cand: Candidate | None = None) -> TrackCard:
+                    cand: Candidate | None = None, stats_count: bool = True) -> TrackCard:
         lb = self.services.lb
         metas, lib, scores, (pops, needs_token) = await asyncio.gather(
             _quiet(lb.recording_metadata([mbid]), {}),
-            self.library(username, "recordings"),
+            self.library(username if stats_count else None, "recordings"),
             _quiet(lb.feedback_for_recordings(username, mbids=[mbid]), {}) if username else _none(),
             _gated(lb.recording_popularity([mbid], token=token), {}),
         )
@@ -819,7 +853,7 @@ class Cards:
         return (Popularity(mbid, listens, None) if listens else None), not token
 
     async def album(self, mbid: str, *, username: str | None, token: str | None,
-                    cand: Candidate | None = None) -> AlbumCard:
+                    cand: Candidate | None = None, stats_count: bool = True) -> AlbumCard:
         lb, mb = self.services.lb, self.services.mb
         mbrg: MBReleaseGroup | None = cand.mb if cand and isinstance(cand.mb, MBReleaseGroup) else None
         # MB's release list is only needed without a token: start it now (it waits for MB's 1 req/s slot)
@@ -829,7 +863,7 @@ class Cards:
             metas, listeners, lib, recs = await asyncio.gather(
                 _quiet(lb.release_group_metadata([mbid], recordings=True), {}),
                 _quiet(lb.release_group_listeners(mbid), None),
-                self.library(username, "release_groups"),
+                self.library(username if stats_count else None, "release_groups"),
                 self.library(username, "recordings"),
             )
             meta = metas.get(mbid)
@@ -897,13 +931,13 @@ class Cards:
     # --- artist ---
 
     async def artist(self, mbid: str, *, username: str | None, token: str | None,
-                     cand: Candidate | None = None) -> ArtistCard:
+                     cand: Candidate | None = None, stats_count: bool = True) -> ArtistCard:
         lb = self.services.lb
         metas, pops, listeners, lib, recs, image = await asyncio.gather(
             _quiet(lb.artist_metadata([mbid]), {}),
             _quiet(lb.artist_popularity([mbid], token=token), {}),
             _quiet(lb.artist_listeners(mbid), None),
-            self.library(username, "artists"),
+            self.library(username if stats_count else None, "artists"),
             self.library(username, "recordings"),
             _quiet(art.artist_image(self.services.http, mbid), None),
         )
@@ -1100,6 +1134,7 @@ TOP_LISTENERS = "Top listeners on ListenBrainz"
 
 
 def top_listeners_field(embed: discord.Embed, listeners: EntityListeners | None) -> None:
+    """ListenBrainz's own top listeners of an artist or album (all its users)."""
     if listeners is None:
         return
     items = [[f"{name} - *{embeds.plural(x.listen_count, 'listen')}*"
@@ -1108,6 +1143,42 @@ def top_listeners_field(embed: discord.Embed, listeners: EntityListeners | None)
     value = _fit_lines(items, embeds.FIELD_VALUE_MAX, numbered=True)
     if value:
         embed.add_field(name=TOP_LISTENERS, value=value, inline=False)
+
+
+@dataclass(frozen=True, slots=True)
+class ServerTop:
+    """A server's top listeners of the card's item (linked members who can see the channel)."""
+
+    server: str  # the server's name
+    rows: tuple[history.MemberCount, ...]
+
+
+def server_listener_line(m: history.MemberCount, now: float) -> list[str]:
+    """`[Display name](LB profile) - *12 listens*`, with the sync's age when it is over a day old."""
+    count = f" - *{embeds.plural(m.listens, 'listen')}*"
+    age = f"{embeds.SEP}{embeds.timestamp(m.synced_at)}" if m.synced_at and now - m.synced_at > STALE_SYNC else ""
+    return [embeds.link(m.display_name, links.lb_user(m.lb_username)) + count + age,
+            embeds.sanitize(m.display_name) + count + age]
+
+
+def server_listeners_field(embed: discord.Embed, top: ServerTop | None, *, now: float | None = None) -> None:
+    if top is None or not top.rows:
+        return
+    now = time.time() if now is None else now
+    value = _fit_lines([server_listener_line(m, now) for m in top.rows[:TOP_N]], embeds.FIELD_VALUE_MAX,
+                       numbered=True)
+    if value:
+        embed.add_field(name=embeds.truncate(f"Top listeners in {top.server}", embeds.FIELD_NAME_MAX), value=value,
+                        inline=False)
+
+
+def listeners_section(embed: discord.Embed, card: Card, server: ServerTop | None) -> None:
+    """The server's top listeners when the card is shown in a server with the bot (`server` given, even with
+    no rows), else ListenBrainz's (artists and albums only: LB has no listener list for a track)."""
+    if server is not None:
+        server_listeners_field(embed, server)
+    elif not isinstance(card, TrackCard):
+        top_listeners_field(embed, card.listeners)
 
 
 def _fit_lines(items: Sequence[Sequence[str]], limit: int, *, numbered: bool = False) -> str:
@@ -1143,7 +1214,8 @@ def _author(embed: discord.Embed, card: Card, avatar_url: str | None) -> None:
 FEEDBACK_LABEL = {Feedback.LOVE: "Loved", Feedback.HATE: "Hated"}
 
 
-def build_track_embed(card: TrackCard, *, avatar_url: str | None = None) -> discord.Embed:
+def build_track_embed(card: TrackCard, *, avatar_url: str | None = None,
+                      server: ServerTop | None = None) -> discord.Embed:
     head = [track_heading(card)]
     if card.album:
         head.append(track_album_line(card))
@@ -1157,12 +1229,14 @@ def build_track_embed(card: TrackCard, *, avatar_url: str | None = None) -> disc
     blocks = ["\n".join(head), "\n".join(stats), embeds.sanitize(embeds.SEP.join(card.tags))]
     embed = embeds.base(description="\n\n".join(b for b in blocks if b))
     _author(embed, card, avatar_url)
+    listeners_section(embed, card, server)
     embeds.apply_cover(embed, card.cover)
     _footer(embed, card, "track")
     return embeds.fit(embed)
 
 
-def build_album_embed(card: AlbumCard, *, avatar_url: str | None = None) -> discord.Embed:
+def build_album_embed(card: AlbumCard, *, avatar_url: str | None = None,
+                      server: ServerTop | None = None) -> discord.Embed:
     head = [album_heading(card)]
     tracks = embeds.plural(card.track_count, "track") if card.track_count else None
     facts = embeds.footer_text(" + ".join(card.types) or None,
@@ -1178,7 +1252,7 @@ def build_album_embed(card: AlbumCard, *, avatar_url: str | None = None) -> disc
     embed = embeds.base(description="\n\n".join(b for b in blocks if b))
     _author(embed, card, avatar_url)
     top_tracks_field(embed, card.top_tracks, card.top_tracks_global, card.user.user_name if card.user else None)
-    top_listeners_field(embed, card.listeners)
+    listeners_section(embed, card, server)
     embeds.apply_cover(embed, card.cover)
     _footer(embed, card, "album")
     return embeds.fit(embed)
@@ -1194,7 +1268,8 @@ def active_years(type_: str | None, begin: int | None, end: int | None) -> str |
     return f"Until {end}" if end else None
 
 
-def build_artist_embed(card: ArtistCard, *, avatar_url: str | None = None) -> discord.Embed:
+def build_artist_embed(card: ArtistCard, *, avatar_url: str | None = None,
+                       server: ServerTop | None = None) -> discord.Embed:
     facts = embeds.footer_text(card.type, card.area, active_years(card.type, card.begin_year, card.end_year),
                                card.disambiguation)
     stats = [line for line in (
@@ -1206,18 +1281,49 @@ def build_artist_embed(card: ArtistCard, *, avatar_url: str | None = None) -> di
                         description="\n\n".join(b for b in blocks if b) or None)
     _author(embed, card, avatar_url)
     top_tracks_field(embed, card.top_tracks, card.top_tracks_global, card.user.user_name if card.user else None)
-    top_listeners_field(embed, card.listeners)
+    listeners_section(embed, card, server)
     embeds.apply_cover(embed, card.image)
     _footer(embed, card, "artist")
     return embeds.fit(embed)
 
 
-def build_embed(card: Card, *, avatar_url: str | None = None) -> discord.Embed:
+def build_embed(card: Card, *, avatar_url: str | None = None, server: ServerTop | None = None) -> discord.Embed:
     if isinstance(card, TrackCard):
-        return build_track_embed(card, avatar_url=avatar_url)
+        return build_track_embed(card, avatar_url=avatar_url, server=server)
     if isinstance(card, AlbumCard):
-        return build_album_embed(card, avatar_url=avatar_url)
-    return build_artist_embed(card, avatar_url=avatar_url)
+        return build_album_embed(card, avatar_url=avatar_url, server=server)
+    return build_artist_embed(card, avatar_url=avatar_url, server=server)
+
+
+class ServerScope:
+    """The server a card is shown in: its linked members who can see the channel."""
+
+    def __init__(self, db: Database, server: str,
+                 members: Sequence[tuple[str, str]] | Awaitable[Sequence[tuple[str, str]]]) -> None:
+        self.db = db
+        self.server = server
+        self._members = members  # (display name, LB username), or still being looked up
+
+    async def members(self) -> list[tuple[str, str]]:
+        if not isinstance(self._members, Sequence):
+            self._members = list(await self._members)
+        return list(self._members)
+
+    async def top(self, card: Card) -> ServerTop:
+        rows = await history.top_listeners(self.db, await self.members(), synced_item(card), TOP_N)
+        return ServerTop(self.server, tuple(rows))
+
+
+def synced_item(card: Card) -> history.Item:
+    """What a card counts in the synced histories."""
+    if isinstance(card, ArtistCard):
+        return history.Item(history.ARTIST, card.mbid, None, card.name)
+    kind = history.TRACK if isinstance(card, TrackCard) else history.ALBUM
+    return history.Item(kind, card.mbid, card.artist, card.title, tuple(a.name for a in card.credits if a.name))
+
+
+async def _server_top(server: ServerScope | None, card: Card) -> ServerTop | None:
+    return await server.top(card) if server is not None else None
 
 
 def card_links(card: Card) -> list[tuple[str, str]]:
@@ -1244,9 +1350,10 @@ class CardView(OwnerView):
 
     def __init__(self, cards: Cards, card: Card, owner_id: int, *, candidates: Sequence[Candidate] = (),
                  username: str | None = None, token: TokenSource | None = None, avatar_url: str | None = None,
-                 timeout: float = 300.0) -> None:
+                 server: ServerScope | None = None, timeout: float = 300.0) -> None:
         super().__init__(owner_id, timeout=timeout)
         self.cards = cards
+        self.server = server
         self.candidates = list(candidates[:MENU_SIZE])
         self.username = username
         self._token = token  # the invoker's token, read at each pick (they may have logged out since)
@@ -1278,7 +1385,7 @@ class CardView(OwnerView):
         if self.menu is not None:
             self.menu.options = menu_options(self.candidates, index)
         self.show(card)
-        return build_embed(card, avatar_url=self.avatar_url)
+        return build_embed(card, avatar_url=self.avatar_url, server=await _server_top(self.server, card))
 
     async def _chosen(self, interaction: discord.Interaction) -> None:
         assert self.menu is not None
@@ -1301,9 +1408,10 @@ class Reply:
 
 async def render(cards: Cards, kind: CardKind, query: str | None, *, username: str | None,
                  invoker_token: str | None, owner_id: int = 0, avatar_url: str | None = None,
-                 token_source: TokenSource | None = None) -> Reply:
+                 token_source: TokenSource | None = None, server: ServerScope | None = None) -> Reply:
     """Build a /track, /album or /artist reply. `username` is the target (None: no user rows).
-    `token_source` gives the menu the invoker's token at pick time."""
+    `token_source` gives the menu the invoker's token at pick time. `server`: list that server's top
+    listeners (else ListenBrainz's)."""
     services = cards.services
     query = clean_query(query)
     candidates: list[Candidate]
@@ -1324,8 +1432,8 @@ async def render(cards: Cards, kind: CardKind, query: str | None, *, username: s
         candidates = found
     card = await cards.card(candidates[0], username=username, token=invoker_token)
     view = CardView(cards, card, owner_id, candidates=candidates, username=username, token=token_source,
-                    avatar_url=avatar_url)
-    return Reply(build_embed(card, avatar_url=avatar_url), view, card)
+                    avatar_url=avatar_url, server=server)
+    return Reply(build_embed(card, avatar_url=avatar_url, server=await _server_top(server, card)), view, card)
 
 
 # --- autocomplete ---------------------------------------------------------------------------------
@@ -1363,27 +1471,50 @@ class SearchCog(commands.Cog):
         self.bot = bot
         self._cards: Cards | None = None
         self._warming: dict[str, asyncio.Task[Any]] = {}
+        self.members = guilds.MemberDirectory()
 
     @property
     def cards(self) -> Cards:
         if self._cards is None:  # created on first use (the cog also loads into bare bots for /help)
-            self._cards = Cards(self.bot.services)
+            self._cards = Cards(self.bot.services, getattr(self.bot, "db", None))
         return self._cards
 
+    async def server_scope(self, interaction: discord.Interaction) -> ServerScope | None:
+        """The server's linked members who can see the channel; None outside servers with the bot."""
+        where = guilds.bot_guild(interaction)
+        if where is None:
+            return None
+        guild, channel = where
+
+        async def members() -> list[tuple[str, str]]:
+            try:
+                return await guilds.channel_members(self.members, guild, channel,
+                                                    await self.bot.db.linked_accounts())
+            except Exception:  # noqa: BLE001 - the card still shows without the list
+                log.warning("server member lookup failed in guild %s", guild.id, exc_info=True)
+                return []
+
+        # looked up while the card loads
+        return ServerScope(self.bot.db, guild.name, asyncio.ensure_future(members()))
+
     async def _run(self, interaction: discord.Interaction, kind: CardKind, query: str | None,
-                   user: discord.User | None, username: str | None) -> None:
+                   user: discord.User | None, username: str | None, *, lb_listeners: bool = False) -> None:
+        """`lb_listeners`: ListenBrainz's top listeners even in a server (/glartist, /glalbum)."""
         await interaction.response.defer(thinking=True)
         try:
             target = await accounts.resolve_target(self.bot.db, interaction.user, user, username)
             target_name, token, avatar = target.username, target.invoker_token, target.avatar_url
             source = accounts.token_source(self.bot.db, target.invoker_link)
+            if target.link is not None:  # a linked target: their listens since the last sync first (briefly)
+                await self.bot.sync.fresh(target.username)
         except UserError:
             if clean_query(query) and user is None and not username:
                 target_name, token, avatar, source = None, None, None, None  # unlinked invoker: no user rows
             else:
                 raise
+        server = None if lb_listeners else await self.server_scope(interaction)
         reply = await render(self.cards, kind, query, username=target_name, invoker_token=token,
-                             owner_id=interaction.user.id, avatar_url=avatar, token_source=source)
+                             owner_id=interaction.user.id, avatar_url=avatar, token_source=source, server=server)
         await replies.send(interaction, embed=reply.embed, view=reply.view)
         reply.view.interaction = interaction
         if not reply.view.interactive:
@@ -1441,6 +1572,28 @@ class SearchCog(commands.Cog):
     @artist.autocomplete("query")
     async def _artist_ac(self, interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
         return await self._complete(interaction, current, "artists")
+
+    @app_commands.command(name="glartist", description="Show an artist with its top listeners on ListenBrainz")
+    @app_commands.describe(query="Artist name (empty: what the user is playing now)",
+                           user="Discord user with a linked account", username="ListenBrainz username")
+    async def glartist(self, interaction: discord.Interaction, query: str | None = None,
+                       user: discord.User | None = None, username: str | None = None) -> None:
+        await self._run(interaction, "artist", query, user, username, lb_listeners=True)
+
+    @glartist.autocomplete("query")
+    async def _glartist_ac(self, interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
+        return await self._complete(interaction, current, "artists")
+
+    @app_commands.command(name="glalbum", description="Show an album with its top listeners on ListenBrainz")
+    @app_commands.describe(query="Artist - Album (empty: what the user is playing now)",
+                           user="Discord user with a linked account", username="ListenBrainz username")
+    async def glalbum(self, interaction: discord.Interaction, query: str | None = None,
+                      user: discord.User | None = None, username: str | None = None) -> None:
+        await self._run(interaction, "album", query, user, username, lb_listeners=True)
+
+    @glalbum.autocomplete("query")
+    async def _glalbum_ac(self, interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
+        return await self._complete(interaction, current, "release_groups")
 
 
 async def setup(bot: LBzBot) -> None:

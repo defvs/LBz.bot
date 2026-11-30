@@ -10,9 +10,11 @@ artist, album or track. Add it to a server, or to your account to use it anywher
 | `/lb` | The track you are playing now, or your last listen |
 | `/recent` | Your recent listens |
 | `/topartists` `/topalbums` `/toptracks` | Your top artists, albums and tracks for a time range |
-| `/artist` `/album` `/track` | An artist, album or track |
+| `/artist` `/album` `/track` | An artist, album or track, with its top listeners in the server |
+| `/glartist` `/glalbum` | An artist or album, with its top listeners on ListenBrainz |
 | `/login` | Connect your ListenBrainz account |
-| `/logout` | Disconnect it and delete the stored token |
+| `/logout` | Disconnect it and delete the stored token and listen counts |
+| `/resync` | Count your listens again from your full history (once a day) |
 | `/help` | The command list |
 
 Most commands take `user` (another Discord user who has connected) or `username` (any ListenBrainz username).
@@ -22,7 +24,9 @@ Most commands take `user` (another Discord user who has connected) or `username`
 1. Copy your user token from [listenbrainz.org/settings](https://listenbrainz.org/settings/).
 2. Run `/login` and paste it.
 
-Commands then show your own listens. With a token, `/lb` also links tracks your player sends without
+Commands then show your own listens. The bot imports your listen history once to count your listens of every
+artist, album and track, and updates the counts when you use a command. In a server with the bot, `/artist`,
+`/album` and `/track` list the connected members who listened most. With a token, `/lb` also links tracks your player sends without
 MusicBrainz IDs and shows their cover art, and you can love or hate the track from the buttons.
 
 ## Run with Docker

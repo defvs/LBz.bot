@@ -1,4 +1,4 @@
-"""/login and /logout."""
+"""/login, /logout and /resync."""
 
 from __future__ import annotations
 
@@ -10,7 +10,8 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from lbzbot import embeds, links
+from lbzbot import embeds, links, progress
+from lbzbot.errors import UserError
 from lbzbot.http import HttpError
 
 if TYPE_CHECKING:
@@ -51,11 +52,17 @@ class TokenModal(discord.ui.Modal, title="Connect ListenBrainz"):
         if not username:
             await interaction.followup.send(embed=embeds.error(INVALID_TOKEN), ephemeral=True)
             return
+        previous = await self.bot.db.get_user(interaction.user.id)
         await self.bot.db.set_user(interaction.user.id, username, value)
         log.info("discord user %s linked LB user %s", interaction.user.id, username)
-        await interaction.followup.send(
-            embed=embeds.success(f"Connected as {embeds.link(username, links.lb_user(username))}."), ephemeral=True
-        )
+        if previous is not None and previous.lb_username.casefold() != username.casefold():
+            await forget_unlinked(self.bot, previous.lb_username)
+        header = f"Connected as {embeds.link(username, links.lb_user(username))}."
+        job = await self.bot.sync.ensure_import(username)
+        if job is None:
+            await interaction.followup.send(embed=embeds.success(header), ephemeral=True)
+        else:
+            await progress.send_progress(self.bot.sync, job, interaction, header=header)
 
     async def on_error(self, interaction: discord.Interaction, error: Exception) -> None:
         # never pass the exception text through: it could contain the submitted token
@@ -70,6 +77,13 @@ class TokenModal(discord.ui.Modal, title="Connect ListenBrainz"):
             pass
 
 
+async def forget_unlinked(bot: LBzBot, lb_username: str) -> bool:
+    """Delete the synced counts of an LB account no Discord user links any more."""
+    if await bot.db.is_linked(lb_username):
+        return False
+    return await bot.sync.forget(lb_username)
+
+
 class Account(commands.Cog):
     def __init__(self, bot: LBzBot) -> None:
         self.bot = bot
@@ -80,12 +94,24 @@ class Account(commands.Cog):
 
     @app_commands.command(name="logout", description="Disconnect your ListenBrainz account and delete the stored token")
     async def logout(self, interaction: discord.Interaction) -> None:
+        await interaction.response.defer(ephemeral=True, thinking=True)
         removed = await self.bot.db.delete_user(interaction.user.id)
         if removed is None:
             embed = embeds.error("No ListenBrainz account is linked.")
         else:
-            embed = embeds.success(f"Disconnected {embeds.sanitize(removed.lb_username)}. The stored token was deleted.")
-        await interaction.response.send_message(embed=embed, ephemeral=True)
+            counts = await forget_unlinked(self.bot, removed.lb_username)
+            deleted = "The stored token and listen counts were deleted." if counts else "The stored token was deleted."
+            embed = embeds.success(f"Disconnected {embeds.sanitize(removed.lb_username)}. {deleted}")
+        await interaction.followup.send(embed=embed, ephemeral=True)
+
+    @app_commands.command(name="resync", description="Count your listens again from your full ListenBrainz history")
+    async def resync(self, interaction: discord.Interaction) -> None:
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        link = await self.bot.db.get_user(interaction.user.id)
+        if link is None:
+            raise UserError("No ListenBrainz account is linked. Use /login.")
+        job = await self.bot.sync.resync(link.lb_username)
+        await progress.send_progress(self.bot.sync, job, interaction)
 
 
 async def setup(bot: LBzBot) -> None:

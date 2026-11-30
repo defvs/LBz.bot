@@ -22,8 +22,8 @@ if TYPE_CHECKING:
 log = logging.getLogger(__name__)
 
 # Commands listed first, in this order; anything else follows alphabetically.
-ORDER = ("lb", "recent", "topartists", "topalbums", "toptracks", "artist", "album", "track", "login", "logout",
-         "help")
+ORDER = ("lb", "recent", "topartists", "topalbums", "toptracks", "artist", "album", "track", "glartist", "glalbum",
+         "login", "logout", "resync", "help")
 
 
 @dataclass(frozen=True, slots=True)

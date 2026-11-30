@@ -70,6 +70,8 @@ class _HostLimiter:
     policy: HostPolicy = field(default_factory=HostPolicy)
     next_at: float = 0.0
     blocked_until: float = 0.0
+    remaining: float | None = None  # X-RateLimit-Remaining of the last response
+    reset_at: float = 0.0  # monotonic time that window resets (X-RateLimit-Reset-In)
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     _sent: deque[float] = field(default_factory=deque)
     _sem: asyncio.Semaphore | None = None
@@ -105,8 +107,16 @@ class _HostLimiter:
         """Honour ListenBrainz-style X-RateLimit-Remaining / X-RateLimit-Reset-In headers."""
         remaining = _float(headers.get("X-RateLimit-Remaining"))
         reset_in = _float(headers.get("X-RateLimit-Reset-In"))
-        if remaining is not None and reset_in is not None and remaining <= 1:
-            self.block_for(reset_in + 0.1)
+        if remaining is not None and reset_in is not None:
+            self.remaining, self.reset_at = remaining, time.monotonic() + reset_in
+            if remaining <= 1:
+                self.block_for(reset_in + 0.1)
+
+    def window_left(self) -> tuple[float | None, float]:
+        """(requests left in the server's current window, seconds until it resets), from the last response;
+        (None, 0) when unknown or the window has passed."""
+        wait = self.reset_at - time.monotonic()
+        return (self.remaining, wait) if self.remaining is not None and wait > 0 else (None, 0.0)
 
 
 def _float(value: Any) -> float | None:

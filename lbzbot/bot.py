@@ -14,17 +14,28 @@ from discord import app_commands
 from discord.ext import commands
 
 import lbzbot.cogs
-from lbzbot import embeds, replies
+from lbzbot import embeds, progress, replies
 from lbzbot.config import Config
 from lbzbot.db import Database
 from lbzbot.errors import UserError
 from lbzbot.http import HttpError
 from lbzbot.services import Services
+from lbzbot.sync import SyncManager
 
 log = logging.getLogger(__name__)
 
 
 class LBzTree(app_commands.CommandTree):
+    async def interaction_check(self, interaction: discord.Interaction, /) -> bool:
+        """Every command first starts the invoker's history sync (progress.on_command); never blocks it."""
+        client = self.client
+        if isinstance(client, LBzBot):
+            try:
+                await progress.on_command(client, interaction)
+            except Exception:  # noqa: BLE001 - a sync problem must not stop the command
+                log.warning("sync hook failed", exc_info=True)
+        return True
+
     async def on_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError) -> None:
         err: BaseException = getattr(error, "original", error)
         if isinstance(err, discord.NotFound) and err.code == 10062:
@@ -46,6 +57,8 @@ class LBzTree(app_commands.CommandTree):
             await replies.send_error(interaction, embed)
         except discord.HTTPException:
             log.debug("could not send the error embed", exc_info=True)
+        if isinstance(self.client, LBzBot):
+            await progress.after_command(self.client, interaction)
 
 
 def _command_name(interaction: discord.Interaction) -> str:
@@ -107,6 +120,7 @@ class LBzBot(commands.Bot):
         self.config = config
         self.services = Services.create(contact=config.contact, force_ipv4=config.force_ipv4)
         self.db = Database(config.db_path, config.secret_key)
+        self.sync = SyncManager(self.db, self.services.lb)
 
     @property
     def lb(self):  # noqa: ANN201 - convenience accessors for cogs
@@ -122,6 +136,7 @@ class LBzBot(commands.Bot):
 
     async def setup_hook(self) -> None:
         await self.db.connect()
+        await self.sync.resume()
         for module in cog_modules():
             await self.load_extension(module)
             log.info("loaded %s", module)
@@ -167,8 +182,12 @@ class LBzBot(commands.Bot):
     async def on_ready(self) -> None:
         log.info("ready as %s (%s)", self.user, self.user.id if self.user else "?")
 
+    async def on_app_command_completion(self, interaction: discord.Interaction, command: Any) -> None:
+        await progress.after_command(self, interaction)
+
     async def close(self) -> None:
         await super().close()
+        await self.sync.close()
         await self.services.close()
         await self.db.close()
 
