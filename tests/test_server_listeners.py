@@ -243,3 +243,199 @@ async def test_report_last_edit_before_the_window_closes() -> None:
 
     await progress.report(job, edit, until=time.monotonic() + 0.03, interval=0.01)
     assert edits[-1] == "Listen import still running: 3 / 10" and job.running
+
+
+# --- servers without the bot: the linked users seen there (guilds.GuildVisits) ---
+
+DAY = 86400
+T0 = 1_800_000_000
+
+
+async def _imported(db, lb: str, listens: int = 1) -> None:
+    st = await db.start_job(lb, "import", listens)
+    listen = {"listened_at": 1, "track_metadata": {"artist_name": "Rob Band", "track_name": "Song",
+                                                   "release_name": "Album"}}
+    await db.add_job_page(lb, st.job_gen, history.aggregate([listen] * listens), listens, cursor=0, newest=1)
+    await db.finish_job(lb)
+
+
+async def _visit_rows(db) -> list[tuple]:
+    async with db.conn.execute("SELECT guild_id, discord_id, seen_at, name FROM guild_visits "
+                               "ORDER BY guild_id, discord_id") as cur:
+        return list(await cur.fetchall())
+
+
+async def test_visits_are_debounced_per_server_and_user(db) -> None:
+    visits = guilds.GuildVisits(db)
+    await visits.seen(5, 1, "Ann", now=T0)
+    assert visits.seen(5, 1, "Ann", now=T0 + 600) is None  # within the hour: no write
+    await visits.seen(6, 1, "Ann", now=T0 + 600)  # another server
+    assert await _visit_rows(db) == [(5, 1, T0, "Ann"), (6, 1, T0 + 600, "Ann")]
+    await visits.seen(5, 1, "Annie", now=T0 + 700)  # new display name: written now
+    await visits.seen(5, 1, "Annie", now=T0 + 700 + 3600)  # an hour later
+    assert (await _visit_rows(db))[0] == (5, 1, T0 + 4300, "Annie")
+
+
+async def test_visit_write_failure_never_raises(db) -> None:
+    visits = guilds.GuildVisits(db)
+    await db.close()
+    task = visits.seen(5, 1, "Ann", now=T0)
+    await task  # logged, not raised
+    assert task.exception() is None and (5, 1) not in visits._written  # retried on the next command
+
+
+async def test_visitors_within_90_days_and_old_visits_pruned(db) -> None:
+    for uid in (1, 2, 3):
+        await db.set_user(uid, f"u{uid}", None)
+    visits = guilds.GuildVisits(db)
+    await visits.seen(5, 1, "Old", now=T0 - 91 * DAY)
+    await visits.seen(5, 2, "Recent", now=T0 - 89 * DAY)
+    await visits.seen(7, 3, "Elsewhere", now=T0)
+    await visits.seen(5, 4, "Unlinked", now=T0)
+    assert await visits.visitors(5, now=T0) == [(2, "Recent", "u2")]  # this server, linked, last 90 days
+    visits._pruned_at = None
+    await visits.seen(5, 3, "Cat", now=T0)  # a write prunes (at most once a day)
+    assert [r[1] for r in await _visit_rows(db) if r[0] == 5] == [2, 3, 4]
+
+
+class _Sync:
+    def __init__(self) -> None:
+        self.used: list[str] = []
+        self.forgotten: list[str] = []
+
+    async def on_use(self, name):
+        self.used.append(name)
+
+    async def forget(self, name):
+        self.forgotten.append(name)
+        return True
+
+    async def ensure_import(self, name):
+        return None
+
+
+def _command(user, guild_id, name="artist"):
+    return SimpleNamespace(type=discord.InteractionType.application_command, data={"name": name}, user=user,
+                           guild_id=guild_id, extras={})
+
+
+async def test_command_hook_records_linked_users_in_servers(db) -> None:
+    from tests.conftest import fake_user
+    await db.set_user(1, "ann_lb", None)
+    bot = SimpleNamespace(db=db, sync=_Sync(), visits=guilds.GuildVisits(db))
+    await progress.on_command(bot, _command(fake_user(1, "Ann"), 5))
+    await progress.on_command(bot, _command(fake_user(1, "Ann"), None))  # DM: no server
+    await progress.on_command(bot, _command(fake_user(2, "Bob"), 5))  # not linked
+    await progress.on_command(bot, _command(fake_user(1, "Ann"), 6, name="resync"))  # every command counts
+    await bot.visits.settle()
+    assert [(g, d, n) for g, d, _t, n in await _visit_rows(db)] == [(5, 1, "Ann"), (6, 1, "Ann")]
+    assert bot.sync.used == ["ann_lb", "ann_lb"]  # /resync starts its own sync
+
+
+def _no_bot_interaction(user, guild_name):
+    return SimpleNamespace(guild_id=5, channel_id=7, channel=None, user=user,
+                           client=SimpleNamespace(get_guild=lambda gid: None),
+                           guild=SimpleNamespace(id=5, name=guild_name))
+
+
+async def test_server_without_the_bot_lists_users_seen_there(db) -> None:
+    from tests.conftest import fake_user
+    for uid, lb in ((1, "ann_lb"), (2, "bob_lb"), (3, "cat_lb"), (4, "dan_lb"), (5, "eve_lb")):
+        await db.set_user(uid, lb, None)
+    for lb, n in (("ann_lb", 1), ("bob_lb", 3), ("cat_lb", 2), ("dan_lb", 9)):
+        await _imported(db, lb, n)
+    visits = guilds.GuildVisits(db)
+    now = time.time()
+    await visits.seen(5, 2, "Bob", now=now - DAY)
+    await visits.seen(5, 3, "Cat", now=now - 91 * DAY)  # too old
+    await visits.seen(9, 4, "Dan", now=now)  # another server
+    await visits.seen(5, 5, "Eve", now=now)  # no import yet
+    cog = search.SearchCog(SimpleNamespace(db=db, visits=visits))
+    # the invoker's visit is not in the database yet: they are listed anyway
+    scope = await cog.server_scope(_no_bot_interaction(fake_user(1, "Ann"), ""))
+    assert scope.server is None
+    top = await scope.top(_album())
+    assert [(m.display_name, m.listens) for m in top.rows] == [("Bob", 3), ("Ann", 1)]
+    embed = discord.Embed()
+    search.listeners_section(embed, _album(), top)
+    assert [f.name for f in embed.fields] == ["Top listeners in this server"]
+    named = await cog.server_scope(_no_bot_interaction(fake_user(1, "Ann"), "Cool server"))
+    assert named.server == "Cool server"
+    assert (await named.top(_album())).rows == top.rows
+
+
+async def test_server_with_the_bot_and_dms_do_not_use_visits(db) -> None:
+    guild = FakeGuild({})
+    guild.get_channel_or_thread = lambda cid: None
+    client = SimpleNamespace(get_guild=lambda gid: guild if gid == 99 else None)
+    inter = SimpleNamespace(guild_id=99, channel_id=7, channel=None, client=client)
+    assert guilds.visitor_guild(inter) is None  # the bot is a member: members and channel as before
+    assert guilds.visitor_guild(SimpleNamespace(guild_id=None, client=client)) is None
+    assert guilds.visitor_guild(SimpleNamespace(guild_id=5, client=client)) == 5
+    cog = search.SearchCog(SimpleNamespace(db=db, visits=guilds.GuildVisits(db)))
+    assert await cog.server_scope(SimpleNamespace(guild_id=None, channel_id=7, channel=None, client=client)) is None
+
+
+def test_section_title_without_a_server_name() -> None:
+    top = ServerTop(None, (MemberCount("Ann", "ann_lb", 2, int(time.time())),))
+    embed = discord.Embed()
+    search.server_listeners_field(embed, top)
+    assert embed.fields[0].name == "Top listeners in this server"
+    assert guilds.guild_name(SimpleNamespace(guild=None)) is None
+    assert guilds.guild_name(SimpleNamespace(guild=SimpleNamespace(name=" "))) is None
+    assert guilds.guild_name(SimpleNamespace(guild=SimpleNamespace(name="Cool"))) == "Cool"
+
+
+class _Response:
+    def __init__(self) -> None:
+        self.sent: list = []
+
+    async def defer(self, **kw):
+        pass
+
+
+def _account_interaction(user):
+    sent: list = []
+
+    async def send(**kw):
+        sent.append(kw)
+
+    return SimpleNamespace(user=user, response=_Response(), followup=SimpleNamespace(send=send), sent=sent)
+
+
+async def test_logout_and_relink_delete_visits(db) -> None:
+    from lbzbot.cogs import account
+    from tests.conftest import fake_user
+    visits = guilds.GuildVisits(db)
+    bot = SimpleNamespace(db=db, sync=_Sync(), visits=visits,
+                          lb=SimpleNamespace(validate_token=None))
+    await db.set_user(1, "ann_lb", None)
+    await db.set_user(2, "bob_lb", None)
+    for g in (5, 6):
+        await visits.seen(g, 1, "Ann", now=T0)
+        await visits.seen(g, 2, "Bob", now=T0)
+    await visits.settle()
+
+    # re-link to the same LB name keeps the visits; to another name deletes them
+    async def validate(token):
+        return names.pop(0)
+
+    names = ["ANN_LB", "ann_new"]
+    bot.lb.validate_token = validate
+    for _ in range(2):
+        modal = account.TokenModal(bot)
+        modal.token.component._value = "0123abcd-0123-0123-0123-0123456789ab"
+        await modal.on_submit(_account_interaction(fake_user(1, "Ann")))
+        if names:
+            assert len([r for r in await _visit_rows(db) if r[1] == 1]) == 2
+    assert [r[1] for r in await _visit_rows(db)] == [2, 2]
+    assert visits.seen(5, 1, "Ann", now=T0 + 60) is not None  # the debounce was reset too
+    await visits.settle()
+
+    # /logout: Bob's visits go, and a write still in flight does not bring them back
+    visits.seen(7, 2, "Bob", now=T0 + 60)
+    cog = account.Account(bot)
+    inter = _account_interaction(fake_user(2, "Bob"))
+    await account.Account.logout.callback(cog, inter)
+    assert [r[1] for r in await _visit_rows(db)] == [1]
+    assert "Disconnected" in inter.sent[0]["embed"].description

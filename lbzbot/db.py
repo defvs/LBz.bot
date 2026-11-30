@@ -1,5 +1,6 @@
-"""SQLite storage: linked accounts (LB tokens Fernet-encrypted at rest), a small key/value table, and each
-linked LB user's listen counts built from their own listen history (see sync.py)."""
+"""SQLite storage: linked accounts (LB tokens Fernet-encrypted at rest), a small key/value table, each
+linked LB user's listen counts built from their own listen history (see sync.py), and the servers where
+linked users ran commands (see guilds.GuildVisits)."""
 
 from __future__ import annotations
 
@@ -58,6 +59,17 @@ CREATE TABLE IF NOT EXISTS listen_counts (
     PRIMARY KEY (lb_user, gen, kind, key)
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS listen_counts_own ON listen_counts (lb_user, gen, kind, own);
+-- The last time a linked Discord user ran a command in a server, with their display name there. Only read
+-- for that same server (its top listeners when the bot is not a member); deleted on /logout and re-link.
+CREATE TABLE IF NOT EXISTS guild_visits (
+    guild_id   INTEGER NOT NULL,
+    discord_id INTEGER NOT NULL,
+    seen_at    INTEGER NOT NULL,
+    name       TEXT NOT NULL,
+    PRIMARY KEY (guild_id, discord_id)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS guild_visits_user ON guild_visits (discord_id);
+CREATE INDEX IF NOT EXISTS guild_visits_seen ON guild_visits (seen_at);
 """
 
 # sync_state columns, in SyncState field order
@@ -200,6 +212,7 @@ class Database:
         if user is not None:
             async with self.transaction() as conn:
                 await conn.execute("DELETE FROM users WHERE discord_id = ?", (discord_id,))
+                await conn.execute("DELETE FROM guild_visits WHERE discord_id = ?", (discord_id,))
         return user
 
     async def linked_accounts(self) -> list[tuple[int, str]]:
@@ -223,6 +236,35 @@ class Database:
                 "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
                 (key, value),
             )
+
+    # --- servers where linked users ran commands ---------------------------------------------------
+
+    async def record_visit(self, guild_id: int, discord_id: int, name: str, at: int) -> None:
+        async with self.transaction() as conn:
+            await conn.execute(
+                "INSERT INTO guild_visits (guild_id, discord_id, seen_at, name) VALUES (?, ?, ?, ?) "
+                "ON CONFLICT(guild_id, discord_id) DO UPDATE SET seen_at = MAX(seen_at, excluded.seen_at), "
+                "name = excluded.name", (guild_id, discord_id, at, name))
+
+    async def guild_visitors(self, guild_id: int, since: int) -> list[tuple[int, str, str]]:
+        """(discord_id, display name, LB username) of the linked users seen in this server at or after
+        `since`, most recent first."""
+        async with self.conn.execute(
+            "SELECT v.discord_id, v.name, u.lb_username FROM guild_visits v "
+            "JOIN users u ON u.discord_id = v.discord_id WHERE v.guild_id = ? AND v.seen_at >= ? "
+            "ORDER BY v.seen_at DESC", (guild_id, since)) as cur:
+            return [(int(d), n, lb) for d, n, lb in await cur.fetchall()]
+
+    async def delete_visits(self, discord_id: int) -> int:
+        async with self.transaction() as conn:
+            cur = await conn.execute("DELETE FROM guild_visits WHERE discord_id = ?", (discord_id,))
+            return cur.rowcount
+
+    async def prune_visits(self, before: int) -> int:
+        """Delete visits older than `before`."""
+        async with self.transaction() as conn:
+            cur = await conn.execute("DELETE FROM guild_visits WHERE seen_at < ?", (before,))
+            return cur.rowcount
 
     # --- synced listen counts ------------------------------------------------------------------
 

@@ -39,11 +39,12 @@ lbzbot/
   art.py           cover art resolution -> CoverArt(thumb_url, full_url)
   links.py         URL builders for LB / MB pages
   embeds.py        shared embed helpers: colour, author line, `artist_title()`, apply_cover(), truncation, error embeds
-  db.py            sqlite: users, meta, sync_state, listen_counts (below)
+  db.py            sqlite: users, meta, sync_state, listen_counts, guild_visits (below)
   history.py       which artist / album / track keys one listen counts for; reading counts (own, server top)
   sync.py          history sync: first import, /resync, catch-up on use; Pacer for LB requests
   progress.py      import progress message (ephemeral, edited) and the before/after command hooks
-  guilds.py        server members by ID (query_members, REST fallback), cached; channel visibility filter
+  guilds.py        server members by ID (query_members, REST fallback), cached; channel visibility filter;
+                   GuildVisits: servers where linked users ran commands (for servers without the bot)
   accounts.py      resolve the target LB user of a command (see below)
   views.py         pagination view (buttons), shared by list commands
   cogs/account.py  /login (modal asking for the LB token, validated via /1/validate-token), /logout, /resync
@@ -97,7 +98,17 @@ about twice a month. So linked users get exact counts kept by the bot (counts on
   Failed pages are retried after 5, 15, 60, 120 and 300 s, then the import pauses until the user's next command.
 - /logout, or a re-link to another LB name: the old name's counts are deleted unless another Discord user
   still links it.
-- Server top listeners (/artist, /album, /track in a server channel with the bot): linked users looked up by ID
-  (`guild.query_members(user_ids=...)`, which needs no members intent; REST `fetch_member` as fallback), kept
-  if they can view the channel, ranked by synced count. Elsewhere, and in /glartist and /glalbum, LB's own
-  top listeners (`top_listeners_field`).
+- Server top listeners (/artist, /album, /track in a server), ranked by synced count (users without a finished
+  import are left out):
+  - With the bot in the server: linked users looked up by ID (`guild.query_members(user_ids=...)`, which needs
+    no members intent; REST `fetch_member` as fallback), kept if they can view the channel.
+  - Without the bot (user install; Discord gives no member list): the linked users who ran a command in that
+    server in the last 90 days, the invoker always included. Table `guild_visits(guild_id, discord_id,
+    seen_at, name)`, PK (guild_id, discord_id); `name` is their display name there. The pre-command hook
+    records every linked user's command in a server (with or without the bot) in the background, at most
+    once an hour per (server, user) unless the name changed; a failed write is logged, never fails the
+    command. A visit is only read for its own server. /logout and a re-link to another LB name delete the
+    user's visits; visits older than 90 days are pruned (on a write, at most once a day). The section is
+    titled with the server's name, or "Top listeners in this server" when the partial server Discord sends
+    to a user install has none.
+  - In DMs and group DMs, and in /glartist and /glalbum: LB's own top listeners (`top_listeners_field`).

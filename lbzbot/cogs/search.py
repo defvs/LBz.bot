@@ -1147,9 +1147,10 @@ def top_listeners_field(embed: discord.Embed, listeners: EntityListeners | None)
 
 @dataclass(frozen=True, slots=True)
 class ServerTop:
-    """A server's top listeners of the card's item (linked members who can see the channel)."""
+    """A server's top listeners of the card's item (with the bot: linked members who can see the channel;
+    without it: linked users who ran a command there recently)."""
 
-    server: str  # the server's name
+    server: str | None  # the server's name (None: unknown)
     rows: tuple[history.MemberCount, ...]
 
 
@@ -1161,6 +1162,10 @@ def server_listener_line(m: history.MemberCount, now: float) -> list[str]:
             embeds.sanitize(m.display_name) + count + age]
 
 
+def server_listeners_title(server: str | None) -> str:
+    return f"Top listeners in {server}" if server else "Top listeners in this server"
+
+
 def server_listeners_field(embed: discord.Embed, top: ServerTop | None, *, now: float | None = None) -> None:
     if top is None or not top.rows:
         return
@@ -1168,13 +1173,13 @@ def server_listeners_field(embed: discord.Embed, top: ServerTop | None, *, now: 
     value = _fit_lines([server_listener_line(m, now) for m in top.rows[:TOP_N]], embeds.FIELD_VALUE_MAX,
                        numbered=True)
     if value:
-        embed.add_field(name=embeds.truncate(f"Top listeners in {top.server}", embeds.FIELD_NAME_MAX), value=value,
+        embed.add_field(name=embeds.truncate(server_listeners_title(top.server), embeds.FIELD_NAME_MAX), value=value,
                         inline=False)
 
 
 def listeners_section(embed: discord.Embed, card: Card, server: ServerTop | None) -> None:
-    """The server's top listeners when the card is shown in a server with the bot (`server` given, even with
-    no rows), else ListenBrainz's (artists and albums only: LB has no listener list for a track)."""
+    """The server's top listeners when the card is shown in a server (`server` given, even with no rows),
+    else ListenBrainz's (artists and albums only: LB has no listener list for a track)."""
     if server is not None:
         server_listeners_field(embed, server)
     elif not isinstance(card, TrackCard):
@@ -1296,9 +1301,10 @@ def build_embed(card: Card, *, avatar_url: str | None = None, server: ServerTop 
 
 
 class ServerScope:
-    """The server a card is shown in: its linked members who can see the channel."""
+    """The server a card is shown in: its linked members who can see the channel (with the bot), or the linked
+    users seen there (without it)."""
 
-    def __init__(self, db: Database, server: str,
+    def __init__(self, db: Database, server: str | None,
                  members: Sequence[tuple[str, str]] | Awaitable[Sequence[tuple[str, str]]]) -> None:
         self.db = db
         self.server = server
@@ -1480,7 +1486,10 @@ class SearchCog(commands.Cog):
         return self._cards
 
     async def server_scope(self, interaction: discord.Interaction) -> ServerScope | None:
-        """The server's linked members who can see the channel; None outside servers with the bot."""
+        """With the bot in the server: its linked members who can see the channel. Without it: the linked users
+        seen in the server (`visitor_scope`). None outside servers."""
+        if (guild_id := guilds.visitor_guild(interaction)) is not None:
+            return self.visitor_scope(interaction, guild_id)
         where = guilds.bot_guild(interaction)
         if where is None:
             return None
@@ -1496,6 +1505,24 @@ class SearchCog(commands.Cog):
 
         # looked up while the card loads
         return ServerScope(self.bot.db, guild.name, asyncio.ensure_future(members()))
+
+    def visitor_scope(self, interaction: discord.Interaction, guild_id: int) -> ServerScope:
+        """A server without the bot: the linked users who ran a command there in the last 90 days, the invoker
+        included (their visit may still be on its way to the database)."""
+        invoker = interaction.user
+
+        async def members() -> list[tuple[str, str]]:
+            try:
+                seen = await self.bot.visits.visitors(guild_id)
+                if all(d != invoker.id for d, _n, _lb in seen) and (link := await self.bot.db.get_user(invoker.id)):
+                    seen.append((invoker.id, getattr(invoker, "display_name", None) or invoker.name,
+                                 link.lb_username))
+                return [(name, lb) for _d, name, lb in seen]
+            except Exception:  # noqa: BLE001 - the card still shows without the list
+                log.warning("server visitors lookup failed in guild %s", guild_id, exc_info=True)
+                return []
+
+        return ServerScope(self.bot.db, guilds.guild_name(interaction), asyncio.ensure_future(members()))
 
     async def _run(self, interaction: discord.Interaction, kind: CardKind, query: str | None,
                    user: discord.User | None, username: str | None, *, lb_listeners: bool = False) -> None:

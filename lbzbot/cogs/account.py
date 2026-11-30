@@ -56,6 +56,7 @@ class TokenModal(discord.ui.Modal, title="Connect ListenBrainz"):
         await self.bot.db.set_user(interaction.user.id, username, value)
         log.info("discord user %s linked LB user %s", interaction.user.id, username)
         if previous is not None and previous.lb_username.casefold() != username.casefold():
+            await self.bot.visits.forget(interaction.user.id)
             await forget_unlinked(self.bot, previous.lb_username)
         header = f"Connected as {embeds.link(username, links.lb_user(username))}."
         job = await self.bot.sync.ensure_import(username)
@@ -96,6 +97,7 @@ class Account(commands.Cog):
     async def logout(self, interaction: discord.Interaction) -> None:
         await interaction.response.defer(ephemeral=True, thinking=True)
         removed = await self.bot.db.delete_user(interaction.user.id)
+        await self.bot.visits.forget(interaction.user.id)
         if removed is None:
             embed = embeds.error("No ListenBrainz account is linked.")
         else:

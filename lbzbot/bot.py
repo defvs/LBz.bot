@@ -14,7 +14,7 @@ from discord import app_commands
 from discord.ext import commands
 
 import lbzbot.cogs
-from lbzbot import embeds, progress, replies
+from lbzbot import embeds, guilds, progress, replies
 from lbzbot.config import Config
 from lbzbot.db import Database
 from lbzbot.errors import UserError
@@ -27,7 +27,8 @@ log = logging.getLogger(__name__)
 
 class LBzTree(app_commands.CommandTree):
     async def interaction_check(self, interaction: discord.Interaction, /) -> bool:
-        """Every command first starts the invoker's history sync (progress.on_command); never blocks it."""
+        """Every command first records the invoker's server visit and starts their history sync
+        (progress.on_command); never blocks it."""
         client = self.client
         if isinstance(client, LBzBot):
             try:
@@ -121,6 +122,7 @@ class LBzBot(commands.Bot):
         self.services = Services.create(contact=config.contact, force_ipv4=config.force_ipv4)
         self.db = Database(config.db_path, config.secret_key)
         self.sync = SyncManager(self.db, self.services.lb)
+        self.visits = guilds.GuildVisits(self.db)
 
     @property
     def lb(self):  # noqa: ANN201 - convenience accessors for cogs
@@ -188,6 +190,7 @@ class LBzBot(commands.Bot):
     async def close(self) -> None:
         await super().close()
         await self.sync.close()
+        await self.visits.close()
         await self.services.close()
         await self.db.close()
 

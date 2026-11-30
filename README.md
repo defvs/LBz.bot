@@ -25,8 +25,9 @@ Most commands take `user` (another Discord user who has connected) or `username`
 2. Run `/login` and paste it.
 
 Commands then show your own listens. The bot imports your listen history once to count your listens of every
-artist, album and track, and updates the counts when you use a command. In a server with the bot, `/artist`,
-`/album` and `/track` list the connected members who listened most. With a token, `/lb` also links tracks your player sends without
+artist, album and track, and updates the counts when you use a command. In a server, `/artist`, `/album` and
+`/track` list the connected members who listened most (where the bot is not in the server: those who ran a
+command there in the last 90 days). With a token, `/lb` also links tracks your player sends without
 MusicBrainz IDs and shows their cover art, and you can love or hate the track from the buttons.
 
 ## Run with Docker

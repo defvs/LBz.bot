@@ -1,5 +1,6 @@
 """Discord side of the history sync (sync.py): the import progress message of /login, /resync and a linked
-user's first command, and the hooks every command runs (start an import, or a catch-up)."""
+user's first command, and the hooks every command runs (record the server visit, start an import, or a
+catch-up)."""
 
 from __future__ import annotations
 
@@ -97,14 +98,18 @@ def _command_name(interaction: discord.Interaction) -> str | None:
 
 
 async def on_command(bot: LBzBot, interaction: discord.Interaction) -> None:
-    """Before a command: a linked invoker's first import starts (its progress follows the reply), or their
-    catch-up starts (commands showing counts wait for it briefly)."""
+    """Before a command: a linked invoker's visit to the server is recorded (guilds.GuildVisits, in the
+    background), and their first import starts (its progress follows the reply) or their catch-up starts
+    (commands showing counts wait for it briefly)."""
     if interaction.type is not discord.InteractionType.application_command:
-        return
-    if _command_name(interaction) in SKIP_COMMANDS:
         return
     link = await bot.db.get_user(interaction.user.id)
     if link is None:
+        return
+    if interaction.guild_id is not None:
+        user = interaction.user
+        bot.visits.seen(interaction.guild_id, user.id, getattr(user, "display_name", None) or user.name)
+    if _command_name(interaction) in SKIP_COMMANDS:
         return
     job = await bot.sync.on_use(link.lb_username)
     if job is not None:
