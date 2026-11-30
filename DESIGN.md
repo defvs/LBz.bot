@@ -22,8 +22,8 @@ Codename: LBz.bot. Repo: /workspace/lbzbot (local git, branch `main`).
 - Entry point: `python -m lbzbot`.
 - Config from env: `DISCORD_TOKEN` (required), `LBZBOT_DB_PATH` (default `./lbzbot.db`, `/data/lbzbot.db` in docker),
   `LBZBOT_SECRET_KEY` (Fernet key, required; encrypts LB tokens at rest), `LBZBOT_DEV_GUILD_ID` (optional: also sync
-  commands to this guild for instant updates), `LBZBOT_LOG_LEVEL` (default INFO), `LBZBOT_CONTACT` (optional, goes in
-  the MusicBrainz User-Agent).
+  commands to this guild for instant updates), `LBZBOT_LOG_LEVEL` (default INFO), `LBZBOT_CONTACT` (email or URL in the
+  User-Agent `LBz.bot/<version> ( contact )`; LB and MB require contact info, a warning is logged without it).
 
 ## Layout
 

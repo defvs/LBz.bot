@@ -42,7 +42,7 @@ def count_route(mocked, n: int) -> None:
 
 @pytest.fixture
 async def sync(db, services):
-    s = SyncManager(db, services.lb, interval=0, retry_waits=(0,))
+    s = SyncManager(db, services.lb, interval=0, own_reserve=0, retry_waits=(0,))
     yield s
     await s.close()
 
@@ -188,8 +188,11 @@ async def test_forget_only_unlinked_accounts(db, mocked, sync) -> None:
 
 
 class _Limiter:
-    def __init__(self, left: float | None, reset_in: float) -> None:
-        self.left, self.reset_at = left, time.monotonic() + reset_in
+    def __init__(self, left: float | None, reset_in: float, free: int | None = None) -> None:
+        self.left, self.reset_at, self.free = left, time.monotonic() + reset_in, free
+
+    def free_slots(self) -> int | None:
+        return self.free
 
     def window_left(self) -> tuple[float | None, float]:
         wait = self.reset_at - time.monotonic()
@@ -212,6 +215,24 @@ async def test_pacer_spaces_requests_and_leaves_lb_headroom() -> None:
     await asyncio.sleep(0.06)
     await pacer.wait()
     assert time.monotonic() - t0 < 0.5
+
+
+async def test_pacer_yields_our_window_to_commands() -> None:
+    lim = _Limiter(None, 0, free=2)  # commands used 8 of our 10 LB slots
+    pacer = Pacer(lambda: lim, interval=0.01, own_reserve=5)
+    pacer.POLL = 0.05
+    task = asyncio.ensure_future(pacer.wait())
+    await asyncio.sleep(0.12)
+    assert not task.done()
+    lim.free = 6
+    await asyncio.wait_for(task, 1)
+
+
+def test_http_limiter_free_slots(services) -> None:
+    lim = services.http.limiter("api.listenbrainz.org")
+    assert lim.free_slots() == lim.policy.window_max == 10
+    lim._sent.extend([time.monotonic()] * 3 + [time.monotonic() - 60])
+    assert lim.free_slots() == 7
 
 
 def test_http_limiter_window_left(services) -> None:

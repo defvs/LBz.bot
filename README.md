@@ -32,8 +32,8 @@ MusicBrainz IDs and shows their cover art, and you can love or hate the track fr
 ## Run with Docker
 
 1. Create a bot at [discord.com/developers/applications](https://discord.com/developers/applications) and copy its token.
-2. `cp .env.example .env`, then set `DISCORD_TOKEN`, and `LBZBOT_SECRET_KEY` from
-   `docker compose run --rm lbzbot python -m lbzbot genkey`.
+2. `cp .env.example .env`, then set `DISCORD_TOKEN`, `LBZBOT_CONTACT` (your email or a URL), and
+   `LBZBOT_SECRET_KEY` from `docker compose run --rm lbzbot python -m lbzbot genkey`.
 3. `docker compose up -d`
 
 Invite the bot with the `bot` and `applications.commands` scopes. The database lives in the `lbzbot-data` volume.
@@ -50,7 +50,7 @@ uv run python -m lbzbot
 ```
 
 Optional settings: `LBZBOT_DB_PATH` (default `./lbzbot.db`), `LBZBOT_DEV_GUILD_ID` (also sync commands to this
-server, instantly), `LBZBOT_CONTACT` (added to the User-Agent), `LBZBOT_LOG_LEVEL`, `LBZBOT_FORCE_IPV4=1`.
+server, instantly), `LBZBOT_CONTACT` (email or URL for the User-Agent; ListenBrainz and MusicBrainz require it), `LBZBOT_LOG_LEVEL`, `LBZBOT_FORCE_IPV4=1`.
 
 Tests:
 

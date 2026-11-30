@@ -35,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     configure_logging(config.log_level)
+    if not config.contact:
+        logging.getLogger("lbzbot").warning(
+            "LBZBOT_CONTACT is not set: ListenBrainz and MusicBrainz require contact info in the User-Agent "
+            "and may block requests without it")
     from lbzbot.bot import run
 
     run(config)

@@ -112,6 +112,14 @@ class _HostLimiter:
             if remaining <= 1:
                 self.block_for(reset_in + 0.1)
 
+    def free_slots(self) -> int | None:
+        """Requests left in our own sliding window (`HostPolicy.window_max`); None without a window."""
+        p = self.policy
+        if not p.window_max:
+            return None
+        cutoff = time.monotonic() - p.window_secs
+        return p.window_max - sum(1 for t in self._sent if t > cutoff)
+
     def window_left(self) -> tuple[float | None, float]:
         """(requests left in the server's current window, seconds until it resets), from the last response;
         (None, 0) when unknown or the window has passed."""
@@ -180,12 +188,14 @@ class TTLCache:
 
 _MISS = object()
 
-# Per-host limits (matched on the host or any subdomain). MusicBrainz asks for 1 req/s. ListenBrainz allows
-# 30 req/10 s per IP and the MetaBrainz edge drops IPs that burst, so stay well under with few in flight.
+# Per-host limits (matched on the host or any subdomain). MusicBrainz asks for 1 req/s per IP. ListenBrainz's
+# docs ask each app for at most one call per second; its server enforces 30 req/10 s per IP (X-RateLimit-*
+# headers, honoured in `_HostLimiter.update`) and the MetaBrainz edge drops IPs that burst. So LB gets 10 per
+# 10 s: one per second on average, while a command's few parallel requests still go out at once.
 DEFAULT_HOST_POLICIES: dict[str, HostPolicy] = {
     # MB sheds load with `503 Retry-After: 1` (zone "global") even at 1 req/s: retry those a few more times
     "musicbrainz.org": HostPolicy(min_interval=1.0, concurrency=2, retries=5),
-    "listenbrainz.org": HostPolicy(window_max=24, window_secs=10.0, concurrency=4),
+    "listenbrainz.org": HostPolicy(window_max=10, window_secs=10.0, concurrency=4),
     "coverartarchive.org": HostPolicy(window_max=20, window_secs=10.0, concurrency=4),
     # Wikimedia asks API clients to keep requests serial-ish (artist images: Wikidata P18 -> Commons)
     "wikidata.org": HostPolicy(concurrency=2),

@@ -10,8 +10,9 @@ keys in history.py), per artist, album and track, counted from `/1/user/{u}/list
 - catch-up: when a linked user runs a command, the listens after the newest one counted (paging forward).
   Only on use; nothing syncs on a timer.
 - one sync at a time per user; at most MAX_IMPORTS imports at once, and every background page waits for the
-  Pacer: one request per PAGE_INTERVAL across the bot, and none while LB's window has fewer than RESERVE
-  requests left, so commands keep their headroom (LB allows 30 requests / 10 s per IP).
+  Pacer: one request per PAGE_INTERVAL across the bot, none while our own LB window (http.py, 10 requests /
+  10 s) has fewer than OWN_RESERVE slots free, and none while LB's window has fewer than RESERVE requests
+  left. Commands come first: imports only use what they leave.
 """
 
 from __future__ import annotations
@@ -34,22 +35,27 @@ log = logging.getLogger(__name__)
 LB_HOST = "api.listenbrainz.org"
 PAGE = HISTORY_PAGE
 MAX_IMPORTS = 2
-PAGE_INTERVAL = 1.0  # seconds between background requests, bot-wide
-RESERVE = 15  # LB requests per rate-limit window left to commands
+PAGE_INTERVAL = 2.0  # seconds between background requests, bot-wide
+OWN_RESERVE = 5  # slots of our own LB window (http.py) left to commands
+RESERVE = 15  # LB's own rate-limit window: requests left to commands
 CATCH_UP_BUDGET = 1.5  # seconds a command waits for its catch-up
 RESYNC_COOLDOWN = 24 * 3600
 RETRY_WAITS = (5.0, 15.0, 60.0, 120.0, 300.0)  # an import's waits after a failed page, then it pauses
 
 
 class Pacer:
-    """Spaces background requests: one per `interval` bot-wide, and none while the last LB response said
-    fewer than `reserve` requests are left in its window (waits for the window to reset)."""
+    """Spaces background requests: one per `interval` bot-wide; none while our own LB window has fewer than
+    `own_reserve` free slots (commands use them first); none while the last LB response said fewer than
+    `reserve` requests are left in its window (waits for the window to reset)."""
+
+    POLL = 0.25  # seconds between checks while commands hold our window
 
     def __init__(self, limiter: Callable[[], _HostLimiter], interval: float = PAGE_INTERVAL,
-                 reserve: int = RESERVE) -> None:
+                 reserve: int = RESERVE, own_reserve: int = OWN_RESERVE) -> None:
         self._limiter = limiter
         self.interval = interval
         self.reserve = reserve
+        self.own_reserve = own_reserve
         self._next = 0.0
         self._lock = asyncio.Lock()
 
@@ -57,9 +63,13 @@ class Pacer:
         async with self._lock:
             while True:
                 wait = self._next - time.monotonic()
-                left, reset_in = self._limiter().window_left()
+                lim = self._limiter()
+                left, reset_in = lim.window_left()
                 if left is not None and left < self.reserve:
                     wait = max(wait, reset_in)
+                free = lim.free_slots()
+                if free is not None and free < self.own_reserve:
+                    wait = max(wait, self.POLL)
                 if wait <= 0:
                     break
                 await asyncio.sleep(wait)
@@ -123,11 +133,11 @@ def split_forward(listens: list[dict[str, Any]], page: int = PAGE) -> _Split:
 
 class SyncManager:
     def __init__(self, db: Database, lb: ListenBrainzClient, *, max_imports: int = MAX_IMPORTS,
-                 interval: float = PAGE_INTERVAL, reserve: int = RESERVE,
+                 interval: float = PAGE_INTERVAL, reserve: int = RESERVE, own_reserve: int = OWN_RESERVE,
                  retry_waits: tuple[float, ...] = RETRY_WAITS) -> None:
         self.db = db
         self.lb = lb
-        self.pacer = Pacer(lambda: lb.http.limiter(LB_HOST), interval, reserve)
+        self.pacer = Pacer(lambda: lb.http.limiter(LB_HOST), interval, reserve, own_reserve)
         self.retry_waits = retry_waits
         self._slots = asyncio.Semaphore(max_imports)
         self._locks: dict[str, asyncio.Lock] = {}  # held by the one sync running for a user
