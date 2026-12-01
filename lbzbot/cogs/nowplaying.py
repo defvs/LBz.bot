@@ -209,10 +209,9 @@ def build_now_playing_embed(data: NowPlaying, *, avatar_url: str | None = None) 
     embed = embeds.base()
     title = embeds.linked_track_title(track)
     lines = [f"### {title}"] if title else []
+    artists, album = embeds.linked_artists(track), embeds.linked_album_title(track)
     byline = embeds.SEP.join(part for part in (
-        f"**{embeds.sanitize(track.artist_name.strip())}**" if track.artist_name.strip() else "",
-        f"*{embeds.sanitize(track.release_name.strip())}*" if (track.release_name or "").strip() else "",
-    ) if part)
+        f"**{artists}**" if artists else "", f"*{album}*" if album else "") if part)
     if byline:
         lines.append(byline)
     if data.genres:
