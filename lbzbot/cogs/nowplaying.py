@@ -201,21 +201,20 @@ def track_link(track: Track) -> str:
     return embeds.linked_track(track)
 
 
-def album_link(track: Track) -> str | None:
-    """The album name alone (the owner wants no album artist on /lb's second line)."""
-    return embeds.linked_album_title(track) or None
-
-
 FEEDBACK_LABEL = {Feedback.LOVE: "Loved", Feedback.HATE: "Hated"}
 
 
 def build_now_playing_embed(data: NowPlaying, *, avatar_url: str | None = None) -> discord.Embed:
     track = data.current.track
     embed = embeds.base()
-    lines = [embeds.linked_track(track, bold=True)]
-    album = album_link(track)
-    if album:
-        lines.append(album)
+    title = embeds.linked_track_title(track)
+    lines = [f"### {title}"] if title else []
+    byline = embeds.SEP.join(part for part in (
+        f"**{embeds.sanitize(track.artist_name.strip())}**" if track.artist_name.strip() else "",
+        f"*{embeds.sanitize(track.release_name.strip())}*" if (track.release_name or "").strip() else "",
+    ) if part)
+    if byline:
+        lines.append(byline)
     if data.genres:
         lines.append(embeds.sanitize(embeds.SEP.join(data.genres)))
     if data.previous is not None:

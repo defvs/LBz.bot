@@ -42,8 +42,8 @@ async def test_last_listen_mapped(services, mocked):
     e = build_now_playing_embed(data, avatar_url="https://cdn/a.png").to_dict()
     assert "title" not in e and "url" not in e
     lines = e["description"].split("\n")
-    assert lines[0] == f"**{ROY} - [Some Resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)**"
-    assert lines[1] == "[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc-5832-49d2-a93e-463032631a2f/)"
+    assert lines[0] == f"### [Some Resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)"
+    assert lines[1] == "**Röyksopp** · *Profound Mysteries II*"
     assert lines[2] == "trip hop · electronic · downtempo"
     assert lines[3] == ""
     assert lines[4].startswith(f"-# Previous: {ROY} feat. [Susanne Sundfør](https://listenbrainz.org/artist/")
@@ -58,7 +58,7 @@ async def test_last_listen_mapped(services, mocked):
 async def test_no_genre_line_without_metadata(services, mocked):
     mock_user(mocked, metadata_status=500)  # the metadata request fails: only the genres are dropped
     lines = build_now_playing_embed(await fetch_now_playing(services, "rob")).description.split("\n")
-    assert lines[1].startswith("[Profound Mysteries II]") and lines[2] == ""
+    assert lines[1] == "**Röyksopp** · *Profound Mysteries II*" and lines[2] == ""
 
 
 def _meta(**tags) -> RecordingMetadata:
@@ -90,9 +90,8 @@ async def test_playing_unmapped_without_token(services, mocked):
     assert data.playing and data.needs_token
     assert e.title is None
     assert e.description.startswith(
-        "**[Carbon Based Lifeforms](https://listenbrainz.org/search/?search_term=Carbon%20Based%20Lifeforms&search_type=artist)"
-        " - [Vla](https://listenbrainz.org/search/?search_term=Carbon%20Based%20Lifeforms%20Vla&search_type=track)**\n"
-        "[Vla](https://listenbrainz.org/search/?")
+        "### [Vla](https://listenbrainz.org/search/?search_term=Carbon%20Based%20Lifeforms%20Vla&search_type=track)\n"
+        "**Carbon Based Lifeforms** · *Vla*\n")
     assert f"-# Previous: {ROY} - [Some Resolve]" in e.description
     assert e.footer.text == "Now playing · 220,287 listens" and e.timestamp is None
     assert e.thumbnail.url is None
@@ -108,11 +107,9 @@ async def test_playing_unmapped_with_invoker_token(services, mocked):
     data = await fetch_now_playing(services, "rob", token="invoker-token")
     e = build_now_playing_embed(data)
     assert not data.needs_token
-    # names stay as submitted; the credited artist is linked where it appears
+    # names stay as submitted
     assert e.description.startswith(
-        f"**[royksopp](https://listenbrainz.org/artist/1c70a3fc-fa3c-4be1-8b55-c3192db8a884/)"
-        f" - [some resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)**\n")
-    assert "\n[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc" in e.description
+        f"### [some resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)\n**royksopp** · *Profound Mysteries II*\n")
     assert e.thumbnail.url.endswith("/32916450708")
     lookup = mocked.requests[("GET", f"{LB}/metadata/lookup/")][0]
     assert lookup.kwargs["headers"]["Authorization"] == "Token invoker-token"
