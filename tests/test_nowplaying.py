@@ -46,7 +46,7 @@ async def test_last_listen_mapped(services, mocked):
     assert lines[1] == "[Profound Mysteries II](https://listenbrainz.org/album/1d98b0bc-5832-49d2-a93e-463032631a2f/)"
     assert lines[2] == "trip hop · electronic · downtempo"
     assert lines[3] == ""
-    assert lines[4].startswith(f"Previous: {ROY} feat. [Susanne Sundfør](https://listenbrainz.org/artist/")
+    assert lines[4].startswith(f"-# Previous: {ROY} feat. [Susanne Sundfør](https://listenbrainz.org/artist/")
     assert lines[4].endswith(" - [Tell Him](https://listenbrainz.org/track/46f0b53f-6731-457c-93e7-57cff0e5b0c2/)")
     assert e["author"] == {"name": "rob", "url": "https://listenbrainz.org/user/rob/", "icon_url": "https://cdn/a.png"}
     assert e["footer"]["text"] == "Last listen · 220,287 listens"
@@ -93,7 +93,7 @@ async def test_playing_unmapped_without_token(services, mocked):
         "**[Carbon Based Lifeforms](https://listenbrainz.org/search/?search_term=Carbon%20Based%20Lifeforms&search_type=artist)"
         " - [Vla](https://listenbrainz.org/search/?search_term=Carbon%20Based%20Lifeforms%20Vla&search_type=track)**\n"
         "[Vla](https://listenbrainz.org/search/?")
-    assert f"Previous: {ROY} - [Some Resolve]" in e.description
+    assert f"-# Previous: {ROY} - [Some Resolve]" in e.description
     assert e.footer.text == "Now playing · 220,287 listens" and e.timestamp is None
     assert e.thumbnail.url is None
 
@@ -125,7 +125,7 @@ async def test_playing_uses_submitted_listen_as_mapping_and_skips_it(services, m
     data = await fetch_now_playing(services, "rob")
     e = build_now_playing_embed(data)
     assert not data.needs_token and f"[Some Resolve](https://listenbrainz.org/track/{SOME_RESOLVE}/)" in e.description
-    assert f"Previous: {ROY} feat. [Susanne Sundfør]" in e.description
+    assert f"-# Previous: {ROY} feat. [Susanne Sundfør]" in e.description
     assert e.thumbnail.url.endswith("/32916450708")
 
 

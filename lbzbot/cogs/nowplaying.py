@@ -219,7 +219,7 @@ def build_now_playing_embed(data: NowPlaying, *, avatar_url: str | None = None) 
     if data.genres:
         lines.append(embeds.sanitize(embeds.SEP.join(data.genres)))
     if data.previous is not None:
-        lines += ["", f"Previous: {track_link(data.previous.track)}"]
+        lines += ["", f"-# Previous: {track_link(data.previous.track)}"]
     embed.description = "\n".join(lines) or None
     embeds.set_lb_author(embed, data.username, icon_url=avatar_url)
     embeds.apply_cover(embed, data.cover)
